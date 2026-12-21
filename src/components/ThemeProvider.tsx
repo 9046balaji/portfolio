@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
 type Theme = "dark" | "light";
 
@@ -16,40 +17,24 @@ const ThemeContext = createContext<ThemeContextType>({
 
 export const useTheme = () => useContext(ThemeContext);
 
+function subscribe(listener: () => void) {
+    window.addEventListener("portfolio-theme", listener);
+    return () => window.removeEventListener("portfolio-theme", listener);
+}
+
+function currentTheme(): Theme {
+    return document.documentElement.classList.contains("light") ? "light" : "dark";
+}
+
+function toggleTheme() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.classList.remove("dark", "light");
+    document.documentElement.classList.add(next);
+    try { localStorage.setItem("theme", next); } catch { /* Session-only theme */ }
+    window.dispatchEvent(new Event("portfolio-theme"));
+}
+
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-    const [theme, setTheme] = useState<Theme>("dark");
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-        const stored = localStorage.getItem("theme") as Theme | null;
-        if (stored) {
-            setTheme(stored);
-            document.documentElement.classList.toggle("dark", stored === "dark");
-            document.documentElement.classList.toggle("light", stored === "light");
-        } else {
-            document.documentElement.classList.add("dark");
-        }
-    }, []);
-
-    const toggleTheme = useCallback(() => {
-        setTheme((prev) => {
-            const next = prev === "dark" ? "light" : "dark";
-            localStorage.setItem("theme", next);
-            document.documentElement.classList.remove("dark", "light");
-            document.documentElement.classList.add(next);
-            return next;
-        });
-    }, []);
-
-    // Prevent flash of wrong theme
-    if (!mounted) {
-        return <>{children}</>;
-    }
-
-    return (
-        <ThemeContext.Provider value={{ theme, toggleTheme }}>
-            {children}
-        </ThemeContext.Provider>
-    );
+    const theme = useSyncExternalStore(subscribe, currentTheme, (): Theme => "dark");
+    return <ThemeContext.Provider value={{ theme, toggleTheme }}><MotionConfig reducedMotion="user">{children}</MotionConfig></ThemeContext.Provider>;
 }

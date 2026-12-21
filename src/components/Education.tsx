@@ -1,5 +1,7 @@
 "use client";
 
+import { useDialogFocus } from "./useDialogFocus";
+
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -36,7 +38,6 @@ interface AcademicDocument {
     image: string;
     width: number;
     height: number;
-    regNo: string;
     standing: string;
     scoreSummary: string;
     breakdown: { label: string; value: string; isHighlight?: boolean }[];
@@ -54,14 +55,12 @@ const academicDocuments: Record<DocType, AcademicDocument> = {
         image: "/certificates/ap_eapcet_rank_card.webp",
         width: 900,
         height: 707,
-        regNo: "50372010169",
         standing: "State Rank: 9046 (Top 5% in State)",
         scoreSummary: "State Rank: 9046 · Region Rank: 6210",
         breakdown: [
             { label: "Student Name", value: "Konda Balaji Rao" },
             { label: "State Rank", value: "#9046 (Top 5%)", isHighlight: true },
             { label: "Region Rank (AU)", value: "6210" },
-            { label: "Hall Ticket Number", value: "50372010169" },
             { label: "12th MPC Marks", value: "578 / 600 (96.33%)", isHighlight: true },
             { label: "Total Entrance Score", value: "56.1719" },
         ],
@@ -77,7 +76,6 @@ const academicDocuments: Record<DocType, AcademicDocument> = {
         image: "/certificates/intermediate_marks_memo.webp",
         width: 720,
         height: 1024,
-        regNo: "2305230178",
         standing: "Total: 954 / 1000 (95.4% — A Grade)",
         scoreSummary: "954 / 1000 · Science & Maths: 578 / 600",
         breakdown: [
@@ -102,7 +100,6 @@ const academicDocuments: Record<DocType, AcademicDocument> = {
         image: "/certificates/ssc_marks_memo.webp",
         width: 703,
         height: 1002,
-        regNo: "2116130068",
         standing: "Total: 575 / 600 (95.83% — First Division)",
         scoreSummary: "575 / 600 · Maths 99/100 · Social 100/100",
         breakdown: [
@@ -205,7 +202,7 @@ const educationTimeline = [
         location: "Guntur, Andhra Pradesh",
         score: "7.4 CGPA",
         scoreLabel: "Current Standing",
-        status: "Expected Graduation: 2027 (3rd Year)",
+        status: "4th year · 2nd semester · Expected graduation 2027",
         year: "2023 - 2027",
         badge: "Bachelor's Degree",
         docId: null,
@@ -272,12 +269,15 @@ const educationTimeline = [
     },
 ];
 
+const docKeys: DocType[] = ["eapcet", "inter", "ssc"];
+
 export default function Education() {
     const [viewMode, setViewMode] = useState<"bento" | "timeline">("bento");
     const [activeModalDoc, setActiveModalDoc] = useState<DocType | null>(null);
+  useDialogFocus(Boolean(activeModalDoc));
     const [zoomLevel, setZoomLevel] = useState(1);
 
-    const docKeys: DocType[] = ["eapcet", "inter", "ssc"];
+
 
     // Keyboard navigation for modal
     useEffect(() => {
@@ -392,6 +392,14 @@ export default function Education() {
                         return (
                             <div
                                 key={idx}
+                                role={isClickable ? "button" : undefined}
+                                tabIndex={isClickable ? 0 : undefined}
+                                onKeyDown={event => {
+                                    if (isClickable && ["Enter", " "].includes(event.key)) {
+                                        event.preventDefault();
+                                        event.currentTarget.click();
+                                    }
+                                }}
                                 onClick={() => {
                                     if (metric.docId) {
                                         setActiveModalDoc(metric.docId);
@@ -475,7 +483,7 @@ export default function Education() {
                                         <span>•</span>
                                         <span className="text-emerald-500 font-mono">NAAC &apos;A+&apos; University</span>
                                         <span>•</span>
-                                        <span>3rd Year (Graduating 2027)</span>
+                                        <span>4th year · 2nd semester · Expected graduation 2027</span>
                                     </div>
                                 </div>
 
@@ -554,10 +562,7 @@ export default function Education() {
                                         <span className="text-text-tertiary">Region Rank (AU):</span>
                                         <span className="font-bold text-text-primary">6210</span>
                                     </div>
-                                    <div className="flex justify-between items-center text-[11px] font-mono">
-                                        <span className="text-text-tertiary">Hall Ticket:</span>
-                                        <span className="font-mono text-text-primary">50372010169</span>
-                                    </div>
+
                                     <div className="flex justify-between items-center text-[11px] font-mono">
                                         <span className="text-text-tertiary">12th MPC Marks:</span>
                                         <span className="font-bold text-emerald-500">578 / 600 (96.3%)</span>

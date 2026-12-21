@@ -1,5 +1,7 @@
 "use client";
 
+import { useDialogFocus } from "./useDialogFocus";
+
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -20,7 +22,6 @@ import {
   Sparkles,
   Cloud,
   Cpu,
-  Terminal,
   GraduationCap
 } from "lucide-react";
 import Image from "next/image";
@@ -419,10 +420,18 @@ function CredentialCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.35, delay: index * 0.04 }}
+      transition={{ duration: 0.22, ease: "easeOut", delay: Math.min(index, 4) * 0.025 }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
+      role="button"
+      tabIndex={0}
+      onKeyDown={event => {
+        if (["Enter", " "].includes(event.key)) {
+          event.preventDefault();
+          onClick();
+        }
+      }}
       onClick={onClick}
       style={{
         transformStyle: "preserve-3d",
@@ -463,7 +472,7 @@ function CredentialCard({
             alt={cert.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 ${
+            className={`object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105 ${
               imgLoaded ? "opacity-100" : "opacity-0"
             }`}
             onLoad={() => setImgLoaded(true)}
@@ -559,6 +568,7 @@ function VerificationModal({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  useDialogFocus(true);
   const [copied, setCopied] = useState(false);
 
   // Keyboard navigation & escape listener
@@ -572,9 +582,14 @@ function VerificationModal({
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose, onPrev, onNext]);
 
-  const handleCopyId = () => {
+  const handleCopyId = async () => {
     if (!cert.credentialId) return;
-    navigator.clipboard.writeText(cert.credentialId);
+    try {
+      await navigator.clipboard.writeText(cert.credentialId);
+    } catch {
+      setCopied(false);
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -589,10 +604,11 @@ function VerificationModal({
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 15 }}
+        initial={{ opacity: 0, scale: 0.985, y: 6 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 15 }}
-        transition={{ type: "spring", stiffness: 350, damping: 28 }}
+        exit={{ opacity: 0, scale: 0.985, y: 6 }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
+        role="dialog" aria-modal="true" aria-label={cert.title}
         className="relative w-full max-w-5xl rounded-3xl border border-glass-border bg-background shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -601,7 +617,7 @@ function VerificationModal({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary">
-              Verified Credential Verification System
+              Credential details
             </span>
           </div>
 
@@ -641,17 +657,22 @@ function VerificationModal({
         <div className="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto max-h-[calc(92vh-58px)]">
           {/* Left Column: Certificate Preview (Col 7) */}
           <div className="lg:col-span-7 bg-black/60 p-4 sm:p-6 flex flex-col items-center justify-center relative min-h-[260px] sm:min-h-[400px]">
-            <div className="relative w-full h-full max-h-[55vh] flex items-center justify-center rounded-xl overflow-hidden border border-glass-border bg-black/40 shadow-2xl">
+            <motion.div
+              key={cert.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.16 }}
+              className="relative w-full h-full max-h-[55vh] flex items-center justify-center rounded-xl overflow-hidden border border-glass-border bg-black/40 shadow-2xl">
               <Image
                 src={cert.image}
                 alt={cert.title}
                 width={1600}
                 height={1100}
                 quality={95}
-                priority
+                preload
                 className="w-auto h-auto max-h-[52vh] max-w-full object-contain rounded-lg"
               />
-            </div>
+            </motion.div>
 
             <div className="mt-3 flex items-center gap-3 text-xs font-mono text-text-tertiary">
               <a
@@ -890,7 +911,7 @@ export default function Certifications() {
                 <span
                   className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
                     isActive
-                      ? "bg-white/20 text-white"
+                      ? "bg-white/10 text-white"
                       : "bg-card-bg-hover text-text-muted"
                   }`}
                 >

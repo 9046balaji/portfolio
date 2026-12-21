@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ── Dark theme (default) ── */
 :root,
@@ -23,7 +24,7 @@ html.dark {
   --text-primary: #f8fafc;
   --text-secondary: #e2e8f0;
   --text-tertiary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #a6b5c9;
   --shadow-color: rgba(0, 0, 0, 0.4);
   --section-alt: rgba(15, 23, 42, 0.5);
   --scrollbar-thumb: rgba(255, 255, 255, 0.15);
@@ -60,7 +61,7 @@ html.light {
   --text-primary: #0f172a;
   --text-secondary: #1e293b;
   --text-tertiary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --shadow-color: rgba(15, 23, 42, 0.08);
   --section-alt: rgba(241, 245, 249, 0.85);
   --scrollbar-thumb: rgba(15, 23, 42, 0.25);
@@ -231,4 +232,56 @@ h6 {
 .animate-marquee-left:hover,
 .animate-marquee-right:hover {
   animation-play-state: paused;
+}
+html { scroll-padding-top: 5rem; }
+:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 3px; }
+html.dark .text-primary { color: #86baff; }
+html.light .text-primary { color: #174cb6; }
+.bg-primary.text-white { background-color: #1d4ed8; }
+html.dark .text-text-tertiary { color: #b3c2d8; }
+html.dark .text-text-primary { color: #f8fafc; }
+@media (prefers-reduced-motion: reduce) {
+  html, html.scroll-smooth { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html.light :is(.text-teal-400, .text-teal-500, .text-teal-600) { color: var(--color-teal-800); }
+html.dark :is(.text-teal-500, .text-teal-600) { color: var(--color-teal-300); }
+html.light :is(.text-orange-400, .text-orange-500, .text-orange-600) { color: var(--color-orange-800); }
+html.dark :is(.text-orange-500, .text-orange-600) { color: var(--color-orange-300); }
+html.light :is(.text-emerald-400, .text-emerald-500, .text-emerald-600) { color: var(--color-emerald-800); }
+html.dark :is(.text-emerald-500, .text-emerald-600) { color: var(--color-emerald-300); }
+html.light :is(.text-green-400, .text-green-500, .text-green-600) { color: var(--color-green-800); }
+html.dark :is(.text-green-500, .text-green-600) { color: var(--color-green-300); }
+html.light :is(.text-red-400, .text-red-500, .text-red-600) { color: var(--color-red-800); }
+html.dark :is(.text-red-500, .text-red-600) { color: var(--color-red-300); }
+html.light :is(.text-blue-400, .text-blue-500, .text-blue-600) { color: var(--color-blue-800); }
+html.dark :is(.text-blue-500, .text-blue-600) { color: var(--color-blue-300); }
+html.light :is(.text-purple-400, .text-purple-500, .text-purple-600) { color: var(--color-purple-800); }
+html.dark :is(.text-purple-500, .text-purple-600) { color: var(--color-purple-300); }
+html.light :is(.text-amber-400, .text-amber-500, .text-amber-600) { color: var(--color-amber-800); }
+html.dark :is(.text-amber-500, .text-amber-600) { color: var(--color-amber-300); }
+html.light :is(.text-cyan-400, .text-cyan-500, .text-cyan-600) { color: var(--color-cyan-800); }
+html.dark :is(.text-cyan-500, .text-cyan-600) { color: var(--color-cyan-300); }
+html.light :is(.text-indigo-400, .text-indigo-500, .text-indigo-600) { color: var(--color-indigo-800); }
+html.dark :is(.text-indigo-500, .text-indigo-600) { color: var(--color-indigo-300); }
+html.light :is(.text-violet-400, .text-violet-500, .text-violet-600) { color: var(--color-violet-800); }
+html.dark :is(.text-violet-500, .text-violet-600) { color: var(--color-violet-300); }
+
+/* Reserve the stacked layout until a mobile section nears the viewport.
+   Dialogs need the viewport as their fixed-position containing block. */
+@media (max-width: 639px) {
+  #projects { --section-estimate: 120rem; }
+  #skills { --section-estimate: 92rem; }
+  #education { --section-estimate: 174rem; }
+  #certifications { --section-estimate: 222rem; }
+  #contact { --section-estimate: 148rem; }
+
+  :is(#projects, #skills, #education, #certifications, #contact):not(:has([role="dialog"])):not(:target):not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--section-estimate);
+  }
 }
