@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Github, Linkedin, Code, Send, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
+import { Mail, MapPin, Phone, Github, Linkedin, Code, Send, Sparkles } from "lucide-react";
 import CommunityHub from "./CommunityHub";
 
 const contactInfo = [
@@ -37,7 +37,7 @@ const socialLinks = [
         label: "GitHub",
         href: "https://github.com/9046balaji",
         username: "@9046balaji",
-        meta: "2,000+ Contributions",
+        meta: "View repositories",
     },
     {
         icon: Linkedin,
@@ -80,13 +80,13 @@ export default function Contact() {
                         Get In Touch
                     </h2>
                     <p className="max-w-2xl mx-auto text-xs md:text-sm text-text-tertiary leading-relaxed">
-                        Actively seeking full-time roles &amp; semester internships across Cloud and DevOps Engineering — eager to build, automate, and scale reliable systems.
+                        I’m looking for graduate roles and internships in cloud engineering, DevOps, DevSecOps, SRE, MLOps and AI infrastructure.
                     </p>
 
                     <div className="pt-2">
                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            Available for Full-Time Roles &amp; Internships · Immediate Joiner
+                            Open to full-time roles &amp; internships · Class of 2027
                         </span>
                     </div>
                 </motion.div>
@@ -197,7 +197,7 @@ export default function Contact() {
                                 Ready to Build &amp; Automate Resilient Systems
                             </h3>
                             <p className="text-xs md:text-sm text-text-secondary max-w-lg mx-auto leading-relaxed">
-                                Looking for an adaptable engineer to automate your CI/CD pipelines, provision AWS cloud infrastructure with Terraform, enforce 99.9% uptime with SRE observability, or deploy production AI workloads? Let&apos;s build together.
+                                Looking for an adaptable engineer to automate your CI/CD pipelines, provision AWS cloud infrastructure with Terraform, monitor service availability with SRE observability, or deploy production AI workloads? Let&apos;s build together.
                             </p>
                         </div>
 

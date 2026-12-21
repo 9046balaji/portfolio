@@ -26,14 +26,15 @@ export const viewport: Viewport = {
   ],
 };
 
+const description = "Konda Balaji Rao is a final-semester B.Tech student at VFSTR, graduating in 2027 and seeking full-time roles and internships in cloud, DevOps, SRE and applied AI.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Konda Balaji Rao | Cloud & DevOps Engineer | Systems & AI",
     template: "%s | Konda Balaji Rao",
   },
-  description:
-    "Portfolio of Konda Balaji Rao — Cloud & DevOps Engineer specializing in automated CI/CD pipelines, containerized microservices, and observable systems.",
+  description,
   keywords: [
     "Konda Balaji Rao",
     "AI Engineer",
@@ -73,8 +74,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Konda Balaji Rao — Portfolio",
     title: "Konda Balaji Rao | Cloud & DevOps Engineer | Systems & AI",
-    description:
-      "Cloud & DevOps Engineer specializing in automated CI/CD pipelines, containerized microservices, and observable systems.",
+    description,
     images: [
       {
         url: "/assets/profile.jpg",
@@ -87,8 +87,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Konda Balaji Rao | Cloud & DevOps Engineer | Systems & AI",
-    description:
-      "Cloud & DevOps Engineer specializing in automated CI/CD pipelines, containerized microservices, and observable systems.",
+    description,
     images: ["/assets/profile.jpg"],
   },
 };
@@ -99,8 +98,7 @@ const jsonLd = {
   name: "Konda Balaji Rao",
   url: siteUrl,
   jobTitle: "Cloud & DevOps Engineer",
-  description:
-    "Cloud & DevOps Engineer building automated CI/CD pipelines, containerized microservices, and observable systems.",
+  description,
   sameAs: [
     "https://github.com/9046balaji",
     "https://www.linkedin.com/in/konda-balaji-rao/",

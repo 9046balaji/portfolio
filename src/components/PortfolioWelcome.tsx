@@ -1,8 +1,11 @@
 "use client";
 
+import { useDialogFocus } from "./useDialogFocus";
+
+import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Terminal, Code2, ArrowRight, MapPin, CheckCircle2, Cpu, Shield, Database, Server, Cloud, Workflow, Award } from "lucide-react";
+import { Sparkles, Terminal, Code2, ArrowRight, MapPin, CheckCircle2, Shield, Server, Cloud, Workflow } from "lucide-react";
 
 const TERMINAL_LOGS = [
   { time: "0.1s", text: "docker compose up -d --build (postgres, redis, api)", color: "text-blue-400" },
@@ -20,25 +23,15 @@ const EXPERTISE_TAGS = [
 ];
 
 export default function PortfolioWelcome() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
+  useDialogFocus(visible);
   const [progress, setProgress] = useState(0);
   const [statusText, setStatusText] = useState("INITIALIZING CLOUD-NATIVE STACK...");
   const [currentLogIndex, setCurrentLogIndex] = useState(0);
-  const [isRefresh, setIsRefresh] = useState(false);
-
   useEffect(() => {
-    const isReload =
-      (typeof window !== "undefined" &&
-        ((window.performance?.getEntriesByType?.("navigation")?.[0] as any)?.type === "reload" ||
-          (window.performance as any)?.navigation?.type === 1)) ||
-      (typeof window !== "undefined" && sessionStorage.getItem("portfolio_welcome_viewed") === "true");
-
-    setIsRefresh(isReload);
-
-    // EXACT TIMING:
-    // First load: 5000ms total (4400ms progress + 200ms hold + 400ms exit = 5000ms / 5.0s)
-    // Refresh: 3000ms total (2400ms progress + 200ms hold + 400ms exit = 3000ms / 3.0s)
-    const totalDuration = isReload ? 2000 : 4000;
+    if (!visible) return;
+    const totalDuration = 4000;
+    let closeTimer: ReturnType<typeof setTimeout>;
     const exitDuration = 400;
     const holdDuration = 200;
     const fillDuration = totalDuration - exitDuration - holdDuration;
@@ -55,11 +48,9 @@ export default function PortfolioWelcome() {
         setCurrentLogIndex(4);
         clearInterval(interval);
 
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("portfolio_welcome_viewed", "true");
-        }
 
-        setTimeout(() => {
+
+        closeTimer = setTimeout(() => {
           setVisible(false);
         }, holdDuration);
       } else {
@@ -84,9 +75,7 @@ export default function PortfolioWelcome() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("portfolio_welcome_viewed", "true");
-        }
+
         setVisible(false);
       }
     };
@@ -94,26 +83,33 @@ export default function PortfolioWelcome() {
 
     return () => {
       clearInterval(interval);
+      clearTimeout(closeTimer);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [visible]);
 
   const handleSkip = () => {
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("portfolio_welcome_viewed", "true");
-    }
+
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!visible) return (
+    <button type="button" className="text-sm text-primary underline underline-offset-4" onClick={() => {
+      setProgress(0);
+      setCurrentLogIndex(0);
+      setStatusText("Starting simulation");
+      setVisible(true);
+    }}>Play deployment simulation</button>
+  );
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+          role="dialog" aria-modal="true" aria-label="Deployment simulation"
           className="fixed inset-0 z-[9999] flex flex-col justify-between p-3.5 sm:p-6 md:p-8 bg-background text-foreground select-none overflow-y-auto sm:overflow-hidden min-h-[100dvh] h-[100dvh]"
         >
           {/* ── Top Navigation Bar ── */}
@@ -129,7 +125,7 @@ export default function PortfolioWelcome() {
 
             <div className="flex items-center gap-2">
               <span className="hidden sm:inline-block px-2.5 py-1 rounded-full text-[11px] font-mono border border-border bg-card-bg/60 text-text-tertiary">
-                {isRefresh ? "⚡ Fast Mode (3s)" : "🚀 Boot Sequence (5s)"}
+                Deployment simulation
               </span>
               <button
                 onClick={handleSkip}
@@ -266,6 +262,6 @@ export default function PortfolioWelcome() {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>, document.body
   );
 }

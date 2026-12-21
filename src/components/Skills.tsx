@@ -15,7 +15,6 @@ import {
     Activity,
     Workflow,
     Gauge,
-    HardDrive,
     Radio
 } from "lucide-react";
 
@@ -42,7 +41,7 @@ const devopsStream = [
     { name: "Docker", tag: "Multi-Stage", color: "#0db7ed" },
     { name: "Docker Compose", tag: "Multi-Service", color: "#2496ed" },
     { name: "Kubernetes", tag: "Core Concepts", color: "#326ce5" },
-    { name: "Helm", tag: "11 Charts", color: "#0f1689" },
+    { name: "Helm", tag: "Packaging", color: "#0f1689" },
     { name: "AWS VPC & EC2", tag: "Cloud Arch", color: "#ff9900" },
     { name: "AWS ECS & ECR", tag: "Containers", color: "#f59e0b" },
     { name: "Auto Scaling & ALB", tag: "Load Balancer", color: "#ec4899" },
@@ -100,7 +99,7 @@ const domainCategories: Record<
                 title: "Containers & Orchestration",
                 icon: Boxes,
                 accentColor: "#0db7ed",
-                stats: "11 Charts · ECS · -68% Size",
+                stats: "Helm · ECS",
                 architectureHighlight:
                     "Alpine multi-stage builds across Go, Node, Python & Spring PetClinic with Docker Compose, AWS ECS & 11 Helm charts.",
                 tools: [
@@ -115,7 +114,7 @@ const domainCategories: Record<
                 title: "CI/CD & Pipeline Automation",
                 icon: GitBranch,
                 accentColor: "#d33833",
-                stats: "7 Stages · GitHub Actions · Zero CVEs",
+                stats: "7 Stages · GitHub Actions",
                 architectureHighlight:
                     "Automated GitHub Actions CI/CD workflows, 7-stage Jenkins pipelines with distributed SSH agents & YAML configs.",
                 tools: [
@@ -145,7 +144,7 @@ const domainCategories: Record<
                 title: "Observability, SRE & Linux",
                 icon: Activity,
                 accentColor: "#f46800",
-                stats: "99.9% SLA · CloudWatch · Node Exporter",
+                stats: "CloudWatch · Node Exporter",
                 architectureHighlight:
                     "Host & container telemetry with Node Exporter, CloudWatch, Prometheus, Grafana, Nginx proxy, and automated Bash log rotation.",
                 tools: [
@@ -182,7 +181,7 @@ const domainCategories: Record<
                 title: "Inference & Edge AI",
                 icon: Server,
                 accentColor: "#009688",
-                stats: "<180ms P95 · Real-Time Edge",
+                stats: "Edge inference",
                 architectureHighlight:
                     "High-throughput async inference with FastAPI, ONNX Runtime edge pipelines, and local Ollama execution.",
                 tools: [
@@ -249,7 +248,7 @@ const domainCategories: Record<
                 title: "Databases & In-Memory Cache",
                 icon: Database,
                 accentColor: "#336791",
-                stats: "Sub-ms Redis · Zero Drift · ACID",
+                stats: "Redis · ACID",
                 architectureHighlight:
                     "PostgreSQL 16 relational ledgers, sub-millisecond Redis caching, container health management, and persistent storage.",
                 tools: [
@@ -264,7 +263,7 @@ const domainCategories: Record<
                 title: "Streaming, Queues & GitOps",
                 icon: Layers,
                 accentColor: "#dc382d",
-                stats: "Pub/Sub · 1GB+ Async · Git",
+                stats: "Pub/Sub · Async · Git",
                 architectureHighlight:
                     "Apache Kafka event streaming, Celery distributed tasks for 1GB+ PDFs, Git version control, and environment configuration.",
                 tools: [
@@ -399,7 +398,7 @@ export default function Skills() {
                                     >
                                         <Icon className="w-3.5 h-3.5 shrink-0" />
                                         <span>{tab.label}</span>
-                                        <span className={`text-[10px] px-1.5 py-0.2 rounded ${isSelected ? "bg-white/20 text-white" : "bg-card-bg-hover text-text-tertiary"}`}>
+                                        <span className={`text-[10px] px-1.5 py-0.2 rounded ${isSelected ? "bg-white/10 text-white" : "bg-card-bg-hover text-text-tertiary"}`}>
                                             {tab.toolCount}
                                         </span>
                                     </button>
@@ -481,7 +480,7 @@ export default function Skills() {
                     <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 px-3 py-2 rounded-xl bg-card-bg/60 border border-border/60 text-[11px] font-mono text-text-secondary backdrop-blur-sm">
                         <div className="flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="font-bold text-emerald-400">99.9% Production SLA</span>
+                            <span className="font-bold text-emerald-400">Service monitoring</span>
                         </div>
                         <span className="text-border hidden sm:inline">•</span>
                         <div className="flex items-center gap-1.5">

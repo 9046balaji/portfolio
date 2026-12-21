@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
     Cloud,
     Cpu,
@@ -16,7 +16,6 @@ import {
     Boxes,
     Award,
     Activity,
-    CheckCircle2,
     ChevronDown,
     ShieldCheck,
     Lightbulb,
@@ -100,6 +99,8 @@ const stats = [
 ];
 
 export default function About() {
+    const portrait = useRef<HTMLDivElement>(null);
+    const nearPortrait = useInView(portrait, { once: true, margin: "240px" });
     const [showFullBio, setShowFullBio] = useState(false);
 
     return (
@@ -145,14 +146,13 @@ export default function About() {
                         <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
                         {/* Portrait Image Frame */}
-                        <div className="relative aspect-[4/4.5] sm:aspect-[1/1] lg:aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-glass-border bg-card-bg shadow-inner">
-                            <Image
+                        <div ref={portrait} className="relative aspect-[4/4.5] sm:aspect-[1/1] lg:aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-glass-border bg-card-bg shadow-inner">
+                            {nearPortrait && <Image
                                 src="/assets/profile.webp"
                                 alt="Konda Balaji Rao"
                                 fill
-                                priority
                                 className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                            />
+                            />}
                             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-75" />
 
                             {/* Floating Name Badge over image */}
@@ -183,8 +183,10 @@ export default function About() {
                                     <Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-[9px] sm:text-[10px] uppercase font-mono text-text-muted font-bold">Contributions</div>
-                                    <div className="text-[10.5px] sm:text-xs font-bold text-text-primary leading-tight">2,000+ GitHub</div>
+                                    <div className="text-[9px] sm:text-[10px] uppercase font-mono text-text-muted font-bold">GitHub · Dec 2026</div>
+                                    <a href="https://github.com/9046balaji" className="block text-[10.5px] sm:text-xs font-bold text-text-primary leading-tight hover:underline">
+                                        4,436 contributions in 12 months
+                                    </a>
                                 </div>
                             </div>
 
@@ -215,7 +217,7 @@ export default function About() {
                                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                                 <span className="font-semibold">Open to Work</span>
                             </div>
-                            <span className="text-text-secondary text-[10px] sm:text-[11px]">Full-Time &amp; Internships · Ready to Deploy</span>
+                            <span className="text-text-secondary text-[10px] sm:text-[11px]">Full-time roles &amp; internships</span>
                         </div>
 
                         {/* Metadata Footer Under Image */}
@@ -248,15 +250,15 @@ export default function About() {
                             {/* Human, simple biography */}
                             <div className="space-y-3.5 text-text-tertiary text-sm md:text-base leading-relaxed">
                                 <p className="text-text-primary text-base md:text-lg leading-relaxed font-normal">
-                                    I&apos;m <span className="font-bold text-primary">Konda Balaji Rao</span>, a Computer Science student at VFSTR (CGPA: 7.4) who loves turning software deployment into a{' '}
-                                    <span className="font-semibold text-secondary">smooth, automated, and reliable process</span>.
+                                    I&apos;m <span className="font-bold text-primary">Konda Balaji Rao</span>, a B.Tech Computer Science student at VFSTR. I’m in the second semester of my fourth year, specializing in AI and machine learning. I’m looking for{' '}
+                                    <span className="font-semibold text-secondary">full-time engineering roles and internships</span>.
                                 </p>
                                 <div className={`space-y-3.5 ${showFullBio ? "block" : "hidden md:block"}`}>
                                     <p>
                                         My main focus is on <strong>practical cloud and DevOps engineering</strong>: writing automated pipelines with Jenkins and GitHub Actions, packaging applications with Docker and Kubernetes, and managing AWS cloud servers with Terraform code.
                                     </p>
                                     <p>
-                                        I also use my background in AI &amp; Machine Learning to deploy backend services and data tools with Python and FastAPI. As an <strong>AWS Certified Cloud Practitioner</strong> with over <strong>2,000 GitHub contributions</strong>, I am excited to join an engineering team where I can help build and maintain reliable software systems.
+                                        I also use my background in AI &amp; Machine Learning to deploy backend services and data tools with Python and FastAPI. As an <strong>AWS Certified Cloud Practitioner</strong>, I am excited to join an engineering team where I can help build and maintain reliable software systems.
                                     </p>
                                 </div>
                                 <button
