@@ -11,7 +11,7 @@ export const metadata: Metadata = {
         title: "PDF Tools — High-Throughput Document Processing Engine",
         description:
             "Enterprise PDF processing engine with 25+ operations, async Celery workers, OCR, and AES-256 encryption.",
-        url: "https://kbalajirao.dev/projects/pdf-tools",
+        url: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/pdf-tools",
         type: "article",
     },
 };

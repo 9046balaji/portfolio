@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     ArrowLeft, Github, CreditCard, Users, Brain, Shield, Database,
-    Server, Lock, LayoutDashboard, Terminal, Cpu, Globe, Wallet,
-    PieChart, MessageSquare, Bell, Banknote, QrCode, Building2,
-    TrendingUp, Bot, Search, Layers, CheckCircle, GitBranch, Activity, Workflow
+    Server, Lock, LayoutDashboard, Terminal, Globe, Wallet,
+    PieChart, MessageSquare, Bell, Banknote, Building2,
+    TrendingUp, Bot, Search, Layers, CheckCircle, GitBranch, Activity
 } from "lucide-react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -298,7 +297,7 @@ function ArchitectureTab() {
                     {[
                         { step: "1", name: "REQUEST", desc: "User Action", colorStyle: "bg-blue-500/20 border-blue-500/30 text-blue-600 dark:text-blue-400" },
                         { step: "2", name: "VALIDATE", desc: "Auth + Input", colorStyle: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },
-                        { step: "3", name: "PROCESS", desc: "Business Logic", colorStyle: "bg-yellow-500/20 border-yellow-500/30 text-yellow-600 dark:text-yellow-400" },
+                        { step: "3", name: "PROCESS", desc: "Business Logic", colorStyle: "bg-yellow-500/20 border-yellow-500/30 text-yellow-900 dark:text-yellow-400" },
                         { step: "4", name: "LEDGER", desc: "Double-Entry", colorStyle: "bg-green-500/20 border-green-500/30 text-green-600 dark:text-green-400" },
                         { step: "5", name: "RESPONSE", desc: "Return Result", colorStyle: "bg-teal-500/20 border-teal-500/30 text-teal-600 dark:text-teal-400" },
                     ].map((flow) => (
@@ -330,7 +329,7 @@ function DevOpsTab() {
                         </p>
                     </div>
                     <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-mono font-bold">
-                        Pipeline: PASS (40% Faster)
+                        Example pipeline
                     </span>
                 </div>
 
@@ -380,7 +379,7 @@ function DevOpsTab() {
                         <div className="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold">Database Architecture</div>
                         <h3 className="font-bold text-text-primary text-base">PostgreSQL RDS</h3>
                         <p className="text-xs text-text-tertiary leading-relaxed">
-                            Automated snapshot policies, multi-AZ standby failover, and zero ledger drift guarantee for financial records.
+                            Automated snapshot policies, multi-AZ standby failover, and consistency checks for financial records.
                         </p>
                     </div>
                 </div>
@@ -393,13 +392,13 @@ function DevOpsTab() {
                 </h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div className="p-4 rounded-xl bg-card-bg-hover border border-border text-center">
-                        <div className="text-[10px] font-mono text-text-muted">UPTIME SLA</div>
-                        <div className="text-lg font-mono font-bold text-emerald-500 mt-1">99.9% Online</div>
-                        <div className="text-[11px] text-text-tertiary mt-1">Zero downtime rolling updates</div>
+                        <div className="text-[10px] font-mono text-text-muted">DEPLOYMENT</div>
+                        <div className="text-lg font-mono font-bold text-emerald-500 mt-1">Rolling updates</div>
+                        <div className="text-[11px] text-text-tertiary mt-1">Gradual service replacement</div>
                     </div>
                     <div className="p-4 rounded-xl bg-card-bg-hover border border-border text-center">
                         <div className="text-[10px] font-mono text-text-muted">CI/CD VELOCITY</div>
-                        <div className="text-lg font-mono font-bold text-primary mt-1">40% Faster</div>
+                        <div className="text-lg font-mono font-bold text-primary mt-1">Jenkins</div>
                         <div className="text-[11px] text-text-tertiary mt-1">Parallel test & build stages</div>
                     </div>
                     <div className="p-4 rounded-xl bg-card-bg-hover border border-border text-center">
@@ -571,7 +570,6 @@ function SecurityTab() {
 export default function AuraBankProject() {
     const [activeTab, setActiveTab] = useState("overview");
 
-    const router = useRouter();
 
     const renderTabContent = () => {
         switch (activeTab) {
@@ -593,9 +591,9 @@ export default function AuraBankProject() {
                 <section className="relative py-16 px-4 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
                     <div className="max-w-6xl mx-auto relative z-10">
-                        <button onClick={() => router.back()} className="inline-flex items-center gap-2 text-text-tertiary hover:text-text-primary mb-8 transition-colors">
+                        <Link href="/#projects" className="inline-flex items-center gap-2 text-text-tertiary hover:text-text-primary mb-8 transition-colors">
                             <ArrowLeft className="w-4 h-4" /> Back to Projects
-                        </button>
+                        </Link>
 
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -645,12 +643,13 @@ export default function AuraBankProject() {
                 </section>
 
                 {/* Tabs Section */}
-                <section className="py-8 px-4 border-b border-border sticky top-16 bg-background/80 backdrop-blur-md z-20">
+                <section className="py-2 px-4 border-b border-border lg:sticky lg:top-16 bg-background/80 backdrop-blur-md z-20">
                     <div className="max-w-6xl mx-auto">
                         <div className="flex gap-2 overflow-x-auto pb-2">
                             {tabs.map((tab) => (
                                 <button
                                     key={tab.id}
+                                    aria-pressed={activeTab === tab.id}
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -671,10 +670,10 @@ export default function AuraBankProject() {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeTab}
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 5 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.2 }}
+                                exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                                transition={{ duration: 0.16, ease: "easeOut" }}
                             >
                                 {renderTabContent()}
                             </motion.div>

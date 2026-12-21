@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    ArrowLeft, Github, Brain, Activity, ShieldCheck, Layers, Workflow, Server,
+    ArrowLeft, Github, Brain, ShieldCheck, Layers, Workflow, Server,
     Database, Wrench, Bot, Cpu, Heart, Zap, Search, FileText, Globe, Lock,
-    AlertTriangle, CheckCircle, ArrowRight, Terminal, BarChart2, MessageSquare,
+    AlertTriangle, CheckCircle, Terminal, BarChart2, MessageSquare,
     Sparkles, Eye, Shield, Stethoscope, Pill, Siren, Clock
 } from "lucide-react";
 import Link from "next/link";
@@ -22,7 +21,7 @@ const tabs = [
 ];
 
 const keyStats = [
-    { value: "55K+", label: "Lines of Code", icon: Terminal, color: "from-blue-500 to-cyan-500" },
+    { value: "Python", label: "Backend", icon: Terminal, color: "from-blue-500 to-cyan-500" },
     { value: "220+", label: "Python Files", icon: FileText, color: "from-purple-500 to-pink-500" },
     { value: "50+", label: "API Endpoints", icon: Globe, color: "from-green-500 to-emerald-500" },
     { value: "10", label: "AI Agents", icon: Bot, color: "from-orange-500 to-red-500" },
@@ -39,7 +38,7 @@ const COLOR_STYLES: Record<string, { bg: string; border: string; text: string; h
     green: { bg: "bg-green-500/10", border: "border-green-500/20", text: "text-green-600 dark:text-green-400", hoverBorder: "hover:border-green-500/40" },
     teal: { bg: "bg-teal-500/10", border: "border-teal-500/20", text: "text-teal-600 dark:text-teal-400", hoverBorder: "hover:border-teal-500/40" },
     cyan: { bg: "bg-cyan-500/10", border: "border-cyan-500/20", text: "text-cyan-600 dark:text-cyan-400", hoverBorder: "hover:border-cyan-500/40" },
-    yellow: { bg: "bg-yellow-500/10", border: "border-yellow-500/20", text: "text-yellow-600 dark:text-yellow-400", hoverBorder: "hover:border-yellow-500/40" },
+    yellow: { bg: "bg-yellow-500/10", border: "border-yellow-500/20", text: "text-yellow-900 dark:text-yellow-400", hoverBorder: "hover:border-yellow-500/40" },
     primary: { bg: "bg-primary/10", border: "border-primary/20", text: "text-primary", hoverBorder: "hover:border-primary/40" },
 };
 
@@ -150,7 +149,7 @@ function OverviewTab() {
                     <strong>My Solution:</strong> I built a <span className="text-primary font-semibold">&quot;Confidence Decay&quot;</span> mechanism.
                     If the Critic rejects an answer twice, the system switches to a &quot;Safe Uncertainty&quot; mode — it honestly
                     tells the user it couldn&apos;t find a perfect answer, rather than getting stuck forever.
-                    This made the system <span className="text-green-500 font-semibold">100% more reliable</span>.
+                    This gives the system a fallback when a service fails.
                 </p>
             </section>
         </div>
@@ -297,7 +296,7 @@ function FeaturesTab() {
                     <Search className="text-secondary w-6 h-6" /> Self-Correcting Knowledge Retrieval
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    Before answering, HeartGuard searches through <strong className="text-text-primary">125K+ medical documents</strong> from
+                    Before answering, HeartGuard searches through <strong className="text-text-primary">medical documents</strong> from
                     trusted sources like StatPearls and PubMed — then it <em>grades its own answer</em> for accuracy.
                 </p>
 
@@ -413,7 +412,7 @@ function FeaturesTab() {
                     <Lock className="text-green-500 w-6 h-6" /> Security &amp; Privacy
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    Built with healthcare-grade security from day one. Your health data stays private and protected.
+                    Built with access controls from day one. Your health data stays private and protected.
                 </p>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -520,7 +519,7 @@ function TechTab() {
                     {/* RAG + Knowledge */}
                     <div className="px-6 py-3 bg-teal-50 dark:bg-teal-500/20 border border-teal-300 dark:border-teal-500/50 rounded-lg text-teal-600 dark:text-teal-300 w-full max-w-lg text-center">
                         <div className="font-bold mb-1">📚 Self-Correcting RAG Pipeline</div>
-                        <div className="text-xs text-text-tertiary">125K+ docs • ChromaDB • MedCPT Embeddings • Hallucination Grader</div>
+                        <div className="text-xs text-text-tertiary">docs • ChromaDB • MedCPT Embeddings • Hallucination Grader</div>
                     </div>
                     <div className="w-0.5 h-6 bg-border"></div>
 
@@ -578,7 +577,7 @@ function TechTab() {
                         { label: "API Layer", desc: "FastAPI endpoints — handles all user requests and authentication", color: "blue" },
                         { label: "Orchestration", desc: "LangGraph routes every request to the right specialist agent", color: "purple" },
                         { label: "Intelligence", desc: "8 AI agents + MedGemma model work together to answer questions", color: "pink" },
-                        { label: "Knowledge", desc: "RAG pipeline searches 125K+ docs and patient memory for accurate answers", color: "teal" },
+                        { label: "Knowledge", desc: "RAG pipeline searches docs and patient memory for accurate answers", color: "teal" },
                         { label: "Data & Security", desc: "PostgreSQL + ChromaDB + Redis — all encrypted, all HIPAA-ready", color: "green" },
                     ].map((layer, idx) => {
                         const style = COLOR_STYLES[layer.color] || COLOR_STYLES.primary;
@@ -631,7 +630,7 @@ function TechTab() {
                         </div>
                         <p className="text-sm text-text-tertiary mb-3">Vector database — powers the RAG pipeline by searching through medical documents.</p>
                         <div className="text-xs text-text-muted space-y-1">
-                            <div>• 125K+ medical document embeddings</div>
+                            <div>• medical document embeddings</div>
                             <div>• MedCPT 768-dim text vectors</div>
                             <div>• SigLIP 1152-dim image vectors</div>
                             <div>• Cosine similarity search</div>
@@ -666,7 +665,7 @@ function TechTab() {
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {[
-                        { name: "Medical Knowledge Search", desc: "Searches through 125K+ medical documents to find relevant information", icon: Search, color: "blue" },
+                        { name: "Medical Knowledge Search", desc: "Searches through medical documents to find relevant information", icon: Search, color: "blue" },
                         { name: "Drug Safety Checker", desc: "Checks FDA databases for drug interactions, side effects, and recalls", icon: ShieldCheck, color: "green" },
                         { name: "Medical Image Analysis", desc: "Analyzes medical images including X-rays and DICOM files", icon: Eye, color: "purple" },
                         { name: "Web Research", desc: "Searches the web for latest medical information when local sources aren't enough", icon: Globe, color: "teal" },
@@ -710,7 +709,6 @@ function TechTab() {
 }
 
 export default function HeartGuardCaseStudy() {
-    const router = useRouter();
     const [activeTab, setActiveTab] = useState("overview");
 
     const renderTabContent = () => {
@@ -741,9 +739,9 @@ export default function HeartGuardCaseStudy() {
                         transition={{ duration: 0.5 }}
                         className="mb-12"
                     >
-                        <button onClick={() => router.back()} className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
+                        <Link href="/#projects" className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
                             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Projects
-                        </button>
+                        </Link>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-4">
                             HeartGuard <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI</span>
@@ -786,6 +784,7 @@ export default function HeartGuardCaseStudy() {
                             {tabs.map((tab) => (
                                 <button
                                     key={tab.id}
+                                    aria-pressed={activeTab === tab.id}
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -803,10 +802,10 @@ export default function HeartGuardCaseStudy() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.2 }}
+                            exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                            transition={{ duration: 0.16, ease: "easeOut" }}
                         >
                             {renderTabContent()}
                         </motion.div>

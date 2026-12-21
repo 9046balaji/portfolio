@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    ArrowLeft, Github, FileText, Server, Lock, Zap, Database, Cpu, FolderTree,
+    ArrowLeft, Github, FileText, Server, Lock, Zap, Cpu, FolderTree,
     Settings, RefreshCw, Split, Merge, RotateCw, Image, FileKey, Scissors,
     Download, Upload, Shield, Eye, Terminal, Globe, Code, CheckCircle
 } from "lucide-react";
@@ -321,7 +320,7 @@ function APITab() {
                                 <td className="py-2 px-3">
                                     <span className={`px-2 py-0.5 rounded text-xs font-mono ${api.method === "GET" ? "bg-green-100 dark:bg-green-500/20 text-green-600 dark:text-green-300" :
                                             api.method === "POST" ? "bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300" :
-                                                "bg-yellow-100 dark:bg-yellow-500/20 text-yellow-600 dark:text-yellow-300"
+                                                "bg-yellow-100 dark:bg-yellow-500/20 text-yellow-900 dark:text-yellow-300"
                                         }`}>
                                         {api.method}
                                     </span>
@@ -509,7 +508,7 @@ function ArchitectureTab() {
                     <div className="w-0.5 h-6 bg-border"></div>
 
                     {/* PDF Processor */}
-                    <div className="px-6 py-3 bg-yellow-100 dark:bg-yellow-500/20 border border-yellow-500/50 rounded-lg text-yellow-600 dark:text-yellow-300 w-full max-w-2xl">
+                    <div className="px-6 py-3 bg-yellow-100 dark:bg-yellow-500/20 border border-yellow-500/50 rounded-lg text-yellow-900 dark:text-yellow-300 w-full max-w-2xl">
                         <div className="font-bold text-center mb-2">📄 PDF PROCESSOR (Mixin Classes)</div>
                         <div className="flex flex-wrap gap-2 justify-center">
                             {["Edit (merge/split)", "Security (encrypt)", "Transform (rotate)", "Convert (formats)", "OCR (Tesseract)"].map(m => (
@@ -580,7 +579,7 @@ function ArchitectureTab() {
                     {[
                         { step: "1", name: "UPLOAD", desc: "File Received", style: "bg-blue-500/20 border-blue-500/30 text-blue-600 dark:text-blue-400" },
                         { step: "2", name: "QUEUE", desc: "Redis Task", style: "bg-red-500/20 border-red-500/30 text-red-600 dark:text-red-400" },
-                        { step: "3", name: "PROCESS", desc: "Celery Worker", style: "bg-yellow-500/20 border-yellow-500/30 text-yellow-600 dark:text-yellow-400" },
+                        { step: "3", name: "PROCESS", desc: "Celery Worker", style: "bg-yellow-500/20 border-yellow-500/30 text-yellow-900 dark:text-yellow-400" },
                         { step: "4", name: "STORE", desc: "Save Output", style: "bg-green-500/20 border-green-500/30 text-green-600 dark:text-green-400" },
                         { step: "5", name: "NOTIFY", desc: "WebSocket", style: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },
                     ].map((flow) => (
@@ -722,7 +721,6 @@ function ConfigTab() {
 }
 
 export default function PDFToolsCaseStudy() {
-    const router = useRouter();
     const [activeTab, setActiveTab] = useState("overview");
 
     const renderTabContent = () => {
@@ -749,9 +747,9 @@ export default function PDFToolsCaseStudy() {
                         transition={{ duration: 0.5 }}
                         className="mb-12"
                     >
-                        <button onClick={() => router.back()} className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
+                        <Link href="/#projects" className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
                             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Projects
-                        </button>
+                        </Link>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-4">PDF Tools</h1>
                         <p className="text-xl md:text-2xl text-secondary font-mono mb-6">High-Throughput Document Processing Engine</p>
@@ -790,6 +788,7 @@ export default function PDFToolsCaseStudy() {
                             {tabs.map((tab) => (
                                 <button
                                     key={tab.id}
+                                    aria-pressed={activeTab === tab.id}
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -807,10 +806,10 @@ export default function PDFToolsCaseStudy() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.2 }}
+                            exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                            transition={{ duration: 0.16, ease: "easeOut" }}
                         >
                             {renderTabContent()}
                         </motion.div>

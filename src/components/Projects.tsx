@@ -21,7 +21,6 @@ import {
     ChevronUp,
     Gauge
 } from "lucide-react";
-import Link from "next/link";
 
 type ProjectCategory = "all" | "core" | "devops";
 
@@ -32,7 +31,6 @@ interface ProjectItem {
     category: "core" | "devops";
     badge: string;
     icon: typeof Cpu;
-    metric: string;
     description: string;
     infraTags: string[];
     aiCoreTags: string[];
@@ -53,14 +51,13 @@ const projects: ProjectItem[] = [
         category: "core",
         badge: "AI & Healthcare",
         icon: Activity,
-        metric: "<180ms RAG Latency · 99.2% Clinical Precision",
         description:
-            "Clinical-grade cardiac assistant featuring 10 LangGraph agents, self-verifying RAG over 125K+ medical papers, and local MedGemma 4B with TurboQuant KV Cache Compression.",
+            "Cardiac research assistant featuring 10 LangGraph agents, self-verifying RAG over medical papers, and local MedGemma 4B with TurboQuant KV Cache Compression.",
         infraTags: ["FastAPI", "PostgreSQL", "Docker", "ChromaDB"],
         aiCoreTags: ["LangGraph", "MedGemma 4B", "TurboQuant", "Self-RAG"],
         points: [
             "Local MedGemma 4B with TurboQuant 4-bit key / 8-bit value KV cache compression & 7168-token budget.",
-            "Self-correcting RAG pipeline verifying diagnostic hypotheses against 125K+ clinical documents.",
+            "Self-correcting RAG pipeline verifying diagnostic hypotheses against clinical documents.",
         ],
         links: {
             github: "https://github.com/9046balaji/Heart",
@@ -75,7 +72,6 @@ const projects: ProjectItem[] = [
         category: "core",
         badge: "Fintech & SRE",
         icon: Server,
-        metric: "40% Faster CI/CD · Zero Ledger Drift",
         description:
             "Integrated digital banking system on double-entry ledger with ML fraud detection. Enhanced with a 7-stage declarative Jenkins pipeline, Terraform IaC, Helm charts, and Prometheus/Grafana.",
         infraTags: ["Jenkins CI/CD", "Terraform", "Helm", "Prometheus", "Docker"],
@@ -97,7 +93,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Docker & Compose",
         icon: Boxes,
-        metric: "68% Smaller Images · 0 Vulnerabilities",
         description:
             "Production containerization repository showcasing multi-stage Docker compilation across Go, Node.js/Express, and Spring PetClinic, along with isolated multi-container Docker Compose architectures.",
         infraTags: ["Docker Multi-Stage", "Docker Compose", "Nginx Alpine", "Networking"],
@@ -118,7 +113,6 @@ const projects: ProjectItem[] = [
         category: "core",
         badge: "Distributed Systems",
         icon: FileText,
-        metric: "1GB+ Async File Stream · 0 UI Lag",
         description:
             "Handles 1GB+ PDF documents without blocking the main thread. Dual-interface architecture (FastAPI REST + Flask UI) driven by Celery and Redis distributed task queues, Tesseract OCR, and zlib compression.",
         infraTags: ["Celery Queues", "Redis Caching", "Render YAML", "WebSockets"],
@@ -140,7 +134,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Jenkins CI/CD",
         icon: Cloud,
-        metric: "100% SSH Isolated · Automated JUnit Tests",
         description:
             "Dockerized enterprise Jenkins controller and worker agent cluster communicating over SSH remoting, configured with automated workspace sanitization, JDK 17, Gradle 8.5, and automated JUnit test analytics.",
         infraTags: ["Jenkins Controller", "SSH Remoting", "Docker Agent", "CI/CD"],
@@ -161,7 +154,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Bash & Linux",
         icon: Terminal,
-        metric: "100% Race Lock Guard · Nginx CSV Reports",
         description:
             "A structured collection of shell automation utilities engineered for production DevOps environments, including concurrency lock prevention, automated log rotation, CSV metrics extraction, and automated deployment.",
         infraTags: ["Linux Sysadmin", "Docker CLI", "Cron Automation", "Nginx Logs"],
@@ -184,7 +176,6 @@ const projects: ProjectItem[] = [
         category: "core",
         badge: "Healthcare System",
         icon: ShieldCheck,
-        metric: "0 Booking Collisions · Hardened Security",
         description:
             "Full-stack appointment and clinical resource management platform with collision-free scheduling, multi-role access control, and hardened REST APIs built on Node.js and PostgreSQL.",
         infraTags: ["PostgreSQL Constraints", "Rate Limiting", "Helmet.js", "Docker"],
@@ -205,7 +196,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Container / Nginx",
         icon: Server,
-        metric: "<50ms Static Latency · GitHub Actions CI",
         description:
             "Lightweight containerized web server built on Alpine Linux and Nginx. Orchestrated with Docker Compose, featuring persistent logging volumes, custom routing configurations, and automated GitHub Actions verification.",
         infraTags: ["Nginx Alpine", "Docker Compose", "GitHub Actions", "Volumes"],
@@ -225,7 +215,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Java & CI/CD",
         icon: Layers,
-        metric: "100% Automated Gradle CI · Zero Downtime",
         description:
             "RESTful microservice built with Spring Boot 3.2 and Java 17, featuring automated Gradle build cycles, unit test validation, and continuous integration pipelines orchestrated via GitHub Actions.",
         infraTags: ["GitHub Actions", "Gradle Automation", "CI/CD Pipeline"],
@@ -245,7 +234,6 @@ const projects: ProjectItem[] = [
         category: "core",
         badge: "Machine Learning",
         icon: Binary,
-        metric: "34 Academic Notebooks · SHAP Explainability",
         description:
             "A comprehensive research and implementation repository of 34 Jupyter notebooks covering machine learning, deep learning neural networks, computer vision, and explainable medical AI.",
         infraTags: ["Colab GPU", "Jupyter", "Model Checkpointing"],
@@ -266,7 +254,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Git & VCS",
         icon: GitBranch,
-        metric: "GitFlow & Trunk Specs · Submodule Workflows",
         description:
             "An in-depth guide and reference architecture for enterprise Git workflows, covering submodules, subtrees, automation hooks, branching strategies, stashing, and conflict resolution.",
         infraTags: ["Git Hooks", "Submodules", "Subtrees", "Automation"],
@@ -286,7 +273,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "Linux Sysadmin",
         icon: Terminal,
-        metric: "Systemd Profiling · Zero Crash Diagnostics",
         description:
             "Hands-on Linux toolkit tailored for DevOps engineers, covering kernel parameters, systemd service management, process profiling, network troubleshooting, and file permission models.",
         infraTags: ["Linux Kernel", "Systemd Units", "Networking", "Security"],
@@ -306,7 +292,6 @@ const projects: ProjectItem[] = [
         category: "devops",
         badge: "GitHub Actions",
         icon: Cloud,
-        metric: "100% PR Test Coverage · Zero Regressions",
         description:
             "Declarative CI/CD pipeline automation repository utilizing GitHub Actions to orchestrate syntax linting, unit test execution, container builds, and automated deployments.",
         infraTags: ["GitHub Actions", "Matrix Builds", "Container Deploy", "Secrets"],
@@ -391,7 +376,7 @@ export default function Projects() {
                         DevOps, Cloud &amp; AI Systems
                     </h2>
                     <p className="text-text-tertiary max-w-2xl mx-auto text-sm md:text-base">
-                        Real-world platforms engineered with verifiable performance metrics, automated delivery pipelines, and production applied AI.
+                        Explore my projects in automated delivery, cloud infrastructure and applied AI.
                     </p>
                 </motion.div>
 
@@ -402,6 +387,7 @@ export default function Projects() {
                         return (
                             <button
                                 key={cat.id}
+                                aria-pressed={activeCategory === cat.id}
                                 onClick={() => handleCategoryChange(cat.id as ProjectCategory)}
                                 className={`shrink-0 px-3.5 sm:px-4 py-2 rounded-full text-xs md:text-sm font-medium transition-all duration-300 flex items-center gap-2 cursor-pointer ${
                                     isActive
@@ -413,7 +399,7 @@ export default function Projects() {
                                 <span
                                     className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
                                         isActive
-                                            ? "bg-white/20 text-white"
+                                            ? "bg-white/10 text-white"
                                             : "bg-card-bg-hover text-text-muted"
                                     }`}
                                 >
@@ -436,10 +422,10 @@ export default function Projects() {
                                 <motion.div
                                     key={project.id}
                                     layout
-                                    initial={{ opacity: 0, scale: 0.95, y: 16 }}
-                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                    exit={{ opacity: 0, scale: 0.95, y: -16 }}
-                                    transition={{ duration: 0.3, delay: index * 0.04 }}
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                                    transition={{ duration: 0.22, ease: "easeOut", delay: Math.min(index, 4) * 0.025 }}
                                     className="bg-card-bg border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 group flex flex-col hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 backdrop-blur-md"
                                 >
                                     <div className="p-4 sm:p-5 flex-grow flex flex-col">
@@ -465,7 +451,7 @@ export default function Projects() {
                                         <div className="mb-3 p-2 rounded-lg bg-card-bg-hover border border-border-subtle flex items-center gap-2">
                                             <Gauge className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                                             <span className="text-[10.5px] sm:text-[11px] font-mono font-medium text-text-secondary leading-none">
-                                                {project.metric}
+                                                {project.infraTags.slice(0, 2).join(" · ")}
                                             </span>
                                         </div>
 
@@ -546,12 +532,12 @@ export default function Projects() {
                                                 <Github className="w-3.5 h-3.5" /> View Code
                                             </a>
                                             {project.links.demo && (
-                                                <Link
+                                                <a
                                                     href={project.links.demo}
                                                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-white transition-all py-1 px-2.5 rounded-md bg-primary/10 hover:bg-primary border border-primary/20"
                                                 >
                                                     Case Study <ExternalLink className="w-3 h-3" />
-                                                </Link>
+                                                </a>
                                             )}
                                         </div>
                                     </div>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
         title: "ML & Deep Learning Showcase — 34 Jupyter Notebooks",
         description:
             "34 Jupyter notebooks covering ML, Deep Learning, Computer Vision, and Image Processing.",
-        url: "https://kbalajirao.dev/projects/ml-showcase",
+        url: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/ml-showcase",
         type: "article",
     },
 };

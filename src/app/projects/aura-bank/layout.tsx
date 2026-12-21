@@ -11,7 +11,7 @@ export const metadata: Metadata = {
         title: "Aura Bank — AI-Powered Banking Management System",
         description:
             "Full-stack banking system with React 19, Node.js, PostgreSQL, and AI-powered fraud detection and loan analysis.",
-        url: "https://kbalajirao.dev/projects/aura-bank",
+        url: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/aura-bank",
         type: "article",
     },
 };

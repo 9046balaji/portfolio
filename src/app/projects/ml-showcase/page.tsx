@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     ArrowLeft, Github, ExternalLink, Brain, Eye, Cpu, BarChart3, Heart,
@@ -279,7 +278,6 @@ const categoryLabels: Record<string, string> = {
 };
 
 export default function MLShowcase() {
-    const router = useRouter();
     const [activeTab, setActiveTab] = useState("all");
 
     const filteredProjects = activeTab === "all"
@@ -301,9 +299,9 @@ export default function MLShowcase() {
                         transition={{ duration: 0.5 }}
                         className="mb-12 text-center"
                     >
-                        <button onClick={() => router.back()} className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
+                        <Link href="/#projects" className="inline-flex items-center text-text-tertiary hover:text-primary mb-6 transition-colors">
                             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Projects
-                        </button>
+                        </Link>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-4">ML & Deep Learning Showcase</h1>
                         <p className="text-xl text-text-tertiary mb-6">
@@ -351,7 +349,7 @@ export default function MLShowcase() {
                         className="mb-12"
                     >
                         <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
-                            <Zap className="text-yellow-600 dark:text-yellow-400" /> Featured Projects
+                            <Zap className="text-yellow-900 dark:text-yellow-400" /> Featured Projects
                         </h2>
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {featuredProjects.map((project, idx) => {
@@ -394,6 +392,7 @@ export default function MLShowcase() {
                             {tabs.map((tab) => (
                                 <button
                                     key={tab.id}
+                                    aria-pressed={activeTab === tab.id}
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -416,10 +415,10 @@ export default function MLShowcase() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.2 }}
+                            exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                            transition={{ duration: 0.16, ease: "easeOut" }}
                             className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
                         >
                             {filteredProjects.map((project, idx) => {
