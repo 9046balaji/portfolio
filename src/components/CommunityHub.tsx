@@ -17,53 +17,39 @@ import {
   ShieldCheck,
   Award,
   ArrowUpRight,
-  Trash2,
   ChevronDown,
 } from "lucide-react";
-import { getSupabase } from "@/lib/supabase";
+async function loadDatabase() {
+  const { getSupabase } = await import("@/lib/supabase");
+  return getSupabase();
+}
 
 // ── Role Type Options for Inquiries (Highlighting Internships) ──
 const ROLE_OPTIONS = [
-  "Cloud & DevOps Internship",
   "Full-Time DevOps Engineer",
+  "Cloud & DevOps Internship",
+  "DevSecOps Engineer",
+  "AI Infrastructure & MLOps Internship",
+  "Applied AI Engineer",
   "Site Reliability Engineer (SRE)",
   "Cloud & Platform Engineer",
   "AI/ML Infrastructure Engineer",
   "General Collaboration / Other",
 ];
 
-// ── Realistic Seeded Guestbook Endorsements ──
-const INITIAL_GUESTBOOK = [
-  {
-    id: 1,
-    name: "Vikram Sharma",
-    role: "Senior DevOps Lead",
-    message: "Reviewed the Aura Bank Jenkins pipeline and Helm charts. Exceptionally clean multi-stage Docker builds for an early-career engineer.",
-    timestamp: "2 days ago",
-  },
-  {
-    id: 2,
-    name: "Ananya Patel",
-    role: "Cloud Platform Engineer",
-    message: "Loved the Terraform modular architecture and S3 remote state locking. Keep up the high engineering bar!",
-    timestamp: "4 days ago",
-  },
-  {
-    id: 3,
-    name: "Dr. K. Srinivas",
-    role: "Faculty Mentor · VFSTR",
-    message: "Balaji has consistently displayed outstanding practical problem-solving in infrastructure automation, Linux, and AI models.",
-    timestamp: "1 week ago",
-  },
-];
+type Entry = {
+  id: number;
+  name: string;
+  role: string;
+  message: string;
+  timestamp: string;
+};
 
-// ── 6 Expanded & Clear Community Roadmap Poll Options ──
 const POLL_OPTIONS = [
   {
     id: "eks-karpenter",
     title: "AWS EKS Multi-Region Cluster & Karpenter",
-    detail: "Zero-node autoscaling with Karpenter, Spot instance cost optimization (-70%), and Route 53 active-active failover across AWS regions.",
-    initialVotes: 54,
+    detail: "Zero-node autoscaling with Karpenter, Spot instance cost optimization , and Route 53 active-active failover across AWS regions.",
     badge: "Kubernetes & AWS",
     tools: "EKS · Karpenter · Helm · Route 53",
   },
@@ -71,7 +57,6 @@ const POLL_OPTIONS = [
     id: "argocd-gitops",
     title: "ArgoCD GitOps & Progressive Canary Rollouts",
     detail: "Declarative GitOps deployment with Argo Rollouts, automated progressive traffic shifting, and Prometheus metric-based automated rollbacks.",
-    initialVotes: 68,
     badge: "GitOps & CI/CD",
     tools: "ArgoCD · Rollouts · Prometheus · GitHub",
   },
@@ -79,7 +64,6 @@ const POLL_OPTIONS = [
     id: "vault-mtls",
     title: "Zero-Trust DevSecOps with HashiCorp Vault",
     detail: "Dynamic database credentials leasing, mTLS service-to-service encryption with Istio mesh, and Trivy automated image security gates in CI/CD.",
-    initialVotes: 43,
     badge: "DevSecOps & Security",
     tools: "HashiCorp Vault · Istio · Trivy · mTLS",
   },
@@ -87,7 +71,6 @@ const POLL_OPTIONS = [
     id: "otel-jaeger",
     title: "Full-Stack Observability with OpenTelemetry",
     detail: "End-to-end distributed P95/P99 latency tracing across microservices using OpenTelemetry Collector, Grafana Tempo, and Loki centralized logs.",
-    initialVotes: 47,
     badge: "SRE & Telemetry",
     tools: "OTel · Tempo · Loki · Prometheus",
   },
@@ -95,7 +78,6 @@ const POLL_OPTIONS = [
     id: "serverless-aws",
     title: "Serverless Event-Driven Platform on AWS",
     detail: "Modular Terraform IaC provisioning AWS Lambda, Amazon EventBridge bus, SQS FIFO queues, DynamoDB streams, and CloudWatch alarms.",
-    initialVotes: 38,
     badge: "Cloud Architecture",
     tools: "Terraform · Lambda · EventBridge · SQS",
   },
@@ -103,7 +85,6 @@ const POLL_OPTIONS = [
     id: "mlops-kserve",
     title: "Production MLOps on Kubernetes with KServe",
     detail: "High-throughput model serving with KServe v2 data plane, NVIDIA Triton Inference Server, Ray distributed training cluster, and MLflow registry.",
-    initialVotes: 59,
     badge: "MLOps & AI Systems",
     tools: "KServe · Triton · Ray · MLflow",
   },
@@ -111,14 +92,14 @@ const POLL_OPTIONS = [
 
 // ── 1-Click Skill Endorsement Catalog ──
 const INITIAL_ENDORSEMENTS: Record<string, { label: string; icon: string; count: number; category: string }> = {
-  docker: { label: "Docker & Containers", icon: "🐳", count: 86, category: "Containers" },
-  jenkins: { label: "7-Stage Jenkins CI/CD", icon: "🛠️", count: 94, category: "Automation" },
-  aws: { label: "AWS Cloud Infrastructure", icon: "☁️", count: 78, category: "Cloud" },
-  terraform: { label: "Terraform Modular IaC", icon: "📜", count: 71, category: "IaC" },
-  k8s: { label: "Kubernetes & Helm", icon: "☸️", count: 64, category: "Orchestration" },
-  prometheus: { label: "Prometheus & Grafana SRE", icon: "📈", count: 57, category: "Observability" },
-  linux: { label: "Linux Sysadmin & Bash", icon: "🐧", count: 81, category: "Systems" },
-  fastapi: { label: "FastAPI Model Serving", icon: "⚡", count: 49, category: "AI/ML" },
+  docker: { label: "Docker & Containers", icon: "🐳", count: 0, category: "Containers" },
+  jenkins: { label: "7-Stage Jenkins CI/CD", icon: "🛠️", count: 0, category: "Automation" },
+  aws: { label: "AWS Cloud Infrastructure", icon: "☁️", count: 0, category: "Cloud" },
+  terraform: { label: "Terraform Modular IaC", icon: "📜", count: 0, category: "IaC" },
+  k8s: { label: "Kubernetes & Helm", icon: "☸️", count: 0, category: "Orchestration" },
+  prometheus: { label: "Prometheus & Grafana SRE", icon: "📈", count: 0, category: "Observability" },
+  linux: { label: "Linux Sysadmin & Bash", icon: "🐧", count: 0, category: "Systems" },
+  fastapi: { label: "FastAPI Model Serving", icon: "⚡", count: 0, category: "AI/ML" },
 };
 
 function getVisitorId(): string {
@@ -144,7 +125,7 @@ export default function CommunityHub() {
   const [inquirySent, setInquirySent] = useState(false);
 
   // ── 2. Guestbook State ──
-  const [guestbookEntries, setGuestbookEntries] = useState(INITIAL_GUESTBOOK);
+  const [guestbookEntries, setGuestbookEntries] = useState<Entry[]>([]);
   const [gbName, setGbName] = useState("");
   const [gbRole, setGbRole] = useState("Fellow Engineer");
   const [gbMessage, setGbMessage] = useState("");
@@ -152,105 +133,53 @@ export default function CommunityHub() {
   const [gbSuccess, setGbSuccess] = useState(false);
 
   // ── 3. Roadmap Poll State ──
-  const [pollVotes, setPollVotes] = useState<Record<string, number>>({
-    "eks-karpenter": 54,
-    "argocd-gitops": 68,
-    "vault-mtls": 43,
-    "otel-jaeger": 47,
-    "serverless-aws": 38,
-    "mlops-kserve": 59,
-  });
+  const [pollVotes, setPollVotes] = useState<Record<string, number>>({});
+  const [inquiryError, setInquiryError] = useState("");
+  const [guestError, setGuestError] = useState("");
   const [userVotedOption, setUserVotedOption] = useState<string | null>(null);
 
   // ── 4. Skill Endorsements State ──
   const [endorsements, setEndorsements] = useState(INITIAL_ENDORSEMENTS);
   const [userEndorsed, setUserEndorsed] = useState<Record<string, boolean>>({});
 
-  // ── Load Local Storage on Mount ──
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    let active = true;
+    if (activeTab !== "guestbook") return;
+    async function loadCommunity() {
+      const db = await loadDatabase();
+      if (!db) return;
+      const { data, error } = await db.from("guestbook_entries")
+        .select("id,name,role_badge,message,created_at")
+        .order("created_at", { ascending: false }).limit(10);
+      if (!active || error || !data) return;
+      setGuestbookEntries(current => [
+        ...current,
+        ...data.filter(row => !current.some(entry => entry.id === row.id)).map(row => ({
+          id: row.id, name: row.name, role: row.role_badge || "Visitor",
+          message: row.message, timestamp: new Date(row.created_at).toLocaleDateString()
+        }))
+      ]);
+    }
+    loadCommunity();
+    return () => { active = false; };
+  }, [activeTab]);
 
-    // Load saved guestbook entries (auto-purging test/spam entries like 'hh')
-    const savedGB = localStorage.getItem("portfolio_guestbook_entries");
-    if (savedGB) {
+  useEffect(() => {
+    const restore = requestAnimationFrame(() => {
       try {
-        const parsed = JSON.parse(savedGB);
-        if (Array.isArray(parsed)) {
-          // Filter out test entries like 'hh', blank messages, or spam
-          const cleaned = parsed
-            .filter(
-              (item: any) =>
-                item &&
-                item.message &&
-                item.message.trim().toLowerCase() !== "hh" &&
-                item.message.trim().toLowerCase() !== "test" &&
-                item.message.trim().length > 2
-            )
-            .map((item: any) => ({ ...item, isUserEntry: true }));
-
-          localStorage.setItem("portfolio_guestbook_entries", JSON.stringify(cleaned));
-          setGuestbookEntries([...cleaned, ...INITIAL_GUESTBOOK]);
+        const vote = localStorage.getItem("portfolio_user_voted_option");
+        if (vote && POLL_OPTIONS.some(option => option.id === vote)) {
+          setUserVotedOption(vote);
+          setPollVotes({ [vote]: 1 });
         }
-      } catch {}
-    }
-
-    // Load poll state
-    const savedPoll = localStorage.getItem("portfolio_poll_votes");
-    if (savedPoll) {
-      try {
-        setPollVotes((prev) => ({ ...prev, ...JSON.parse(savedPoll) }));
-      } catch {}
-    }
-
-    const savedUserVote = localStorage.getItem("portfolio_user_voted_option");
-    if (savedUserVote) {
-      setUserVotedOption(savedUserVote);
-    }
-
-    // Load endorsements state
-    const savedEndorsements = localStorage.getItem("portfolio_endorsements");
-    if (savedEndorsements) {
-      try {
-        setEndorsements(JSON.parse(savedEndorsements));
-      } catch {}
-    }
-
-    const savedUserEndorsed = localStorage.getItem("portfolio_user_endorsed_skills");
-    if (savedUserEndorsed) {
-      try {
-        setUserEndorsed(JSON.parse(savedUserEndorsed));
-      } catch {}
-    }
-
-    // Background Supabase Sync for Guestbook
-    const syncSupabase = async () => {
-      const supabase = getSupabase();
-      if (!supabase) return;
-
-      try {
-        const { data: gbData, error: gbError } = await supabase
-          .from("guestbook_entries")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(10);
-
-        if (!gbError && gbData && gbData.length > 0) {
-          const mapped = gbData
-            .filter((item: any) => item.message && item.message.trim().toLowerCase() !== "hh" && item.message.trim().length > 2)
-            .map((item: any) => ({
-              id: item.id,
-              name: item.name,
-              role: item.role_badge || "Visitor",
-              message: item.message,
-              timestamp: "Recent",
-              isUserEntry: false,
-            }));
-          setGuestbookEntries([...mapped, ...INITIAL_GUESTBOOK]);
-        }
-      } catch {}
-    };
-
-    syncSupabase();
+        const selected = JSON.parse(localStorage.getItem("portfolio_user_endorsed_skills") || "{}");
+        setUserEndorsed(selected || {});
+        setEndorsements(Object.fromEntries(Object.entries(INITIAL_ENDORSEMENTS).map(
+          ([key, skill]) => [key, { ...skill, count: selected?.[key] ? 1 : 0 }]
+        )));
+      } catch { /* Invalid browser preferences are optional. */ }
+    });
+    return () => cancelAnimationFrame(restore);
   }, []);
 
   // ── Handle Recruiter Inquiry Submit ──
@@ -258,6 +187,7 @@ export default function CommunityHub() {
     e.preventDefault();
     if (!inquiryName.trim() || !inquiryEmail.trim() || !inquiryMessage.trim()) return;
 
+    if (inquirySubmitting) return;
     setInquirySubmitting(true);
 
     const payload = {
@@ -269,25 +199,20 @@ export default function CommunityHub() {
       created_at: new Date().toISOString(),
     };
 
-    const existing = JSON.parse(localStorage.getItem("my_sent_inquiries") || "[]");
-    localStorage.setItem("my_sent_inquiries", JSON.stringify([payload, ...existing]));
-
-    const supabase = getSupabase();
-    if (supabase) {
-      try {
-        await supabase.from("recruiter_inquiries").insert([
-          {
-            name: payload.name,
-            email: payload.email,
-            company: payload.company,
-            role_type: payload.role_type,
-            message: payload.message,
-          },
-        ]);
-      } catch {}
+    setInquiryError("");
+    setInquirySent(false);
+    try {
+      const db = await loadDatabase();
+      if (!db) throw new Error("Unavailable");
+      const { error } = await db.from("recruiter_inquiries").insert(payload)
+        .abortSignal(AbortSignal.timeout(12000));
+      if (error) throw error;
+    } catch {
+      setInquiryError("Could not confirm submission. Your message is still here. Retry or email balajikonda9046@gmail.com.");
+      return;
+    } finally {
+      setInquirySubmitting(false);
     }
-
-    setInquirySubmitting(false);
     setInquirySent(true);
     setInquiryName("");
     setInquiryEmail("");
@@ -302,63 +227,32 @@ export default function CommunityHub() {
     e.preventDefault();
     if (!gbName.trim() || !gbMessage.trim()) return;
 
+    if (gbSubmitting) return;
     setGbSubmitting(true);
 
-    const newEntry = {
-      id: Date.now(),
-      name: gbName.trim(),
-      role: gbRole.trim() || "Visitor",
-      message: gbMessage.trim(),
-      timestamp: "Just now",
-      isUserEntry: true,
-    };
-
-    const updated = [newEntry, ...guestbookEntries];
-    setGuestbookEntries(updated);
-
-    const userEntries = JSON.parse(localStorage.getItem("portfolio_guestbook_entries") || "[]");
-    localStorage.setItem("portfolio_guestbook_entries", JSON.stringify([newEntry, ...userEntries]));
-
-    const supabase = getSupabase();
-    if (supabase) {
-      try {
-        await supabase.from("guestbook_entries").insert([
-          {
-            name: newEntry.name,
-            role_badge: newEntry.role,
-            message: newEntry.message,
-          },
-        ]);
-      } catch {}
+    setGuestError("");
+    setGbSuccess(false);
+    try {
+      const db = await loadDatabase();
+      if (!db) throw new Error("Unavailable");
+      const { data, error } = await db.from("guestbook_entries").insert({
+        name: gbName.trim(), role_badge: gbRole.trim() || "Visitor", message: gbMessage.trim()
+      }).select("id,name,role_badge,message").abortSignal(AbortSignal.timeout(12000)).single();
+      if (error || !data) throw error;
+      setGuestbookEntries(entries => [{
+        id: data.id, name: data.name, message: data.message, role: data.role_badge, timestamp: "Just now"
+      }, ...entries.filter(entry => entry.id !== data.id)]);
+    } catch {
+      setGuestError("Could not confirm your guestbook entry. Check the guestbook before retrying.");
+      return;
+    } finally {
+      setGbSubmitting(false);
     }
-
-    setGbSubmitting(false);
     setGbSuccess(true);
     setGbName("");
     setGbMessage("");
 
     setTimeout(() => setGbSuccess(false), 4000);
-  };
-
-  // ── Handle Delete Guestbook Entry ──
-  const handleDeleteGuestbookEntry = async (id: number | string) => {
-    setGuestbookEntries((prev) => prev.filter((item: any) => item.id !== id));
-
-    try {
-      const savedGB = localStorage.getItem("portfolio_guestbook_entries");
-      if (savedGB) {
-        const parsed = JSON.parse(savedGB);
-        const filtered = parsed.filter((item: any) => item.id !== id);
-        localStorage.setItem("portfolio_guestbook_entries", JSON.stringify(filtered));
-      }
-    } catch {}
-
-    const supabase = getSupabase();
-    if (supabase) {
-      try {
-        await supabase.from("guestbook_entries").delete().eq("id", id);
-      } catch {}
-    }
   };
 
   // ── Handle Poll Vote ──
@@ -376,11 +270,11 @@ export default function CommunityHub() {
     setPollVotes(updated);
     setUserVotedOption(optionId);
 
-    localStorage.setItem("portfolio_poll_votes", JSON.stringify(updated));
+
     localStorage.setItem("portfolio_user_voted_option", optionId);
 
     const visitorId = getVisitorId();
-    const supabase = getSupabase();
+    const supabase = await loadDatabase();
     if (supabase && visitorId) {
       try {
         await supabase.from("roadmap_votes").upsert(
@@ -395,7 +289,7 @@ export default function CommunityHub() {
   };
 
   // ── Handle 1-Click Skill Endorsement ──
-  const handleEndorseSkill = (key: string) => {
+  const handleEndorseSkill = async (key: string) => {
     const isAlready = !!userEndorsed[key];
     const newCount = (endorsements[key]?.count || 0) + (isAlready ? -1 : 1);
 
@@ -408,19 +302,19 @@ export default function CommunityHub() {
     setEndorsements(updated);
     setUserEndorsed(updatedUser);
 
-    localStorage.setItem("portfolio_endorsements", JSON.stringify(updated));
+
     localStorage.setItem("portfolio_user_endorsed_skills", JSON.stringify(updatedUser));
+    if (isAlready) return;
 
     const visitorId = getVisitorId();
-    const supabase = getSupabase();
+    const supabase = await loadDatabase();
     if (supabase && visitorId) {
       try {
-        supabase.from("skill_endorsements").upsert(
+        await supabase.from("skill_endorsements").insert(
           {
             skill_key: key,
             visitor_hash: visitorId,
-          },
-          { onConflict: "skill_key,visitor_hash" }
+          }
         );
       } catch {}
     }
@@ -517,7 +411,7 @@ export default function CommunityHub() {
               Open to Full-Time Engineering Roles &amp; Internships
             </h4>
             <p className="text-xs md:text-sm text-text-tertiary leading-relaxed">
-              Skip third-party email clients. Send an inquiry directly into my verified queue for full-time DevOps positions, SRE roles, or semester internships.
+              Share the role, team and expected start date so I can follow up.
             </p>
 
             <div className="space-y-2 pt-2 border-t border-border/60 text-xs font-mono text-text-secondary">
@@ -527,7 +421,7 @@ export default function CommunityHub() {
               </div>
               <div className="flex items-center gap-2 text-text-tertiary">
                 <Clock className="w-3.5 h-3.5 text-secondary" />
-                <span>Immediate Joiner · Response SLA: &lt; 24h</span>
+                <span>Final semester · Graduating in 2027</span>
               </div>
             </div>
           </div>
@@ -536,7 +430,7 @@ export default function CommunityHub() {
           <form onSubmit={handleInquirySubmit} className="md:col-span-7 space-y-4">
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-mono text-text-secondary mb-1">
+                <label htmlFor="inquiryName" className="block text-xs font-mono text-text-secondary mb-1">
                   Your Name <span className="text-primary">*</span>
                 </label>
                 <div className="relative">
@@ -544,7 +438,7 @@ export default function CommunityHub() {
                   <input
                     type="text"
                     required
-                    value={inquiryName}
+                    id="inquiryName" value={inquiryName}
                     onChange={(e) => setInquiryName(e.target.value)}
                     placeholder="e.g., Alex Vance"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
@@ -553,7 +447,7 @@ export default function CommunityHub() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-text-secondary mb-1">
+                <label htmlFor="inquiryEmail" className="block text-xs font-mono text-text-secondary mb-1">
                   Email Address <span className="text-primary">*</span>
                 </label>
                 <div className="relative">
@@ -561,7 +455,7 @@ export default function CommunityHub() {
                   <input
                     type="email"
                     required
-                    value={inquiryEmail}
+                    id="inquiryEmail" value={inquiryEmail}
                     onChange={(e) => setInquiryEmail(e.target.value)}
                     placeholder="alex@company.com"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
@@ -572,14 +466,14 @@ export default function CommunityHub() {
 
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-mono text-text-secondary mb-1">
+                <label htmlFor="inquiryCompany" className="block text-xs font-mono text-text-secondary mb-1">
                   Company / Organization
                 </label>
                 <div className="relative">
                   <Building className="w-4 h-4 text-text-tertiary absolute left-3 top-3" />
                   <input
                     type="text"
-                    value={inquiryCompany}
+                    id="inquiryCompany" value={inquiryCompany}
                     onChange={(e) => setInquiryCompany(e.target.value)}
                     placeholder="e.g., CloudTech Labs"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
@@ -588,13 +482,13 @@ export default function CommunityHub() {
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-text-secondary mb-1">
+                <label htmlFor="inquiryRole" className="block text-xs font-mono text-text-secondary mb-1">
                   Opportunity Type
                 </label>
                 <div className="relative">
                   <Briefcase className="w-4 h-4 text-text-tertiary absolute left-3 top-2.5 pointer-events-none" />
-                  <select
-                    value={inquiryRole}
+                  <select aria-label="Role type"
+                    id="inquiryRole" value={inquiryRole}
                     onChange={(e) => setInquiryRole(e.target.value)}
                     className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans appearance-none cursor-pointer"
                   >
@@ -610,13 +504,13 @@ export default function CommunityHub() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-text-secondary mb-1">
+              <label htmlFor="inquiryMessage" className="block text-xs font-mono text-text-secondary mb-1">
                 Your Message <span className="text-primary">*</span>
               </label>
               <textarea
                 required
                 rows={3}
-                value={inquiryMessage}
+                id="inquiryMessage" value={inquiryMessage}
                 onChange={(e) => setInquiryMessage(e.target.value)}
                 placeholder="Discuss an open role, internship opportunity, or technical question..."
                 className="w-full p-3 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans resize-none placeholder:text-text-muted"
@@ -634,6 +528,7 @@ export default function CommunityHub() {
               </button>
 
               <AnimatePresence>
+                {inquiryError && <p role="alert">{inquiryError}</p>}
                 {inquirySent && (
                   <motion.div
                     initial={{ opacity: 0, x: 10 }}
@@ -642,7 +537,7 @@ export default function CommunityHub() {
                     className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Delivered! Thanks, I will reply shortly.</span>
+                    <span>Inquiry saved. Thank you.</span>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -666,7 +561,7 @@ export default function CommunityHub() {
                 1-Click Peer &amp; Recruiter Skill Endorsements
               </h4>
               <p className="text-xs text-text-tertiary">
-                Click any core technical competency to endorse it. Your vote persists and syncs live to Supabase.
+                Click any core technical competency to endorse it. Selections show your preferences on this device.
               </p>
             </div>
             <span className="text-xs font-mono text-secondary bg-secondary/10 border border-secondary/20 px-3 py-1 rounded-full">
@@ -681,7 +576,7 @@ export default function CommunityHub() {
                 <motion.button
                   key={key}
                   whileTap={{ scale: 0.96 }}
-                  onClick={() => handleEndorseSkill(key)}
+                  aria-pressed={isEndorsed} onClick={() => handleEndorseSkill(key)}
                   type="button"
                   className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between space-y-3 cursor-pointer ${
                     isEndorsed
@@ -737,6 +632,7 @@ export default function CommunityHub() {
                 Sign the Engineering Guestbook
               </span>
               <AnimatePresence>
+                {guestError && <p role="alert">{guestError}</p>}
                 {gbSuccess && (
                   <motion.span
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -755,7 +651,7 @@ export default function CommunityHub() {
               <input
                 type="text"
                 required
-                value={gbName}
+                aria-label="Guestbook name" value={gbName}
                 onChange={(e) => setGbName(e.target.value)}
                 placeholder="Your Name (or @handle)"
                 className="w-full px-3 py-2.5 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary font-sans min-h-[40px]"
@@ -763,7 +659,7 @@ export default function CommunityHub() {
 
               <input
                 type="text"
-                value={gbRole}
+                aria-label="Guestbook role" value={gbRole}
                 onChange={(e) => setGbRole(e.target.value)}
                 placeholder="Role (e.g., Recruiter, Senior DevOps, Peer)"
                 className="w-full px-3 py-2.5 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary font-sans min-h-[40px]"
@@ -783,7 +679,7 @@ export default function CommunityHub() {
               required
               maxLength={220}
               rows={2}
-              value={gbMessage}
+              aria-label="Guestbook message" value={gbMessage}
               onChange={(e) => setGbMessage(e.target.value)}
               placeholder="Drop a quick endorsement about my portfolio, architecture, or pipelines..."
               className="w-full p-2.5 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary font-sans resize-none"
@@ -816,19 +712,9 @@ export default function CommunityHub() {
                 <div className="text-[10px] font-mono text-text-tertiary pt-1 border-t border-border/40 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span>{entry.timestamp}</span>
-                    <span className="text-emerald-400 font-semibold">• Verified Visitor</span>
+                    <span className="text-emerald-400 font-semibold">• Guestbook</span>
                   </div>
-                  {(entry as any).isUserEntry && (
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteGuestbookEntry(entry.id)}
-                      title="Remove this entry"
-                      className="text-text-muted hover:text-red-400 transition-colors p-1 rounded hover:bg-red-500/10 cursor-pointer flex items-center gap-1 text-[10px]"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Remove</span>
-                    </button>
-                  )}
+
                 </div>
               </motion.div>
             ))}
@@ -855,7 +741,7 @@ export default function CommunityHub() {
               </p>
             </div>
             <span className="text-xs font-mono text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
-              {totalVotes} Total Votes
+              Your vote on this device
             </span>
           </div>
 
@@ -869,7 +755,7 @@ export default function CommunityHub() {
                 <button
                   key={opt.id}
                   type="button"
-                  onClick={() => handleVote(opt.id)}
+                  aria-pressed={isSelected} onClick={() => handleVote(opt.id)}
                   className={`relative p-4 rounded-2xl border text-left transition-all duration-200 overflow-hidden group cursor-pointer flex flex-col justify-between space-y-3 ${
                     isSelected
                       ? "border-primary bg-primary/10 shadow-md shadow-primary/10"

@@ -120,7 +120,6 @@ CREATE POLICY "Allow public insert on project_ratings" ON project_ratings FOR IN
 DROP POLICY IF EXISTS "Allow public select on project_ratings" ON project_ratings;
 CREATE POLICY "Allow public select on project_ratings" ON project_ratings FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS "Allow public update on project_ratings" ON project_ratings;
-CREATE POLICY "Allow public update on project_ratings" ON project_ratings FOR UPDATE TO anon USING (true) WITH CHECK (true);
 
 -- Allow public insert & select on project_reactions
 DROP POLICY IF EXISTS "Allow public insert on project_reactions" ON project_reactions;
@@ -150,4 +149,5 @@ CREATE POLICY "Allow public insert on skill_endorsements" ON skill_endorsements 
 DROP POLICY IF EXISTS "Allow public select on skill_endorsements" ON skill_endorsements;
 CREATE POLICY "Allow public select on skill_endorsements" ON skill_endorsements FOR SELECT TO anon USING (true);
 DROP POLICY IF EXISTS "Allow public update on skill_endorsements" ON skill_endorsements;
-CREATE POLICY "Allow public update on skill_endorsements" ON skill_endorsements FOR UPDATE TO anon USING (true) WITH CHECK (true);
+
+REVOKE UPDATE ON project_ratings, skill_endorsements FROM anon, PUBLIC;
