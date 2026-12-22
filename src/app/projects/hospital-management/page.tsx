@@ -22,12 +22,12 @@ const tabs = [
 
 const keyStats = [
     { value: "5", label: "Core Modules", icon: Building2 },
-    { value: "RBAC", label: "Access Control", icon: Lock },
-    { value: "100%", label: "RESTful API", icon: Globe },
-    { value: "JWT", label: "Secure Auth", icon: Key },
+    { value: "Roles", label: "Authorization middleware", icon: Lock },
+    { value: "REST", label: "API endpoints", icon: Globe },
+    { value: "JWT", label: "Authentication", icon: Key },
 ];
 
-const techStack = ["Node.js", "Express.js", "PostgreSQL", "Bootstrap 5", "JWT", "Bcrypt", "Helmet", "EJS"];
+const techStack = ["Node.js", "Express.js", "PostgreSQL", "Bootstrap 5", "JWT", "Bcrypt", "Helmet"];
 
 // Overview Tab
 function OverviewTab() {
@@ -96,7 +96,7 @@ function OverviewTab() {
                     {/* API ROUTES */}
                     <div className="px-6 py-3 bg-teal-100 dark:bg-teal-500/20 border border-teal-300 dark:border-teal-500/50 rounded-lg text-teal-600 dark:text-teal-300 w-full max-w-2xl">
                         <div className="font-bold text-center mb-2">🔀 API ROUTES</div>
-                        <div className="grid grid-cols-5 gap-2">
+                        <div className="flex flex-wrap justify-center gap-2">
                             {["/api/departments", "/api/patients", "/api/doctors", "/api/appointments", "/api/auth"].map(route => (
                                 <div key={route} className="px-2 py-1 bg-teal-500/30 rounded text-xs text-center">{route}</div>
                             ))}
@@ -138,7 +138,7 @@ function OverviewTab() {
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Activity className="text-primary" /> Request Data Flow
                 </h2>
-                <div className="grid grid-cols-5 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                     {[
                         { step: "1", name: "USER", desc: "Browser", style: "bg-blue-500/20 border-blue-500/30 text-blue-600 dark:text-blue-400" },
                         { step: "2", name: "FRONTEND", desc: "HTML/JS", style: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },
@@ -164,15 +164,15 @@ function OverviewTab() {
                     <div className="space-y-3">
                         <div className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <p className="text-text-secondary text-sm">Optimized scheduling logic in PostgreSQL to <strong className="text-text-primary">prevent double-booking conflicts</strong></p>
+                            <p className="text-text-secondary text-sm">Added appointment overlap checks and a database uniqueness constraint; concurrent scheduling requires further validation.</p>
                         </div>
                         <div className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <p className="text-text-secondary text-sm">Implemented <strong className="text-text-primary">Role-Based Access Control (RBAC)</strong> for doctors, patients, and admins</p>
+                            <p className="text-text-secondary text-sm">Added role-checking middleware; route coverage and permissions require review.</p>
                         </div>
                         <div className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <p className="text-text-secondary text-sm">Built secure authentication with <strong className="text-text-primary">JWT tokens</strong> and password hashing</p>
+                            <p className="text-text-secondary text-sm">Implemented authentication with <strong className="text-text-primary">JWT tokens</strong> and password hashing.</p>
                         </div>
                     </div>
                     <div className="space-y-3">
@@ -182,7 +182,7 @@ function OverviewTab() {
                         </div>
                         <div className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <p className="text-text-secondary text-sm">Added <strong className="text-text-primary">rate limiting</strong> and security headers for production readiness</p>
+                            <p className="text-text-secondary text-sm">Added <strong className="text-text-primary">rate limiting</strong> and security headers; production readiness requires review.</p>
                         </div>
                     </div>
                 </div>
@@ -207,7 +207,7 @@ function FeaturesTab() {
                         icon: Users,
                         title: "Patient Records",
                         desc: "Add and manage patient information including name, phone, and email.",
-                        features: ["Medical history", "Contact details", "Appointment logs"]
+                        features: ["Contact details", "Appointment records"]
                     },
                     {
                         icon: UserCheck,
@@ -219,7 +219,7 @@ function FeaturesTab() {
                         icon: Building2,
                         title: "Department Organization",
                         desc: "Organize doctors by medical departments (Cardiology, Pediatrics, etc.).",
-                        features: ["Resource allocation", "Staff management", "Service catalog"]
+                        features: ["Department records", "Doctor assignments"]
                     }
                 ].map((feature, idx) => (
                     <div key={idx} className="p-6 bg-card-bg border border-border rounded-xl hover:border-primary/30 transition-colors">
@@ -244,15 +244,15 @@ function FeaturesTab() {
                 </h2>
                 <div className="grid md:grid-cols-3 gap-4">
                     <div className="p-4 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-xl text-center">
-                        <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1">124</div>
+                        <div className="text-lg font-bold text-blue-600 dark:text-blue-400 mb-1">Patients</div>
                         <div className="text-sm text-text-tertiary">Total Patients</div>
                     </div>
                     <div className="p-4 bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/30 rounded-xl text-center">
-                        <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 mb-1">45</div>
+                        <div className="text-lg font-bold text-purple-600 dark:text-purple-400 mb-1">Doctors</div>
                         <div className="text-sm text-text-tertiary">Active Doctors</div>
                     </div>
                     <div className="p-4 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/30 rounded-xl text-center">
-                        <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-1">28</div>
+                        <div className="text-lg font-bold text-green-600 dark:text-green-400 mb-1">Appointments</div>
                         <div className="text-sm text-text-tertiary">Today&apos;s Appointments</div>
                     </div>
                 </div>
@@ -327,9 +327,10 @@ function APITab() {
                     <div className="mt-2 text-text-primary">{`{
   "patient_id": 123,
   "doctor_id": 45,
-  "date": "2024-03-20",
-  "time": "14:30",
-  "reason": "Regular checkup"
+  "appointment_date": "2099-03-20",
+  "appointment_time": "14:30",
+  "duration_minutes": 30,
+  "notes": "Regular checkup"
 }`}</div>
                 </div>
             </section>
@@ -340,11 +341,11 @@ function APITab() {
 // Database Tab
 function DatabaseTab() {
     const tables = [
-        { name: "departments", cols: ["id", "name", "description", "head_doctor_id"], purpose: "Hospital departments" },
-        { name: "patients", cols: ["id", "name", "email", "phone", "dob", "address"], purpose: "Patient records" },
-        { name: "doctors", cols: ["id", "name", "specialization", "department_id", "schedule"], purpose: "Medical staff" },
-        { name: "appointments", cols: ["id", "patient_id", "doctor_id", "date", "status"], purpose: "Scheduling data" },
-        { name: "users", cols: ["id", "username", "password_hash", "role", "created_at"], purpose: "Auth & Access" },
+        { name: "departments", cols: ["id", "name"], purpose: "Hospital departments" },
+        { name: "patients", cols: ["id", "full_name", "phone", "email", "created_at"], purpose: "Patient records" },
+        { name: "doctors", cols: ["id", "full_name", "department_id", "phone", "email"], purpose: "Medical staff" },
+        { name: "appointments", cols: ["id", "patient_id", "doctor_id", "appointment_date", "appointment_time", "duration_minutes", "status"], purpose: "Scheduling data" },
+        { name: "users", cols: ["id", "full_name", "email", "password_hash", "role"], purpose: "Auth & Access" },
     ];
 
     return (
@@ -391,10 +392,10 @@ function SecurityTab() {
                             <h3 className="font-semibold text-text-primary">Authentication</h3>
                         </div>
                         <ul className="space-y-2 text-sm text-text-tertiary">
-                            <li>• <strong>Bcrypt</strong> for password hashing (12 rounds)</li>
+                            <li>• <strong>Bcrypt</strong> for password hashing (10 rounds)</li>
                             <li>• <strong>JWT</strong> (JSON Web Tokens) for stateless auth</li>
-                            <li>• Token expiration and refresh mechanism</li>
-                            <li>• Secure HTTP-only cookies</li>
+                            <li>• Expiring access tokens and issued refresh tokens</li>
+                            <li>• Refresh workflow and deployment security require further review</li>
                         </ul>
                     </div>
                     <div className="p-6 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-xl">
@@ -447,7 +448,7 @@ export default function HospitalManagementCaseStudy() {
                         </Link>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-4">Hospital Management System</h1>
-                        <p className="text-xl md:text-2xl text-secondary font-mono mb-6">Enterprise Resource Planning for Healthcare</p>
+                        <p className="text-xl md:text-2xl text-secondary font-mono mb-6">Hospital Appointment Management</p>
 
                         <div className="flex flex-wrap gap-3 mb-8">
                             {techStack.map((tech) => (

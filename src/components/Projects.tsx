@@ -62,17 +62,17 @@ const projects: ProjectItem[] = [
     {
         id: "heartguard-ai",
         title: "HeartGuard AI",
-        tagline: "Clinical AI Engine & MedGemma RAG",
+        tagline: "Heart health research assistant",
         category: "core",
         badge: "AI & Healthcare",
         icon: Activity,
         description:
-            "Cardiac research assistant featuring 10 LangGraph agents, self-verifying RAG over medical papers, and local MedGemma 4B with TurboQuant KV Cache Compression.",
+            "A heart health research project with agent orchestration, document retrieval and a local medical language model.",
         infraTags: ["FastAPI", "PostgreSQL", "Docker", "ChromaDB"],
         aiCoreTags: ["LangGraph", "MedGemma 4B", "TurboQuant", "Self-RAG"],
         points: [
-            "Local MedGemma 4B with TurboQuant 4-bit key / 8-bit value KV cache compression & 7168-token budget.",
-            "Self-correcting RAG pipeline verifying diagnostic hypotheses against clinical documents.",
+            "The repository includes LangGraph orchestration and MedGemma configuration.",
+            "Retrieval and self-evaluation are research features, not independent clinical validation.",
         ],
         links: {
             github: "https://github.com/9046balaji/Heart",
@@ -109,12 +109,12 @@ const projects: ProjectItem[] = [
         badge: "Docker & Compose",
         icon: Boxes,
         description:
-            "Production containerization repository showcasing multi-stage Docker compilation across Go, Node.js/Express, and Spring PetClinic, along with isolated multi-container Docker Compose architectures.",
+            "Docker learning guides and example applications, including Go, Node.js and Spring PetClinic container configurations.",
         infraTags: ["Docker Multi-Stage", "Docker Compose", "Nginx Alpine", "Networking"],
         aiCoreTags: ["Go Binaries", "Express Runtime", "PostgreSQL"],
         points: [
-            "Optimized multi-stage Dockerfiles drastically reducing final image footprints for Go binaries and Node runtimes.",
-            "Multi-container Compose environments with PostgreSQL persistence, custom networking, and healthcheck dependencies.",
+            "Includes multi-stage Dockerfile examples for Go and Node.js.",
+            "Includes Compose examples alongside documentation on containers and networking.",
         ],
         links: {
             github: "https://github.com/9046balaji/Docker",
@@ -165,12 +165,12 @@ const projects: ProjectItem[] = [
     {
         id: "bash-scripting",
         title: "DevOps Bash Automation Suite",
-        tagline: "Production Shell Utilities & Sysadmin Scripts",
+        tagline: "Bash learning examples and utilities",
         category: "devops",
         badge: "Bash & Linux",
         icon: Terminal,
         description:
-            "A structured collection of shell automation utilities engineered for production DevOps environments, including concurrency lock prevention, automated log rotation, CSV metrics extraction, and automated deployment.",
+            "A collection of Bash learning examples and scripts for deployment, backups, logs and health checks.",
         infraTags: ["Linux Sysadmin", "Docker CLI", "Cron Automation", "Nginx Logs"],
         aiCoreTags: ["Bash 5.0", "AWK / Sed", "cURL Diagnostics"],
         points: [
@@ -187,17 +187,17 @@ const projects: ProjectItem[] = [
     {
         id: "hospital-management",
         title: "Hospital Management System",
-        tagline: "Enterprise Healthcare Resource Planning",
+        tagline: "Appointments and clinical resource management",
         category: "core",
         badge: "Healthcare System",
         icon: ShieldCheck,
         description:
-            "Full-stack appointment and clinical resource management platform with collision-free scheduling, multi-role access control, and hardened REST APIs built on Node.js and PostgreSQL.",
-        infraTags: ["PostgreSQL Constraints", "Rate Limiting", "Helmet.js", "Docker"],
-        aiCoreTags: ["Node.js", "Express", "JWT Tokens", "RBAC"],
+            "An appointment management project built with Node.js, Express and PostgreSQL, with authentication and scheduling checks.",
+        infraTags: ["PostgreSQL Constraints", "Rate Limiting", "Helmet.js"],
+        aiCoreTags: ["Node.js", "Express", "JWT Tokens", "Role middleware"],
         points: [
-            "Conflict-prevention scheduling engine utilizing PostgreSQL atomic constraints to prevent doctor double-booking.",
-            "Security hardened with JWT refresh token rotation, Helmet HTTP protection, and rate-limiting middleware.",
+            "Appointment overlap checks and a database uniqueness constraint are present; concurrent scheduling guarantees require validation.",
+            "Includes JWT authentication, role middleware, Helmet and rate limiting; production security requires review.",
         ],
         links: {
             github: "https://github.com/9046balaji/Hospital-Management-System",
@@ -255,7 +255,7 @@ const projects: ProjectItem[] = [
         aiCoreTags: ["TensorFlow", "PyTorch", "OpenCV", "SHAP / Optuna"],
         points: [
             "Heart disease prediction pipeline: XGBoost + LightGBM + Optuna hyperparameter optimization + SHAP explainability.",
-            "Transfer learning benchmarks with ResNet50, VGG16, InceptionV3, and MobileNet on custom medical datasets.",
+            "Transfer learning notebooks include ResNet50, VGG16, InceptionV3 and MobileNet examples.",
         ],
         links: {
             github: "https://github.com/9046balaji/collage-projects",
@@ -283,18 +283,17 @@ const projects: ProjectItem[] = [
     },
     {
         id: "linux-devops",
-        title: "Linux for DevOps Engineers",
-        tagline: "Kernel, Process & System Administration",
+        title: "Linux Notes",
+        tagline: "Linux learning repository",
         category: "devops",
         badge: "Linux Sysadmin",
         icon: Terminal,
         description:
-            "Hands-on Linux toolkit tailored for DevOps engineers, covering kernel parameters, systemd service management, process profiling, network troubleshooting, and file permission models.",
-        infraTags: ["Linux Kernel", "Systemd Units", "Networking", "Security"],
-        aiCoreTags: ["Process Diagnostics", "Bash", "Netstat & cURL"],
+            "A GitHub repository reserved for Linux learning notes. Its public README currently contains only a title.",
+        infraTags: ["Linux"],
+        aiCoreTags: ["Learning notes"],
         points: [
-            "Comprehensive system administration guides for systemd services, socket units, and background daemons.",
-            "Process inspection, signal handling, and memory profiling techniques for troubleshooting production crashes.",
+            "The public repository can be viewed for its current contents.",
         ],
         links: {
             github: "https://github.com/9046balaji/Linux",

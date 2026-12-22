@@ -23,7 +23,7 @@ const keyStats = [
     { value: "34", label: "Notebooks", icon: FileText },
     { value: "4", label: "Categories", icon: Layers },
     { value: "10+", label: "ML Algorithms", icon: BarChart3 },
-    { value: "8+", label: "DL Architectures", icon: Brain },
+    { value: "4", label: "Deep learning notebooks", icon: Brain },
 ];
 
 const techStack = ["Python", "TensorFlow", "Keras", "Scikit-learn", "OpenCV", "PyTorch", "NumPy", "Pandas"];

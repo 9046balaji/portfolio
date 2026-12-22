@@ -21,9 +21,9 @@ const tabs = [
 ];
 
 const keyStats = [
-    { value: "25+", label: "PDF Operations", icon: FileText },
+    { value: "PDF", label: "Document operations", icon: FileText },
     { value: "1GB", label: "Default Flask upload limit", icon: Upload },
-    { value: "8+", label: "Output Formats", icon: Download },
+    { value: "Files", label: "Conversion outputs", icon: Download },
     { value: "OCR", label: "Text Recognition", icon: Eye },
 ];
 
@@ -272,28 +272,26 @@ function FeaturesTab() {
 // API Docs Tab
 function APITab() {
     const conversionEndpoints = [
-        { method: "POST", endpoint: "/api/pdf/convert-to-word", desc: "Convert PDF to Word (DOCX)" },
-        { method: "POST", endpoint: "/api/pdf/convert-to-excel", desc: "Convert PDF to Excel (XLSX)" },
-        { method: "POST", endpoint: "/api/pdf/convert-to-pptx", desc: "Convert PDF to PowerPoint" },
-        { method: "POST", endpoint: "/api/pdf/convert-to-html", desc: "Convert PDF to HTML" },
-        { method: "POST", endpoint: "/api/pdf/convert-to-text", desc: "Extract text from PDF" },
-        { method: "POST", endpoint: "/api/pdf/convert-to-images", desc: "Convert PDF to images" },
+        { method: "POST", endpoint: "/convert/office/pdf", desc: "Convert an Office document to PDF" },
+        { method: "POST", endpoint: "/convert/notebook/pdf", desc: "Convert a notebook to PDF" },
+        { method: "POST", endpoint: "/convert/notebook/docx", desc: "Convert a notebook to DOCX" },
+        { method: "POST", endpoint: "/convert/pdf/pptx", desc: "Convert PDF to PowerPoint" },
+        { method: "POST", endpoint: "/convert/html/pdf", desc: "Convert HTML to PDF" },
     ];
 
     const processingEndpoints = [
-        { method: "POST", endpoint: "/api/pdf/merge", desc: "Merge multiple PDFs" },
-        { method: "POST", endpoint: "/api/pdf/split", desc: "Split PDF into pages" },
-        { method: "POST", endpoint: "/api/pdf/compress", desc: "Compress PDF file" },
-        { method: "POST", endpoint: "/api/pdf/rotate", desc: "Rotate PDF pages" },
-        { method: "GET", endpoint: "/api/pdf/extract-images", desc: "Extract images from PDF" },
-        { method: "POST", endpoint: "/api/pdf/extract-pages", desc: "Extract specific pages" },
+        { method: "POST", endpoint: "/api/async-merge", desc: "Queue a PDF merge" },
+        { method: "POST", endpoint: "/api/async-split", desc: "Queue a PDF split" },
+        { method: "POST", endpoint: "/api/async-compress", desc: "Queue PDF compression" },
+        { method: "POST", endpoint: "/api/async-rotate", desc: "Queue PDF rotation" },
+        { method: "POST", endpoint: "/api/async-extract-text", desc: "Queue text extraction" },
+        { method: "POST", endpoint: "/api/async-extract-pages", desc: "Queue page extraction" },
     ];
 
     const securityEndpoints = [
-        { method: "POST", endpoint: "/api/pdf/protect", desc: "Add password protection" },
-        { method: "POST", endpoint: "/api/pdf/unlock", desc: "Remove password (with auth)" },
-        { method: "POST", endpoint: "/api/pdf/watermark", desc: "Add watermark" },
-        { method: "POST", endpoint: "/api/pdf/sign", desc: "Add signature stamp" },
+        { method: "POST", endpoint: "/api/async-protect", desc: "Queue password protection" },
+        { method: "POST", endpoint: "/api/async-unlock", desc: "Queue PDF unlocking" },
+        { method: "POST", endpoint: "/api/async-watermark", desc: "Queue a watermark" },
     ];
 
     const taskEndpoints = [
@@ -343,20 +341,20 @@ function APITab() {
                     <Globe className="text-primary" /> Interactive API Documentation
                 </h2>
                 <p className="text-text-tertiary mb-4">
-                    Once the application is running, access the interactive API documentation:
+                    When the FastAPI service is running with the default configuration, its interactive documentation is available on port 8000. The Flask endpoints below belong to the separate Flask service and require authentication.
                 </p>
                 <div className="grid md:grid-cols-3 gap-4">
                     <div className="p-4 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-lg">
                         <h3 className="font-semibold text-blue-600 dark:text-blue-300 mb-1">Swagger UI</h3>
-                        <code className="text-xs text-text-tertiary">http://localhost:5000/docs</code>
+                        <code className="text-xs text-text-tertiary">http://localhost:8000/docs</code>
                     </div>
                     <div className="p-4 bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/30 rounded-lg">
                         <h3 className="font-semibold text-purple-600 dark:text-purple-300 mb-1">ReDoc</h3>
-                        <code className="text-xs text-text-tertiary">http://localhost:5000/redoc</code>
+                        <code className="text-xs text-text-tertiary">http://localhost:8000/redoc</code>
                     </div>
                     <div className="p-4 bg-teal-50 dark:bg-teal-500/10 border border-teal-200 dark:border-teal-500/30 rounded-lg">
                         <h3 className="font-semibold text-teal-600 dark:text-teal-300 mb-1">OpenAPI JSON</h3>
-                        <code className="text-xs text-text-tertiary">http://localhost:5000/openapi.json</code>
+                        <code className="text-xs text-text-tertiary">http://localhost:8000/openapi.json</code>
                     </div>
                 </div>
             </section>
@@ -366,10 +364,10 @@ function APITab() {
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Code className="text-secondary" /> API Endpoints
                 </h2>
-                {renderEndpointTable(conversionEndpoints, "Conversion Endpoints")}
-                {renderEndpointTable(processingEndpoints, "Processing Endpoints")}
-                {renderEndpointTable(securityEndpoints, "Security Endpoints")}
-                {renderEndpointTable(taskEndpoints, "Task Management")}
+                {renderEndpointTable(conversionEndpoints, "FastAPI Conversion Endpoints")}
+                {renderEndpointTable(processingEndpoints, "Flask Processing Endpoints")}
+                {renderEndpointTable(securityEndpoints, "Flask Protection Endpoints")}
+                {renderEndpointTable(taskEndpoints, "FastAPI Task Management")}
             </section>
 
             {/* Example Usage */}
@@ -379,19 +377,17 @@ function APITab() {
                 </h2>
                 <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                        <h3 className="text-sm font-semibold text-primary mb-2">Convert PDF to Word</h3>
+                        <h3 className="text-sm font-semibold text-primary mb-2">Convert PDF to PowerPoint (FastAPI)</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto">
-                            <div className="text-green-600 dark:text-green-400">curl -X POST http://localhost:5000/api/pdf/convert-to-word \</div>
+                            <div className="text-green-600 dark:text-green-400">curl -X POST http://localhost:8000/convert/pdf/pptx \</div>
                             <div className="pl-4">-F &quot;file=@document.pdf&quot; \</div>
                             <div className="pl-4">-H &quot;Content-Type: multipart/form-data&quot;</div>
                         </div>
                     </div>
                     <div>
-                        <h3 className="text-sm font-semibold text-primary mb-2">Merge Multiple PDFs</h3>
+                        <h3 className="text-sm font-semibold text-primary mb-2">Check a Task (FastAPI)</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto">
-                            <div className="text-green-600 dark:text-green-400">curl -X POST http://localhost:5000/api/pdf/merge \</div>
-                            <div className="pl-4">-F &quot;files=@file1.pdf&quot; \</div>
-                            <div className="pl-4">-F &quot;files=@file2.pdf&quot;</div>
+                            <div className="text-green-600 dark:text-green-400">curl http://localhost:8000/tasks/TASK_ID</div>
                         </div>
                     </div>
                 </div>
@@ -405,14 +401,11 @@ function APITab() {
                         <h3 className="text-sm font-semibold text-green-600 dark:text-green-400 mb-2">Success Response</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary">
                             <pre>{`{
-  "status": "success",
-  "message": "Operation completed",
   "task_id": "conv_abc123",
-  "result": {
-    "output_file": "output.docx",
-    "file_size": 1024000,
-    "pages_processed": 10
-  }
+  "status": "queued",
+  "message": "Conversion queued",
+  "download_url": null,
+  "estimated_wait_seconds": 130
 }`}</pre>
                         </div>
                     </div>
@@ -420,12 +413,10 @@ function APITab() {
                         <h3 className="text-sm font-semibold text-red-600 dark:text-red-400 mb-2">Error Response</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary">
                             <pre>{`{
-  "status": "error",
-  "message": "Invalid PDF file",
-  "error_code": "INVALID_PDF",
-  "details": {
-    "reason": "File is corrupted"
-  }
+  "error": "Service temporarily unavailable",
+  "error_code": "SERVICE_UNAVAILABLE",
+  "details": null,
+  "retry_after_seconds": 60
 }`}</pre>
                         </div>
                     </div>
@@ -752,7 +743,7 @@ export default function PDFToolsCaseStudy() {
                         </Link>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-4">PDF Tools</h1>
-                        <p className="text-xl md:text-2xl text-secondary font-mono mb-6">High-Throughput Document Processing Engine</p>
+                        <p className="text-xl md:text-2xl text-secondary font-mono mb-6">Document Processing Tools</p>
 
                         <div className="flex flex-wrap gap-3 mb-8">
                             {techStack.map((tech) => (

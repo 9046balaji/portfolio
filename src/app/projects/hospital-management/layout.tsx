@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Hospital Management System — Enterprise Healthcare ERP",
+    title: "Hospital Management System — Appointment Scheduling",
     description:
-        "Enterprise hospital management system built with Node.js, Express.js, and PostgreSQL. Features RBAC, JWT authentication, appointment scheduling, and RESTful APIs.",
+        "Appointment management project built with Node.js, Express.js and PostgreSQL, including JWT authentication and scheduling checks.",
     alternates: {
         canonical: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/hospital-management",
     },
     openGraph: {
-        title: "Hospital Management System — Enterprise Healthcare ERP",
+        title: "Hospital Management System — Appointment Scheduling",
         description:
-            "Enterprise hospital management system with appointment scheduling, RBAC, and JWT authentication.",
+            "Appointment management project with scheduling checks and JWT authentication.",
         url: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/hospital-management",
         type: "article",
     },

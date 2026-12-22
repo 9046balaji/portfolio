@@ -43,12 +43,12 @@ const COLOR_STYLES: Record<string, { bg: string; border: string; text: string; h
 };
 
 const capabilities = [
-    { icon: MessageSquare, title: "Smart Medical Chat", description: "Ask any heart-health question and get a well-researched, cited answer — not a guess.", color: "blue" },
-    { icon: Heart, title: "Heart Risk Prediction", description: "Enter your vitals and get an AI-powered risk assessment with explainable results.", color: "red" },
-    { icon: Pill, title: "Drug Interaction Alerts", description: "Check if your medications are safe together. Powered by FDA safety databases.", color: "orange" },
-    { icon: Brain, title: "Patient Memory", description: "Remembers your medical history across sessions — no need to repeat yourself.", color: "purple" },
-    { icon: Siren, title: "Emergency Triage", description: "Describes symptom urgency using the real ESI triage system used in hospitals.", color: "pink" },
-    { icon: Shield, title: "HIPAA Compliant", description: "All data is encrypted, PII is auto-scrubbed, and access is tightly controlled.", color: "green" },
+    { icon: MessageSquare, title: "Smart Medical Chat", description: "Explores heart-health questions using retrieved sources; responses may be incorrect.", color: "blue" },
+    { icon: Heart, title: "Heart Risk Prediction", description: "Explores risk assessment from entered health information; results are not clinically validated.", color: "red" },
+    { icon: Pill, title: "Drug Interaction Alerts", description: "Explores medication information from FDA data; consult a clinician or pharmacist.", color: "orange" },
+    { icon: Brain, title: "Patient Memory", description: "Includes a component intended to retain context across sessions.", color: "purple" },
+    { icon: Siren, title: "Emergency Triage", description: "Explores symptom urgency using ESI-inspired categories; this is not clinical triage.", color: "pink" },
+    { icon: Shield, title: "Security features", description: "The project includes privacy and access-control features; compliance has not been independently verified.", color: "green" },
 ];
 
 // Overview Tab Content
@@ -61,10 +61,8 @@ function OverviewTab() {
                     <Heart className="text-red-500 w-7 h-7" /> What is HeartGuard AI?
                 </h2>
                 <p className="text-text-secondary leading-relaxed text-lg max-w-3xl">
-                    HeartGuard AI is an <span className="text-primary font-semibold">intelligent medical chatbot</span> built specifically
-                    for heart health. Unlike regular chatbots that guess answers, HeartGuard actually
-                    <span className="text-secondary font-semibold"> retrieves real medical knowledge</span>, verifies its own answers,
-                    and cites trusted sources — just like a doctor would.
+                    HeartGuard AI is a heart-health research chatbot that retrieves medical documents and includes
+                    a self-evaluation step. Its answers may be incorrect and are not a substitute for clinical advice.
                 </p>
             </section>
 
@@ -100,8 +98,7 @@ function OverviewTab() {
                         </div>
                         <h3 className="font-bold text-text-primary text-lg">The Result</h3>
                         <p className="text-text-tertiary text-sm leading-relaxed">
-                            Medically grounded answers with <span className="text-green-500 font-medium">citations</span>,
-                            reduced hallucinations, and a system that admits when it&apos;s not sure — rather than guessing.
+                            The project aims to provide cited answers. Its accuracy and effect on hallucinations have not been independently validated.
                         </p>
                     </div>
                 </div>
@@ -164,9 +161,11 @@ function HowItWorksTab() {
         { name: "Heart Analyst", role: "Predicts heart disease risk from patient vitals", icon: Heart, color: "red" },
         { name: "Researcher", role: "Does deep research for complex or rare conditions", icon: Search, color: "purple" },
         { name: "Thinking Agent", role: "Breaks down complex problems step-by-step", icon: Brain, color: "teal" },
-        { name: "Clinical Triage", role: "Assesses emergency severity (ESI triage levels)", icon: Siren, color: "pink" },
+        { name: "Clinical Reasoning", role: "Handles clinical reasoning requests", icon: Siren, color: "pink" },
         { name: "Data Analyst", role: "Queries patient vitals & history from the database", icon: BarChart2, color: "green" },
         { name: "EHR Agent", role: "Connects to electronic health records via FHIR", icon: FileText, color: "cyan" },
+        { name: "Profile Manager", role: "Handles patient profile context", icon: FileText, color: "blue" },
+        { name: "Medical Coding", role: "Handles medical coding requests", icon: FileText, color: "purple" },
     ];
 
     return (
@@ -188,7 +187,7 @@ function HowItWorksTab() {
                         { step: "You ask a question", desc: "e.g. \"Is Aspirin safe with Warfarin?\"", icon: MessageSquare, color: "blue" },
                         { step: "Smart Router analyzes intent", desc: "Instantly classifies: is this about drugs, vitals, emergencies, etc.?", icon: Workflow, color: "purple" },
                         { step: "Right specialist takes over", desc: "Drug Expert is selected — it searches FDA data & medical knowledge base", icon: Bot, color: "orange" },
-                        { step: "Answer is fact-checked", desc: "A Hallucination Grader verifies the response against real medical sources", icon: CheckCircle, color: "green" },
+                        { step: "Answer is fact-checked", desc: "A grading component compares the response with retrieved sources; it cannot guarantee correctness", icon: CheckCircle, color: "green" },
                         { step: "You get a cited answer", desc: "Clear response with sources, warnings, and confidence level", icon: Sparkles, color: "primary" },
                     ].map((item, idx) => {
                         const Icon = item.icon;
@@ -227,7 +226,7 @@ function HowItWorksTab() {
             {/* Team of AI Agents */}
             <section>
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
-                    <Bot className="text-secondary w-6 h-6" /> The AI Team — 8 Specialist Agents
+                    <Bot className="text-secondary w-6 h-6" /> The AI Team — 10 Specialist Agents
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-2xl">
                     Instead of one AI trying to do everything, HeartGuard has a team of focused specialists —
@@ -307,19 +306,11 @@ function FeaturesTab() {
                             <div>
                                 <div className="flex justify-between mb-1">
                                     <span className="text-sm text-text-secondary font-medium">Vector DB (ChromaDB + pgvector)</span>
-                                    <span className="text-xs text-blue-500 font-bold">75%</span>
-                                </div>
-                                <div className="h-2.5 bg-card-bg-hover rounded-full overflow-hidden">
-                                    <div className="bg-gradient-to-r from-blue-500 to-blue-400 h-full rounded-full" style={{ width: "75%" }}></div>
                                 </div>
                             </div>
                             <div>
                                 <div className="flex justify-between mb-1">
                                     <span className="text-sm text-text-secondary font-medium">Patient Memory</span>
-                                    <span className="text-xs text-teal-500 font-bold">25%</span>
-                                </div>
-                                <div className="h-2.5 bg-card-bg-hover rounded-full overflow-hidden">
-                                    <div className="bg-gradient-to-r from-teal-500 to-teal-400 h-full rounded-full" style={{ width: "25%" }}></div>
                                 </div>
                             </div>
                         </div>
@@ -383,7 +374,7 @@ function FeaturesTab() {
                             <Database className="w-5 h-5 text-purple-500" />
                             <h3 className="font-bold text-purple-600 dark:text-purple-400">Long-Term</h3>
                         </div>
-                        <p className="text-text-tertiary text-sm mb-3">Stores your medical profile permanently and securely.</p>
+                        <p className="text-text-tertiary text-sm mb-3">Includes a component for longer-term profile context; retention and security depend on deployment.</p>
                         <div className="text-xs text-text-muted space-y-1">
                             <div>• Medical history</div>
                             <div>• Medications &amp; allergies</div>
@@ -412,13 +403,13 @@ function FeaturesTab() {
                     <Lock className="text-green-500 w-6 h-6" /> Security &amp; Privacy
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    Built with access controls from day one. Your health data stays private and protected.
+                    The project describes privacy features; their effectiveness and compliance require independent review.
                 </p>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                         { title: "PII Auto-Scrubbing", desc: "Personal info is detected and removed from AI responses automatically", icon: Eye },
-                        { title: "AES-256 Encryption", desc: "Military-grade encryption for all stored health data", icon: Lock },
+                        { title: "AES-256 Encryption", desc: "The project describes encryption; coverage depends on implementation and deployment.", icon: Lock },
                         { title: "Secure Authentication", desc: "JWT tokens with role-based access control", icon: Shield },
                         { title: "Rate Limiting", desc: "Prevents abuse with Redis-backed request throttling", icon: ShieldCheck },
                     ].map((item) => {
@@ -441,8 +432,7 @@ function FeaturesTab() {
                 </h2>
                 <p className="text-text-tertiary leading-relaxed max-w-3xl">
                     HeartGuard uses Google&apos;s <span className="text-primary font-semibold">MedGemma-4B-IT</span> model, fine-tuned specifically
-                    for cardiology using LoRA adapters. This means it understands heart-related medical language far better
-                    than a general-purpose AI. The model runs locally with <span className="text-secondary font-semibold">llama.cpp</span> as
+                    for cardiology using LoRA adapters. Its medical performance has not been independently benchmarked here. The model runs locally with <span className="text-secondary font-semibold">llama.cpp</span> as
                     the inference server — fast, private, and no cloud dependency.
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4">
@@ -490,9 +480,9 @@ function TechTab() {
                     </div>
                     <div className="w-0.5 h-6 bg-border"></div>
 
-                    {/* 8 Specialist Agents */}
+                    {/* Specialist agents registered in the orchestration graph */}
                     <div className="w-full max-w-3xl">
-                        <div className="text-center text-xs text-text-tertiary mb-3 font-sans">8 Specialist AI Agents</div>
+                        <div className="text-center text-xs text-text-tertiary mb-3 font-sans">10 Specialist AI Agents</div>
                         <div className="grid grid-cols-4 gap-3">
                             {[
                                 { emoji: "🩺", name: "Medical Analyst", color: "blue" },
@@ -500,9 +490,11 @@ function TechTab() {
                                 { emoji: "❤️", name: "Heart Analyst", color: "red" },
                                 { emoji: "🔬", name: "Researcher", color: "purple" },
                                 { emoji: "🧠", name: "Thinking Agent", color: "teal" },
-                                { emoji: "🚨", name: "Triage Agent", color: "pink" },
+                                { emoji: "🚨", name: "Clinical Reasoning", color: "pink" },
                                 { emoji: "📊", name: "Data Analyst", color: "green" },
                                 { emoji: "📋", name: "EHR Agent", color: "cyan" },
+                                { emoji: "👤", name: "Profile Manager", color: "blue" },
+                                { emoji: "🗂️", name: "Medical Coding", color: "purple" },
                             ].map((agent) => {
                                 const style = COLOR_STYLES[agent.color] || COLOR_STYLES.primary;
                                 return (
@@ -576,9 +568,9 @@ function TechTab() {
                     {[
                         { label: "API Layer", desc: "FastAPI endpoints — handles all user requests and authentication", color: "blue" },
                         { label: "Orchestration", desc: "LangGraph routes every request to the right specialist agent", color: "purple" },
-                        { label: "Intelligence", desc: "8 AI agents + MedGemma model work together to answer questions", color: "pink" },
+                        { label: "Intelligence", desc: "10 specialist nodes and a MedGemma model support responses", color: "pink" },
                         { label: "Knowledge", desc: "RAG pipeline searches docs and patient memory for accurate answers", color: "teal" },
-                        { label: "Data & Security", desc: "PostgreSQL + ChromaDB + Redis — all encrypted, all HIPAA-ready", color: "green" },
+                        { label: "Data & Security", desc: "PostgreSQL, ChromaDB and Redis; deployment security requires independent review.", color: "green" },
                     ].map((layer, idx) => {
                         const style = COLOR_STYLES[layer.color] || COLOR_STYLES.primary;
                         return (

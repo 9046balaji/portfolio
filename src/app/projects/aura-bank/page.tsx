@@ -509,9 +509,9 @@ function SecurityTab() {
         { icon: Lock, title: "JWT Authentication", desc: "Access + refresh tokens for secure sessions" },
         { icon: Shield, title: "Password Security", desc: "bcrypt with 12 salt rounds" },
         { icon: Bell, title: "Rate Limiting", desc: "Request throttling on sensitive endpoints" },
-        { icon: CheckCircle, title: "Input Validation", desc: "Zod schemas on all inputs" },
-        { icon: Database, title: "Double-Entry Ledger", desc: "Ensures financial data integrity" },
-        { icon: Layers, title: "Idempotency", desc: "Prevents duplicate transactions" },
+        { icon: CheckCircle, title: "Input Validation", desc: "Zod schema and validation middleware are included" },
+        { icon: Database, title: "Double-Entry Ledger", desc: "Ledger service records paired entries" },
+        { icon: Layers, title: "Idempotency", desc: "Transfer route includes idempotency handling" },
     ];
 
     return (
@@ -521,8 +521,8 @@ function SecurityTab() {
                     <Shield className="text-primary" /> Security First
                 </h2>
                 <p className="text-text-secondary leading-relaxed">
-                    Banking applications require the highest level of security. Aura Bank implements
-                    multiple layers of protection to ensure data integrity and user safety.
+                    The repository contains several security controls. Their coverage and effectiveness
+                    require independent review before any real financial use.
                 </p>
             </section>
 
@@ -555,7 +555,7 @@ function SecurityTab() {
                     </li>
                     <li className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" />
-                        Helmet.js for HTTP security headers
+                        Application-defined HTTP security headers
                     </li>
                     <li className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" />
