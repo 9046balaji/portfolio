@@ -91,7 +91,7 @@ function OverviewTab() {
                         <h3 className="font-bold text-text-primary text-lg">Our Approach</h3>
                         <p className="text-text-tertiary text-sm leading-relaxed">
                             HeartGuard uses a <span className="text-primary font-medium">Self-Correcting RAG pipeline</span> —
-                            it searches real medical literature, then <em>grades its own answer</em> for accuracy before responding.
+                            it retrieves medical literature and includes a self-evaluation step before responding. This is not independent clinical validation.
                         </p>
                     </div>
                     <div className="space-y-3">
@@ -159,7 +159,7 @@ function OverviewTab() {
 // How It Works Tab Content
 function HowItWorksTab() {
     const agents = [
-        { name: "Medical Analyst", role: "Answers general medical questions using verified sources", icon: Stethoscope, color: "blue" },
+        { name: "Medical Analyst", role: "Responds to medical questions using retrieved sources", icon: Stethoscope, color: "blue" },
         { name: "Drug Expert", role: "Checks drug interactions & side effects via FDA data", icon: Pill, color: "orange" },
         { name: "Heart Analyst", role: "Predicts heart disease risk from patient vitals", icon: Heart, color: "red" },
         { name: "Researcher", role: "Does deep research for complex or rare conditions", icon: Search, color: "purple" },
@@ -297,7 +297,7 @@ function FeaturesTab() {
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
                     Before answering, HeartGuard searches through <strong className="text-text-primary">medical documents</strong> from
-                    trusted sources like StatPearls and PubMed — then it <em>grades its own answer</em> for accuracy.
+                    sources such as StatPearls and PubMed, with a self-evaluation step. Self-evaluation does not establish clinical accuracy.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-8">
@@ -331,7 +331,7 @@ function FeaturesTab() {
                             <div className="flex items-center gap-3 p-3 bg-green-500/5 border border-green-500/20 rounded-xl">
                                 <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
                                 <div>
-                                    <div className="text-sm font-semibold text-green-500">Fully Verified</div>
+                                    <div className="text-sm font-semibold text-green-500">Self-check passed</div>
                                     <div className="text-xs text-text-tertiary">Answer matches sources — returned with citations</div>
                                 </div>
                             </div>
@@ -466,7 +466,7 @@ function TechTab() {
                     <Workflow className="text-primary w-6 h-6" /> Architecture Diagram
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    A visual overview of how all HeartGuard components connect — from user input to verified medical response.
+                    A visual overview of how HeartGuard components connect, from user input to a cited response.
                 </p>
 
                 <div className="flex flex-col items-center space-y-4 font-mono text-sm">
@@ -558,7 +558,7 @@ function TechTab() {
 
                     {/* Output */}
                     <div className="px-6 py-3 bg-green-50 dark:bg-green-500/20 border border-green-300 dark:border-green-500/50 rounded-lg text-green-600 dark:text-green-300">
-                        ✅ Verified Response with Citations
+                        Response with Citations
                     </div>
                 </div>
             </section>
@@ -747,7 +747,7 @@ export default function HeartGuardCaseStudy() {
                             HeartGuard <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI</span>
                         </h1>
                         <p className="text-xl md:text-2xl text-text-secondary mb-6">
-                            Your AI-Powered Heart Health Companion — Built for Accuracy, Privacy, and Trust
+                            An AI-assisted heart health research project — not a substitute for clinical advice
                         </p>
 
                         <div className="flex flex-wrap gap-3 mb-8">

@@ -55,107 +55,71 @@ const certifications: Certificate[] = [
     id: "aws-cloud-practitioner",
     title: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services (AWS)",
-    date: "June 2024",
+    date: "June 2026",
     category: "cloud",
     credentialId: "4c6743076c134cbabbe0ec9c90b7e628",
-    badgeText: "Verified AWS Credential",
-    score: "Active Professional Credential",
+    badgeText: "AWS certification",
+    score: "Issued June 2026 · expires June 2029",
     featured: true,
     image: "/certificates/AWS Certified Cloud Practitioner certificate_page-0001.webp",
-    description:
-      "Industry-standard cloud certification validating foundational expertise in AWS global architecture, IAM identity security, VPC networking, high-availability multi-AZ services, CloudWatch observability, and cloud economics.",
-    skills: [
-      "AWS Cloud Architecture",
-      "IAM & Security Best Practices",
-      "VPC & Hybrid Networking",
-      "S3 & Block Storage",
-      "EC2 & Elastic Compute",
-      "CloudWatch Telemetry"
-    ],
+    description: "AWS Cloud Practitioner certificate issued June 26, 2026.",
+    skills: ["AWS", "Cloud computing"],
     verificationUrl: "https://aws.amazon.com/verification"
   },
   {
     id: "iit-cloud-computing",
     title: "Cloud Computing — NPTEL Elite",
     issuer: "IIT Kharagpur / NPTEL (SWAYAM)",
-    date: "Jan–Apr 2024",
+    date: "Jan–Apr 2026",
     category: "cloud",
     credentialId: "NPTEL26CS55S1350802130",
-    badgeText: "IIT Kharagpur Elite (79%)",
-    score: "Consolidated Score: 79% (Assignments: 25/25, Proctored Exam: 54.26/75)",
+    badgeText: "NPTEL Elite",
+    score: "Consolidated score: 79%",
     featured: true,
     image: "/certificates/Cloud_page-0001.webp",
-    description:
-      "Elite academic distinction awarded by IIT Kharagpur for an intensive 12-week advanced cloud engineering curriculum covering virtualization layers, distributed storage, multi-tenant cloud architectures, and cloud security SLAs.",
-    skills: [
-      "Distributed Systems",
-      "Virtualization Architectures",
-      "Cloud Storage & Elasticity",
-      "Multi-Tenant Infrastructure",
-      "Cloud Security & SLAs"
-    ]
+    description: "Completed the 12-week NPTEL Cloud Computing course with an Elite certificate.",
+    skills: ["Cloud computing"]
   },
   {
     id: "pwc-advisory-launchpad",
     title: "PwC Advisory Launchpad",
     issuer: "PwC AC India",
-    date: "August 2024",
+    date: "August 2026",
     category: "cloud",
-    badgeText: "PwC Executive Mentorship",
-    score: "Advisory Launchpad Graduate",
+    badgeText: "Certificate of participation",
+    score: "Program completed",
     featured: true,
     image: "/certificates/PWC_Lanchpad_page-0001.webp",
-    description:
-      "Selective executive mentorship program by PwC AC India focused on enterprise business transformation, modern tech delivery models, cloud governance, and large-scale technical advisory problem-solving.",
-    skills: [
-      "Enterprise Architecture",
-      "Technology Consulting",
-      "Cloud Governance",
-      "System Problem Solving",
-      "Delivery Operations"
-    ]
+    description: "Certificate of participation for completing the Advisory Launchpad Program.",
+    skills: ["Advisory"]
   },
 
   // ─── AI & MACHINE LEARNING CREDENTIALS ────────────────────────────
   {
     id: "generative-ai",
-    title: "Generative AI & LLM Engineering",
-    issuer: "Professional Specialization",
-    date: "2024",
+    title: "Generative AI by Google Cloud",
+    issuer: "L4G / Google Skills",
+    date: "January 2026",
     category: "ai",
-    badgeText: "Applied AI / LLMs",
-    score: "Certified Practitioner",
+    badgeText: "Course completion",
+    score: "45-hour course · 22 skill badges",
     featured: true,
     image: "/certificates/generative_ai_certificate.webp",
-    description:
-      "Rigorous technical specialization covering deep learning Transformer architectures, self-attention mechanisms, retrieval-augmented generation (RAG) pipelines, parameter-efficient fine-tuning (PEFT), and prompt engineering.",
-    skills: [
-      "Transformer Architectures",
-      "RAG Pipelines",
-      "Prompt Engineering",
-      "Attention Mechanisms",
-      "Vector Search & Embeddings"
-    ]
+    description: "Certificate records completion of a Generative AI course and Google Skills pathways.",
+    skills: ["Generative AI", "Google Cloud"]
   },
   {
     id: "agentic-ai-hackathon-individual",
-    title: "Agentic AI Hackathon — Winner",
-    issuer: "ACSE · Vignan's Foundation",
-    date: "April 2024",
+    title: "Agentic AI Hackathon — 7th Place",
+    issuer: "ACSE · Vignan’s Foundation",
+    date: "April 2026",
     category: "hackathons",
-    badgeText: "Autonomous AI Systems",
-    score: "Individual Innovation Award",
+    badgeText: "7th place",
+    score: "Certificate of appreciation",
     featured: true,
     image: "/certificates/agentic ai hackthon.webp",
-    description:
-      "Engineered and deployed an autonomous multi-agent system with real-time decision loops, automated tool execution, and self-evaluating workflows under competitive timed hackathon conditions.",
-    skills: [
-      "Agentic Workflows",
-      "LangGraph / LangChain",
-      "Autonomous Decision Loops",
-      "Tool Calling & API Actions",
-      "FastAPI Microservices"
-    ]
+    description: "The certificate records seventh place in the 2026 Agentic AI Hackathon.",
+    skills: ["Agentic AI", "Hackathon"]
   },
   {
     id: "cambridge-english-pet",
@@ -163,201 +127,135 @@ const certifications: Certificate[] = [
     issuer: "Cambridge Assessment English",
     date: "May 2024",
     category: "academic",
-    badgeText: "International Standard",
+    badgeText: "CEFR B1",
     score: "Overall Score: 141 (Grade C — CEFR B1)",
     grade: "Writing: 148 · Speaking: 147 · Reading: 137 · Listening: 132",
     featured: true,
     image: "/certificates/pet_exam.webp",
-    description:
-      "International language qualification validating professional verbal and written English communication across global corporate engineering environments with high-bracket scores in technical writing and speaking.",
-    skills: [
-      "Professional Communication",
-      "Technical Documentation",
-      "Cross-Functional Dialogue",
-      "Spoken Delivery"
-    ]
+    description: "Preliminary English Test certificate with an overall score of 141 and Grade C.",
+    skills: ["English communication"]
   },
 
   // ─── ADDITIONAL CREDENTIALS & HACKATHON AWARDS ─────────────────────
   {
     id: "agentic-ai-hackathon-team",
-    title: "Agentic AI Hackathon — Team Award",
-    issuer: "ACSE · Vignan's Foundation",
-    date: "April 2024",
+    title: "Agentic AI Hackathon — Team Photo",
+    issuer: "ACSE · Vignan’s Foundation",
+    date: "April 2026",
     category: "hackathons",
-    badgeText: "Collaborative AI",
-    score: "Team Finalist Recognition",
+    badgeText: "Event photograph",
+    score: "Team photograph",
     image: "/certificates/agentic ai hackthon team.webp",
-    description:
-      "Led the backend architecture and agent routing logic for a collaborative team entry, integrating asynchronous Redis message queues and vector storage for real-time agent multi-turn responses.",
-    skills: [
-      "Multi-Agent Orchestration",
-      "System Integration",
-      "Asynchronous Queues",
-      "Team Leadership"
-    ]
+    description: "Photograph from the 2026 Agentic AI Hackathon.",
+    skills: ["Agentic AI", "Teamwork"]
   },
   {
     id: "ml-neurothon",
     title: "ML Neurothon Challenge",
-    issuer: "Neurothon Machine Learning Challenge",
-    date: "May 2024",
+    issuer: "Department of IT · Vignan’s Foundation",
+    date: "March 2026",
     category: "hackathons",
-    badgeText: "Deep Learning Sprint",
-    score: "Competition Finalist",
+    badgeText: "Participation",
+    score: "Certificate of participation",
     image: "/certificates/Ml-neurothon.webp",
-    description:
-      "Competitive machine learning hackathon benchmarking neural network architectures on complex clinical datasets with custom loss functions, Optuna hyperparameter optimization, and SHAP explainability.",
-    skills: [
-      "Neural Network Design",
-      "Predictive Modeling",
-      "Optuna Optimization",
-      "SHAP Explainability"
-    ]
+    description: "Participated in MLNeurothon 2K26, a two-day coding competition.",
+    skills: ["Machine learning", "Coding"]
   },
   {
     id: "hackerrank-hackathon",
-    title: "HackerRank Algorithmic Hackathon",
-    issuer: "HackerRank Coding Challenge",
-    date: "May 2024",
+    title: "HackerRank Orchestrate — Certificate",
+    issuer: "HackerRank",
+    date: "May 2026",
     category: "hackathons",
-    badgeText: "Algorithmic Sprint",
-    score: "Top Performer Award",
+    badgeText: "325th place",
+    score: "Certificate of excellence",
     image: "/certificates/Hackerrank-Hackthon.webp",
-    description:
-      "Competitive programming sprint validating structured data structures, graph traversals, and algorithmic problem-solving under strict execution time limits and memory bounds.",
-    skills: [
-      "Competitive Algorithms",
-      "Data Structures",
-      "Graph Theory",
-      "Time Complexity Profiling"
-    ]
+    description: "Certificate records 325th place in HackerRank Orchestrate May 2026 for building and submitting an AI agent.",
+    skills: ["AI agents", "Hackathon"]
   },
   {
     id: "hackerrank-leaderboard",
-    title: "HackerRank Global Leaderboard",
+    title: "HackerRank Orchestrate — Leaderboard",
     issuer: "HackerRank",
-    date: "May 2024",
+    date: "May 2026",
     category: "hackathons",
-    badgeText: "Verified Leaderboard",
-    score: "Top Ranked Problem Solver",
+    badgeText: "Leaderboard snapshot",
+    score: "325th of 1,349",
     image: "/certificates/hacker rank leaderboard.webp",
-    description:
-      "Verified ranking achievement on HackerRank competitive coding leaderboard reflecting consistent speed and accuracy in solving dynamic programming and algorithmic challenges.",
-    skills: [
-      "Dynamic Programming",
-      "Algorithmic Problem Solving",
-      "Memory Efficiency",
-      "Systematic Debugging"
-    ]
+    description: "Leaderboard screenshot for the May 2026 HackerRank Orchestrate competition.",
+    skills: ["AI agents", "Hackathon"]
   },
   {
     id: "full-stack-hackathon-individual",
-    title: "Full Stack Hackathon — Prototype",
+    title: "Full Stack Hackathon — Consolation",
     issuer: "Dept. of ACSE · VFSTR",
-    date: "2024",
+    date: "Date not shown",
     category: "hackathons",
-    badgeText: "Rapid Prototyping",
-    score: "Consolation Position",
+    badgeText: "Consolation position",
+    score: "Certificate of appreciation",
     image: "/certificates/hackton.webp",
-    description:
-      "Architected and shipped an end-to-end full-stack web platform within 24 hours, featuring relational database constraints, RESTful APIs, and automated containerization.",
-    skills: [
-      "Full Stack Development",
-      "RESTful API Architecture",
-      "PostgreSQL Constraints",
-      "Dockerized Deployment"
-    ]
+    description: "The certificate records a consolation position in the Full Stack Development Hackathon.",
+    skills: ["Full-stack development", "Hackathon"]
   },
   {
     id: "full-stack-hackathon-team",
-    title: "Full Stack Hackathon — Team",
+    title: "Full Stack Hackathon — Team Photo",
     issuer: "Dept. of ACSE · VFSTR",
-    date: "2024",
+    date: "Date not shown",
     category: "hackathons",
-    badgeText: "Team Delivery",
-    score: "Collaborative Team Certificate",
+    badgeText: "Event photograph",
+    score: "Team photograph",
     image: "/certificates/hackton_team.webp",
-    description:
-      "Collaborative team award for rapid development, sprint coordination, and seamless frontend-backend integration during the university annual hackathon.",
-    skills: [
-      "Agile Prototyping",
-      "Version Control Workflows",
-      "API Contract Design",
-      "Cross-Stack Integration"
-    ]
+    description: "Photograph accompanying the Full Stack Development Hackathon certificate.",
+    skills: ["Full-stack development", "Teamwork"]
   },
   {
     id: "nptel-ebusiness",
-    title: "E-Business Frameworks",
-    issuer: "NPTEL / SWAYAM",
-    date: "2024",
+    title: "E-Business",
+    issuer: "IIT Kharagpur / NPTEL (SWAYAM)",
+    date: "Jul–Oct 2025",
     category: "academic",
-    badgeText: "Digital Commerce",
-    score: "Certified Credential",
+    badgeText: "Course completion",
+    score: "Consolidated score: 57%",
     image: "/certificates/E-Business.webp",
-    description:
-      "Comprehensive curriculum examining digital enterprise strategies, electronic payment gateways, supply chain automation, and high-volume e-commerce architectures.",
-    skills: [
-      "Digital Commerce Architecture",
-      "Enterprise Systems",
-      "Payment Workflows",
-      "Supply Chain Operations"
-    ]
+    description: "Completed the 12-week NPTEL E-Business course.",
+    skills: ["E-business"]
   },
   {
     id: "nptel-principles-of-management",
     title: "Principles of Management",
-    issuer: "NPTEL / SWAYAM",
-    date: "2024",
+    issuer: "IIT Roorkee / NPTEL (SWAYAM)",
+    date: "Jan–Apr 2026",
     category: "academic",
-    badgeText: "Management & Governance",
-    score: "Certified Distinction",
+    badgeText: "NPTEL Elite",
+    score: "Consolidated score: 78%",
     image: "/certificates/Principles of Management_page-0001.webp",
-    description:
-      "Accredited certification covering enterprise management fundamentals, organizational resource allocation, agile team dynamics, and structured decision analysis.",
-    skills: [
-      "Project Management",
-      "Agile Methodologies",
-      "Resource Allocation",
-      "Engineering Leadership"
-    ]
+    description: "Completed the 12-week NPTEL Principles of Management course with an Elite certificate.",
+    skills: ["Management"]
   },
   {
     id: "nptel-organisational-behaviour",
-    title: "Organisational Behaviour",
-    issuer: "NPTEL / SWAYAM",
-    date: "2024",
+    title: "Organizational Behaviour",
+    issuer: "IIT Hyderabad / NPTEL (SWAYAM)",
+    date: "Jul–Oct 2025",
     category: "academic",
-    badgeText: "Team Leadership",
-    score: "Certified Credential",
+    badgeText: "NPTEL Elite",
+    score: "Consolidated score: 66%",
     image: "/certificates/Organizational Behaviour.webp",
-    description:
-      "Academic coursework analyzing team performance metrics, psychological safety in engineering teams, conflict resolution, and modern organizational culture.",
-    skills: [
-      "Team Dynamics",
-      "Cross-Functional Leadership",
-      "Conflict Resolution",
-      "Workplace Psychology"
-    ]
+    description: "Completed the 12-week NPTEL Organizational Behaviour course with an Elite certificate.",
+    skills: ["Organizational behaviour"]
   },
   {
     id: "ueac-volunteering",
-    title: "UEAC Community Leadership",
-    issuer: "Vignan's Foundation (UEAC)",
+    title: "UEAC Volunteering",
+    issuer: "Vignan’s Foundation (UEAC)",
     date: "2024–2025",
     category: "academic",
-    badgeText: "Community Leadership",
-    score: "30+ Service Hours Completed",
+    badgeText: "Volunteer appreciation",
+    score: "30 hours of participation",
     image: "/certificates/ueac.webp",
-    description:
-      "Recognized for 30 hours of active leadership, coordinating university technical symposia, managing volunteer teams, and orchestrating student welfare initiatives.",
-    skills: [
-      "Institutional Leadership",
-      "Event Coordination",
-      "Team Mentorship",
-      "Stakeholder Communication"
-    ]
+    description: "Certificate of appreciation for 30 hours of participation as a UEAC volunteer.",
+    skills: ["Volunteering"]
   }
 ];
 
@@ -462,7 +360,7 @@ function CredentialCard({
             <div className="absolute inset-0 bg-surface/80 flex items-center justify-center">
               <div className="flex items-center gap-2 text-xs font-mono text-primary animate-pulse">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Verifying Asset...</span>
+                <span>Loading image...</span>
               </div>
             </div>
           )}
@@ -742,7 +640,7 @@ function VerificationModal({
               {cert.score && (
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
                   <span className="text-[10px] uppercase font-mono tracking-wider text-emerald-400 font-bold block">
-                    Distinction &amp; Standing
+                    Details
                   </span>
                   <p className="text-xs font-semibold text-text-primary mt-0.5">{cert.score}</p>
                   {cert.grade && (
@@ -818,6 +716,7 @@ export default function Certifications() {
   const [activeCategory, setActiveCategory] = useState<Category>("all");
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [search, setSearch] = useState("");
 
   // Category counts
   const counts = CATEGORIES.reduce<Record<Category, number>>((acc, cat) => {
@@ -831,10 +730,11 @@ export default function Certifications() {
   // Filter and sort credentials
   const allFiltered = certifications
     .filter((c) => activeCategory === "all" || c.category === activeCategory)
+    .filter((c) => [c.title, c.issuer, ...c.skills].join(" ").toLowerCase().includes(search.trim().toLowerCase()))
     .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
 
   const INITIAL_COUNT = 6;
-  const shouldLimit = activeCategory === "all" && !isExpanded && allFiltered.length > INITIAL_COUNT;
+  const shouldLimit = activeCategory === "all" && !search.trim() && !isExpanded && allFiltered.length > INITIAL_COUNT;
   const visible = shouldLimit ? allFiltered.slice(0, INITIAL_COUNT) : allFiltered;
   const remainingCount = allFiltered.length - INITIAL_COUNT;
 
@@ -872,7 +772,7 @@ export default function Certifications() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
             <Sparkles className="h-3.5 w-3.5 text-secondary" />
-            Verified Credentials &amp; Honors
+            Credentials &amp; Honors
           </div>
 
           <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary tracking-tight">
@@ -883,9 +783,15 @@ export default function Certifications() {
           </h2>
 
           <p className="text-text-tertiary text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            {certifications.length} verified credentials, competitive hackathon awards, and industry distinctions validating cloud architecture, AI systems, and engineering excellence.
+            {certifications.length} certificates, competition records and event photographs documenting learning and participation.
           </p>
         </motion.div>
+
+        <div className="max-w-md mx-auto mb-5">
+          <label htmlFor="certificate-search" className="block text-sm text-text-secondary mb-2">Search credentials</label>
+          <input id="certificate-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title, issuer or skill" className="w-full rounded-xl border border-border bg-card-bg px-4 py-3 text-text-primary focus:outline-2 focus:outline-primary" />
+          <p role="status" className="mt-2 text-sm text-text-tertiary">{allFiltered.length} {allFiltered.length === 1 ? "credential" : "credentials"} found</p>
+        </div>
 
         {/* ── Category Filter Tabs (Swipeable on Mobile) ─────── */}
         <div className="flex items-center justify-start sm:justify-center gap-2 mb-10 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
@@ -896,6 +802,7 @@ export default function Certifications() {
               <button
                 key={cat.id}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => {
                   setActiveCategory(cat.id);
                   setIsExpanded(false);
@@ -938,9 +845,10 @@ export default function Certifications() {
             ))}
           </AnimatePresence>
         </motion.div>
+        {allFiltered.length === 0 && <p className="text-center text-text-secondary">No credentials match your search. Try another term or category.</p>}
 
         {/* ── Show More / Show Less Button ─────────────────────── */}
-        {allFiltered.length > INITIAL_COUNT && activeCategory === "all" && (
+        {allFiltered.length > INITIAL_COUNT && activeCategory === "all" && !search.trim() && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

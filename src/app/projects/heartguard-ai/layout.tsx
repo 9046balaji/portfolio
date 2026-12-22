@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "HeartGuard AI — AI-Powered Heart Health Companion",
         description:
-            "An intelligent AI system with 8 specialist agents, fine-tuned MedGemma model, and medical documents — built for accuracy, privacy, and trust.",
+            "An AI-assisted heart health research project using specialist agents, a medical language model and document retrieval.",
         url: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/heartguard-ai",
         type: "article",
     },

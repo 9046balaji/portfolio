@@ -22,7 +22,7 @@ const tabs = [
 
 const keyStats = [
     { value: "25+", label: "PDF Operations", icon: FileText },
-    { value: "1GB", label: "Max File Size", icon: Upload },
+    { value: "1GB", label: "Default Flask upload limit", icon: Upload },
     { value: "8+", label: "Output Formats", icon: Download },
     { value: "OCR", label: "Text Recognition", icon: Eye },
 ];
@@ -39,7 +39,7 @@ function OverviewTab() {
                     <FileText className="text-primary" /> The Challenge
                 </h2>
                 <p className="text-text-secondary leading-relaxed text-lg">
-                    Processing large PDF files (up to 1GB) synchronously blocks the UI and frustrates users.
+                    Large PDF operations can take time. The Flask configuration sets a default 1 GB upload limit; actual capacity depends on deployment and has not been benchmarked here.
                     Traditional PDF tools lack proper security for sensitive documents and don&apos;t scale well
                     for enterprise use. I needed to build a system that could handle heavy compute loads
                     while providing real-time progress updates.
@@ -99,7 +99,7 @@ function OverviewTab() {
                 </div>
 
                 <div className="mt-6 text-center text-text-tertiary text-sm">
-                    Real-time status updates via <strong className="text-primary">WebSockets</strong>
+                    Task status can be checked through the <strong className="text-primary">API</strong>
                 </div>
             </section>
 
@@ -113,7 +113,7 @@ function OverviewTab() {
                     <ul className="space-y-2 text-sm text-text-tertiary">
                         <li className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <span>Handles files up to <strong className="text-text-primary">1GB</strong></span>
+                            <span>Default Flask upload limit: <strong className="text-text-primary">1GB</strong> (deployment-dependent)</span>
                         </li>
                         <li className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
@@ -121,7 +121,7 @@ function OverviewTab() {
                         </li>
                         <li className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                            <span>Real-time progress via <strong className="text-text-primary">WebSockets</strong></span>
+                            <span>Task status via <strong className="text-text-primary">API polling</strong></span>
                         </li>
                         <li className="flex items-start gap-2">
                             <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
@@ -581,7 +581,7 @@ function ArchitectureTab() {
                         { step: "2", name: "QUEUE", desc: "Redis Task", style: "bg-red-500/20 border-red-500/30 text-red-600 dark:text-red-400" },
                         { step: "3", name: "PROCESS", desc: "Celery Worker", style: "bg-yellow-500/20 border-yellow-500/30 text-yellow-900 dark:text-yellow-400" },
                         { step: "4", name: "STORE", desc: "Save Output", style: "bg-green-500/20 border-green-500/30 text-green-600 dark:text-green-400" },
-                        { step: "5", name: "NOTIFY", desc: "WebSocket", style: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },
+                        { step: "5", name: "STATUS", desc: "API polling", style: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },
                     ].map((flow) => (
                         <div key={flow.step} className={`p-3 rounded-lg ${flow.style} border text-center`}>
                             <div className="font-bold text-lg">{flow.step}</div>

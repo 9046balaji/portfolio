@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Github, Linkedin, Code, Send, Sparkles } from "lucide-react";
 import CommunityHub from "./CommunityHub";
+import { useState } from "react";
 
 const contactInfo = [
     {
@@ -56,6 +57,15 @@ const socialLinks = [
 ];
 
 export default function Contact() {
+    const [copyStatus, setCopyStatus] = useState("");
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText("balajikonda9046@gmail.com");
+            setCopyStatus("Email address copied.");
+        } catch {
+            setCopyStatus("Could not copy. Please select the email address above.");
+        }
+    }
     return (
         <section id="contact" className="relative overflow-hidden py-16 md:py-20 px-4 transition-colors duration-300">
             {/* Ambient Background Glow */}
@@ -136,6 +146,11 @@ export default function Contact() {
                     })}
                 </div>
 
+                <div className="text-center">
+                    <button type="button" onClick={copyEmail} className="rounded-xl border border-border bg-card-bg px-4 py-2 text-sm text-text-secondary hover:text-primary hover:border-primary/50 transition-colors">Copy email address</button>
+                    <p role="status" className="mt-2 text-sm text-text-secondary">{copyStatus}</p>
+                </div>
+
                 {/* Interactive Visitor Hub: Recruiter Inquiry, Guestbook & Roadmap Poll */}
                 <motion.div
                     initial={{ opacity: 0, y: 18 }}
@@ -155,7 +170,7 @@ export default function Contact() {
                     className="space-y-3 text-center"
                 >
                     <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-text-muted">
-                        Verified Profiles &amp; Open Source
+                        Profiles &amp; Open Source
                     </h3>
                     <div className="flex flex-wrap justify-center gap-3">
                         {socialLinks.map((social, index) => {

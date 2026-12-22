@@ -42,7 +42,7 @@ function OverviewTab() {
         <div className="space-y-8">
             <section className="prose dark:prose-invert max-w-none">
                 <h2 className="text-2xl font-bold text-text-primary mb-4 flex items-center gap-2">
-                    <Banknote className="text-primary" /> The Vision
+                    <Banknote className="text-primary" /> Overview
                 </h2>
                 <p className="text-text-secondary leading-relaxed text-lg">
                     Aura Bank is a comprehensive, full-stack banking management system that brings together
@@ -322,10 +322,10 @@ function DevOpsTab() {
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <div>
                         <h2 className="text-2xl font-bold text-text-primary flex items-center gap-2">
-                            <GitBranch className="text-primary" /> Enterprise 7-Stage Jenkins Pipeline
+                            <GitBranch className="text-primary" /> Seven Jenkins pipeline stages
                         </h2>
                         <p className="text-text-tertiary text-sm mt-1">
-                            Automated declarative CI/CD workflow executing tests, lint gates, multi-arch containerization, and canary deployment.
+                            Explore the stages defined in the repository Jenkinsfile. Several checks allow failures, and the final steps inspect or tag local images rather than demonstrate a live deployment.
                         </p>
                     </div>
                     <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-xs font-mono font-bold">
@@ -335,22 +335,22 @@ function DevOpsTab() {
 
                 <div className="grid grid-cols-1 md:grid-cols-7 gap-2.5">
                     {[
-                        { step: "01", name: "Checkout", tool: "Git SCM", desc: "Commit hash verification" },
-                        { step: "02", name: "Node Tests", tool: "Jest / Vitest", desc: "Frontend & API suites" },
-                        { step: "03", name: "ML Tests", tool: "Pytest", desc: "Fraud model contract" },
-                        { step: "04", name: "Buf Lint", tool: "Protobuf", desc: "API schema gate" },
-                        { step: "05", name: "Docker Build", tool: "Buildx Multi-Arch", desc: "amd64 + arm64 images" },
-                        { step: "06", name: "Terraform", tool: "AWS IaC", desc: "State plan validation" },
-                        { step: "07", name: "Helm Deploy", tool: "Kubernetes", desc: "Rolling health check" },
+                        { step: "01", name: "Checkout", tool: "Git SCM", desc: "Checks out the source repository." },
+                        { step: "02", name: "Validation", tool: "Schemas & Helm", desc: "Checks schema files and attempts Spectral and Helm lint; failures may be ignored." },
+                        { step: "03", name: "Unit tests", tool: "Node & Python", desc: "Attempts backend and AI service tests; test failures are non-blocking." },
+                        { step: "04", name: "Image builds", tool: "Docker", desc: "Builds backend, AI service and frontend images when Docker is available." },
+                        { step: "05", name: "Inspection", tool: "Docker", desc: "Lists a local image; this does not establish vulnerability scanning." },
+                        { step: "06", name: "Image tagging", tool: "Main branch", desc: "Tags a local backend image on the main branch; no registry push is defined." },
+                        { step: "07", name: "Environment check", tool: "Main branch", desc: "Lists matching containers on the main branch; no deployment command is defined." },
                     ].map((stage) => (
-                        <div key={stage.step} className="p-3 rounded-xl bg-card-bg-hover border border-border text-center flex flex-col justify-between">
-                            <div>
+                        <details key={stage.step} className="p-3 rounded-xl bg-card-bg-hover border border-border text-center">
+                            <summary className="cursor-pointer list-none focus-visible:outline-2 focus-visible:outline-primary rounded">
                                 <span className="text-[10px] font-mono font-bold text-primary">STAGE {stage.step}</span>
                                 <div className="text-xs font-bold text-text-primary mt-1">{stage.name}</div>
                                 <div className="text-[10px] font-mono text-secondary mt-0.5">{stage.tool}</div>
-                            </div>
+                            </summary>
                             <div className="text-[10px] text-text-tertiary mt-2 border-t border-border/50 pt-1.5">{stage.desc}</div>
-                        </div>
+                        </details>
                     ))}
                 </div>
             </section>
@@ -365,21 +365,21 @@ function DevOpsTab() {
                         <div className="text-xs font-mono uppercase tracking-wider text-primary font-bold">VPC & Networking</div>
                         <h3 className="font-bold text-text-primary text-base">Multi-AZ Subnets</h3>
                         <p className="text-xs text-text-tertiary leading-relaxed">
-                            Isolated public and private subnets across 2 Availability Zones with NAT Gateways and strict security group ingress/egress boundaries.
+                            The production configuration declares public and private subnets across three availability zones.
                         </p>
                     </div>
                     <div className="p-5 rounded-xl bg-card-bg-hover border border-border space-y-2">
-                        <div className="text-xs font-mono uppercase tracking-wider text-secondary font-bold">Container Registry</div>
-                        <h3 className="font-bold text-text-primary text-base">AWS ECR & Multi-Arch</h3>
+                        <div className="text-xs font-mono uppercase tracking-wider text-secondary font-bold">Networking</div>
+                        <h3 className="font-bold text-text-primary text-base">Internet and NAT gateways</h3>
                         <p className="text-xs text-text-tertiary leading-relaxed">
-                            Container images compiled for multi-architecture environments with automated vulnerability scanning on push.
+                            The VPC module defines an internet gateway, a NAT gateway and public and private route tables.
                         </p>
                     </div>
                     <div className="p-5 rounded-xl bg-card-bg-hover border border-border space-y-2">
-                        <div className="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold">Database Architecture</div>
-                        <h3 className="font-bold text-text-primary text-base">PostgreSQL RDS</h3>
+                        <div className="text-xs font-mono uppercase tracking-wider text-emerald-500 font-bold">Cost management</div>
+                        <h3 className="font-bold text-text-primary text-base">Budget module</h3>
                         <p className="text-xs text-text-tertiary leading-relaxed">
-                            Automated snapshot policies, multi-AZ standby failover, and consistency checks for financial records.
+                            The environment references a budget module with a monthly limit and alert email configuration.
                         </p>
                     </div>
                 </div>

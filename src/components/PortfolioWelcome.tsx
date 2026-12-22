@@ -8,11 +8,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Terminal, Code2, ArrowRight, MapPin, CheckCircle2, Shield, Server, Cloud, Workflow } from "lucide-react";
 
 const TERMINAL_LOGS = [
-  { time: "0.1s", text: "docker compose up -d --build (postgres, redis, api)", color: "text-blue-400" },
-  { time: "0.8s", text: "jenkins.pipeline({ stages: 7, status: 'PASSED' });", color: "text-purple-400" },
-  { time: "1.6s", text: "terraform.apply({ provider: 'AWS', vpc: 'active' });", color: "text-amber-400" },
-  { time: "2.4s", text: "helm.deploy({ charts: 11, namespace: 'aurabank' });", color: "text-emerald-400" },
-  { time: "3.1s", text: "Cloud-Native Infrastructure Online // 100% Ready", color: "text-cyan-400 font-bold" },
+  { time: "0.1s", text: "SIMULATION: check out source", color: "text-blue-400" },
+  { time: "0.8s", text: "SIMULATION: inspect configuration", color: "text-purple-400" },
+  { time: "1.6s", text: "SIMULATION: run example checks", color: "text-amber-400" },
+  { time: "2.4s", text: "SIMULATION: build container images", color: "text-emerald-400" },
+  { time: "3.1s", text: "SIMULATION COMPLETE — no deployment performed", color: "text-cyan-400 font-bold" },
 ];
 
 const EXPERTISE_TAGS = [
@@ -28,15 +28,13 @@ export default function PortfolioWelcome() {
   const [progress, setProgress] = useState(0);
   const [statusText, setStatusText] = useState("INITIALIZING CLOUD-NATIVE STACK...");
   const [currentLogIndex, setCurrentLogIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !playing) return;
     const totalDuration = 4000;
-    let closeTimer: ReturnType<typeof setTimeout>;
-    const exitDuration = 400;
-    const holdDuration = 200;
-    const fillDuration = totalDuration - exitDuration - holdDuration;
+    const fillDuration = totalDuration;
 
-    const startTime = Date.now();
+    const startTime = Date.now() - (progress / 100) * fillDuration;
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const pct = Math.min(100, Math.round((elapsed / fillDuration) * 100));
@@ -44,48 +42,47 @@ export default function PortfolioWelcome() {
 
       if (elapsed >= fillDuration) {
         setProgress(100);
-        setStatusText("SYSTEM ONLINE // WELCOME TO MY PORTFOLIO");
+        setStatusText("SIMULATION COMPLETE");
         setCurrentLogIndex(4);
         clearInterval(interval);
 
 
 
-        closeTimer = setTimeout(() => {
-          setVisible(false);
-        }, holdDuration);
+        setPlaying(false);
       } else {
         if (pct < 20) {
           setStatusText("INITIALIZING CLOUD-NATIVE STACK...");
           setCurrentLogIndex(0);
         } else if (pct < 45) {
-          setStatusText("VERIFYING DOCKER & KUBERNETES CONFIGS...");
+          setStatusText("INSPECTING EXAMPLE CONFIGURATION...");
           setCurrentLogIndex(1);
         } else if (pct < 70) {
-          setStatusText("INITIALIZING 7-STAGE JENKINS CI/CD...");
+          setStatusText("RUNNING EXAMPLE CHECKS...");
           setCurrentLogIndex(2);
         } else if (pct < 90) {
-          setStatusText("PROVISIONING TERRAFORM AWS INFRASTRUCTURE...");
+          setStatusText("BUILDING EXAMPLE IMAGES...");
           setCurrentLogIndex(3);
         } else {
-          setStatusText("FINALIZING HEALTHCHECKS & METRICS...");
+          setStatusText("FINISHING SIMULATION...");
           setCurrentLogIndex(4);
         }
       }
     }, 25);
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
-
-        setVisible(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       clearInterval(interval);
-      clearTimeout(closeTimer);
-      window.removeEventListener("keydown", handleKeyDown);
     };
+    // Progress is captured when playback starts or resumes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, playing]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setVisible(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
   }, [visible]);
 
   const handleSkip = () => {
@@ -98,6 +95,7 @@ export default function PortfolioWelcome() {
       setProgress(0);
       setCurrentLogIndex(0);
       setStatusText("Starting simulation");
+      setPlaying(true);
       setVisible(true);
     }}>Play deployment simulation</button>
   );
@@ -127,6 +125,7 @@ export default function PortfolioWelcome() {
               <span className="hidden sm:inline-block px-2.5 py-1 rounded-full text-[11px] font-mono border border-border bg-card-bg/60 text-text-tertiary">
                 Deployment simulation
               </span>
+              <button type="button" onClick={() => { if (progress === 100) { setProgress(0); setCurrentLogIndex(0); setStatusText("Starting simulation"); setPlaying(true); } else { setPlaying(!playing); } }} className="text-xs text-primary px-3 py-2 rounded-full border border-border bg-card-bg">{progress === 100 ? "Replay" : playing ? "Pause" : "Resume"}</button>
               <button
                 onClick={handleSkip}
                 className="text-[11px] sm:text-xs font-mono text-text-tertiary hover:text-primary transition-colors px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-card-bg hover:bg-card-bg-hover cursor-pointer flex items-center gap-1.5 shadow-sm active:scale-95"
@@ -207,7 +206,7 @@ export default function PortfolioWelcome() {
                   <span className="w-2 h-2 rounded-full bg-red-500/80" />
                   <span className="w-2 h-2 rounded-full bg-yellow-500/80" />
                   <span className="w-2 h-2 rounded-full bg-green-500/80" />
-                  <span className="text-[9px] sm:text-[10px] ml-1.5 text-slate-400">devops-deploy.log</span>
+                  <span className="text-[9px] sm:text-[10px] ml-1.5 text-slate-400">simulated-deploy.log</span>
                 </div>
                 <span className="text-[9px] sm:text-[10px] text-cyan-400 font-bold">AWS / SRE</span>
               </div>

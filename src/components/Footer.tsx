@@ -92,6 +92,7 @@ export default function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+                    <Link href="/#hero" className="text-sm text-text-secondary hover:text-primary transition-colors">Back to top ↑</Link>
                     <p className="text-text-muted text-sm">
                         © {new Date().getFullYear()} Konda Balaji Rao. All rights reserved.
                     </p>

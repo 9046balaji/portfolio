@@ -65,12 +65,13 @@ export default function NeuralBackground() {
         let height = canvas.height = window.innerHeight;
 
         const particles: Particle[] = [];
-        const particleCount = Math.min(Math.floor(window.innerWidth / 10), 100);
+        const particleCount = Math.min(Math.floor(window.innerWidth / 16), 65);
         const connectionDistance = 150;
 
 
         const mouse = { x: 0, y: 0 };
         let animationFrameId: number;  // ← store ID for cleanup
+        let lastDraw = 0;
 
         const init = () => {
             particles.length = 0;
@@ -79,8 +80,13 @@ export default function NeuralBackground() {
             }
         };
 
-        const animate = () => {
+        const animate = (time: number) => {
             if (!ctx) return;
+            if (time - lastDraw < 33) {
+                animationFrameId = requestAnimationFrame(animate);
+                return;
+            }
+            lastDraw = time;
             ctx.clearRect(0, 0, width, height);
 
             particles.forEach((particle) => {
@@ -129,7 +135,7 @@ export default function NeuralBackground() {
         let visible = false;
         const update = () => {
             cancelAnimationFrame(animationFrameId);
-            if (visible && !motion.matches && !document.hidden) animate();
+            if (visible && !motion.matches && !document.hidden) animationFrameId = requestAnimationFrame(animate);
         };
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;

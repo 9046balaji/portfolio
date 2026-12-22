@@ -160,7 +160,7 @@ export default function ProjectStats({ slug }: ProjectStatsProps) {
             <motion.button
               key={item.type}
               whileTap={{ scale: 1.15 }}
-              disabled={pending || isSelected} aria-label={item.label} onClick={() => submit(item.type)}
+              disabled={pending || isSelected} aria-label={`${item.label} ${count}`} onClick={() => submit(item.type)}
               type="button"
               title={`${item.label} (${count})`}
               className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-xs font-mono transition-all duration-200 border min-h-[30px] ${
@@ -169,7 +169,7 @@ export default function ProjectStats({ slug }: ProjectStatsProps) {
                   : "bg-card-bg/60 border-border/70 text-text-secondary hover:border-primary/30 hover:bg-card-bg-hover"
               }`}
             >
-              <span className="text-sm">{item.emoji}</span>
+              <span aria-hidden="true" className="text-sm">{item.emoji}</span>
               <span className="text-[10px] sm:text-[11px]">{count}</span>
             </motion.button>
           );

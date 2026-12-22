@@ -265,7 +265,7 @@ const domainCategories: Record<
                 accentColor: "#dc382d",
                 stats: "Pub/Sub · Async · Git",
                 architectureHighlight:
-                    "Apache Kafka event streaming, Celery distributed tasks for 1GB+ PDFs, Git version control, and environment configuration.",
+                    "Apache Kafka event streaming, Celery background tasks for PDF processing, Git version control, and environment configuration.",
                 tools: [
                     { name: "Apache Kafka", color: "#231f20" },
                     { name: "Celery Task Queue", color: "#37814a" },
@@ -321,8 +321,9 @@ export default function Skills() {
                         Cloud Native &amp; Systems Stack
                     </h2>
                     <p className="max-w-xl mx-auto text-xs text-text-tertiary leading-relaxed">
-                        Production tools, declarative infrastructure, and automation pipelines deployed across real-world systems.
+                        Tools and technologies explored through infrastructure, automation and application projects.
                     </p>
+                    <a href="#projects" className="inline-block pt-2 text-sm font-medium text-primary hover:underline underline-offset-4">Explore projects using these skills →</a>
                 </motion.div>
 
                 {/* ── 1. DUAL-STREAM INFINITE MOVING MARQUEE (Dynamic & Engaging) ── */}

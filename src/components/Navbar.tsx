@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,20 +19,35 @@ const navLinks = [
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState("");
+    const progressBar = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const handleScroll = () => {
+        let frame = 0;
+        const update = () => {
+            frame = 0;
             setScrolled(window.scrollY > 50);
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            if (progressBar.current) progressBar.current.style.transform = `scaleX(${height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0})`;
+            const current = [...navLinks].reverse().find((link) => {
+                const element = document.getElementById(link.href.split("#")[1]);
+                return element && element.getBoundingClientRect().top <= 140;
+            });
+            setActiveSection(current?.href ?? "");
         };
-        handleScroll();
+        const handleScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+        update();
         const close = (event: KeyboardEvent) => {
             if (event.key === "Escape") setIsOpen(false);
         };
         window.addEventListener("keydown", close);
         window.addEventListener("scroll", handleScroll);
+        window.addEventListener("resize", handleScroll);
         return () => {
             window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleScroll);
             window.removeEventListener("keydown", close);
+            if (frame) window.cancelAnimationFrame(frame);
         };
     }, []);
 
@@ -55,9 +70,11 @@ export default function Navbar() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className="text-text-secondary hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                                    aria-current={activeSection === link.href ? "location" : undefined}
+                                    className={`relative hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors ${activeSection === link.href ? "text-primary" : "text-text-secondary"}`}
                                 >
                                     {link.name}
+                                    <span aria-hidden="true" className={`absolute bottom-0 left-3 right-3 h-0.5 bg-primary origin-left transition-transform motion-reduce:transition-none ${activeSection === link.href ? "scale-x-100" : "scale-x-0"}`} />
                                 </Link>
                             ))}
                         </div>
@@ -79,6 +96,8 @@ export default function Navbar() {
                 </div>
             </div>
 
+            <div ref={progressBar} aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 bg-primary/70 origin-left w-full" style={{ transform: "scaleX(0)" }} />
+
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
@@ -94,7 +113,8 @@ export default function Navbar() {
                                     key={link.name}
                                     href={link.href}
                                     onClick={() => setIsOpen(false)}
-                                    className="text-text-secondary hover:text-primary hover:bg-card-bg active:bg-primary/10 block px-3 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                                    aria-current={activeSection === link.href ? "location" : undefined}
+                                    className={`hover:text-primary hover:bg-card-bg active:bg-primary/10 block px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeSection === link.href ? "text-primary bg-primary/10" : "text-text-secondary"}`}
                                 >
                                     {link.name}
                                 </Link>

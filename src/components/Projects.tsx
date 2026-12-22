@@ -19,7 +19,8 @@ import {
     Binary,
     ChevronDown,
     ChevronUp,
-    Gauge
+    Gauge,
+    CalendarDays
 } from "lucide-react";
 
 type ProjectCategory = "all" | "core" | "devops";
@@ -36,13 +37,27 @@ interface ProjectItem {
     aiCoreTags: string[];
     points: string[];
     links: {
-        github: string;
+        github?: string;
         demo?: string;
     };
     featuredInAll?: boolean;
 }
 
 const projects: ProjectItem[] = [
+    {
+        id: "smart-timetable",
+        title: "Smart Timetable Management System",
+        tagline: "Academic scheduling and constraint solving",
+        category: "core",
+        badge: "Scheduling",
+        icon: CalendarDays,
+        description: "A timetable scheduling application with a Next.js frontend, FastAPI backend and OR-Tools constraint solver. Institutional acceptance remains in progress.",
+        infraTags: ["FastAPI", "PostgreSQL", "Docker"],
+        aiCoreTags: ["Next.js", "OR-Tools", "CP-SAT"],
+        points: ["Supports academic master data and timetable generation.", "Includes independent schedule checks; complete institutional acceptance remains a separate release gate."],
+        links: {},
+        featuredInAll: true,
+    },
     // --- TOP 6 HIGHLIGHTS FOR INITIAL DISPLAY ---
     {
         id: "heartguard-ai",
@@ -73,12 +88,12 @@ const projects: ProjectItem[] = [
         badge: "Fintech & SRE",
         icon: Server,
         description:
-            "Integrated digital banking system on double-entry ledger with ML fraud detection. Enhanced with a 7-stage declarative Jenkins pipeline, Terraform IaC, Helm charts, and Prometheus/Grafana.",
+            "Digital banking project with an AI service, infrastructure configuration and a seven-stage Jenkins pipeline.",
         infraTags: ["Jenkins CI/CD", "Terraform", "Helm", "Prometheus", "Docker"],
         aiCoreTags: ["React 19", "Node.js", "PostgreSQL", "TF-IDF ML"],
         points: [
-            "Enterprise 7-stage Jenkins pipeline automating Node tests, Python pytest, buf lint, and multi-arch Docker builds.",
-            "Infrastructure as Code (Terraform) & Kubernetes deployments with Prometheus/Grafana SRE observability.",
+            "Jenkinsfile defines checkout, checks, tests, image builds and later inspection and deployment steps; several checks are non-blocking.",
+            "The repository includes Terraform configuration, Helm charts and monitoring files.",
         ],
         links: {
             github: "https://github.com/9046balaji/bank-management-system",
@@ -109,17 +124,17 @@ const projects: ProjectItem[] = [
     {
         id: "pdf-tools",
         title: "PDF Tools",
-        tagline: "Async High-Throughput Document Engine",
+        tagline: "Document processing and task queues",
         category: "core",
         badge: "Distributed Systems",
         icon: FileText,
         description:
-            "Handles 1GB+ PDF documents without blocking the main thread. Dual-interface architecture (FastAPI REST + Flask UI) driven by Celery and Redis distributed task queues, Tesseract OCR, and zlib compression.",
-        infraTags: ["Celery Queues", "Redis Caching", "Render YAML", "WebSockets"],
+            "PDF utilities with a Flask interface and FastAPI endpoints, including background processing with Celery and Redis.",
+        infraTags: ["Celery Queues", "Redis", "Render YAML"],
         aiCoreTags: ["FastAPI", "Flask", "Tesseract OCR", "Python Async"],
         points: [
             "Distributed task queues (Celery + Redis) offloading heavy OCR, transformations, and compression to background workers.",
-            "25+ document operations with real-time WebSocket progress streaming and automated temporary file cleanup.",
+            "Includes a task-status endpoint for checking conversion progress.",
         ],
         links: {
             github: "https://github.com/9046balaji/Pdf-Tools",
@@ -197,12 +212,12 @@ const projects: ProjectItem[] = [
         badge: "Container / Nginx",
         icon: Server,
         description:
-            "Lightweight containerized web server built on Alpine Linux and Nginx. Orchestrated with Docker Compose, featuring persistent logging volumes, custom routing configurations, and automated GitHub Actions verification.",
-        infraTags: ["Nginx Alpine", "Docker Compose", "GitHub Actions", "Volumes"],
-        aiCoreTags: ["Reverse Proxy", "HTTP/2", "Cache Headers"],
+            "A static website served by Nginx in a container, with Docker Compose configuration and a GitHub Actions workflow.",
+        infraTags: ["Nginx Alpine", "Docker Compose", "GitHub Actions"],
+        aiCoreTags: ["Static site", "Gzip", "Cache Headers"],
         points: [
-            "Custom Nginx reverse-proxy server configuration with optimized MIME handling and client caching headers.",
-            "Automated CI validation pipeline via GitHub Actions ensuring container build integrity on every push.",
+            "Nginx configuration enables gzip and browser caching for static assets.",
+            "The Docker image and Compose configuration include health checks.",
         ],
         links: {
             github: "https://github.com/9046balaji/CodeAlpha_DockerWebServer",
@@ -230,7 +245,7 @@ const projects: ProjectItem[] = [
     {
         id: "ml-showcase",
         title: "ML & DL Showcase",
-        tagline: "34 Production-Grade Academic Notebooks",
+        tagline: "34 academic notebooks",
         category: "core",
         badge: "Machine Learning",
         icon: Binary,
@@ -288,17 +303,17 @@ const projects: ProjectItem[] = [
     {
         id: "cicd-automation",
         title: "CI/CD Pipeline Automation",
-        tagline: "Multi-Stage Build, Test & Auto-Deploy Workflows",
+        tagline: "GitHub Actions workflow examples",
         category: "devops",
         badge: "GitHub Actions",
         icon: Cloud,
         description:
-            "Declarative CI/CD pipeline automation repository utilizing GitHub Actions to orchestrate syntax linting, unit test execution, container builds, and automated deployments.",
-        infraTags: ["GitHub Actions", "Matrix Builds", "Container Deploy", "Secrets"],
-        aiCoreTags: ["YAML Workflows", "Automated Linting", "Test Suites"],
+            "Example GitHub Actions workflows illustrating quality checks, a build and a deployment placeholder.",
+        infraTags: ["GitHub Actions", "YAML"],
+        aiCoreTags: ["Build workflow", "Quality checks"],
         points: [
-            "Automated syntax and error validation triggers on pull requests to catch deployment regressions early.",
-            "Continuous deployment workflows that build, tag, and publish artifacts upon successful branch validation.",
+            "The repository includes a hello-world workflow and a build-and-deploy example.",
+            "The deployment step prints a message; the example requires correction and validation before use.",
         ],
         links: {
             github: "https://github.com/9046balaji/CI-CD",
@@ -523,14 +538,14 @@ export default function Projects() {
                                         </div>
 
                                         <div className="flex items-center justify-between pt-2 border-t border-border/30">
-                                            <a
+                                            {project.links.github && <a
                                                 href={project.links.github}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-primary transition-colors py-1 px-2 rounded-md hover:bg-card-bg-hover"
                                             >
                                                 <Github className="w-3.5 h-3.5" /> View Code
-                                            </a>
+                                            </a>}
                                             {project.links.demo && (
                                                 <a
                                                     href={project.links.demo}

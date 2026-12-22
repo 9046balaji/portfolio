@@ -61,6 +61,7 @@ export default function Hero() {
                         className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text-primary"
                         style={{ textWrap: "balance" }}
                     >
+                        <span className="block text-primary text-2xl sm:text-3xl md:text-4xl mb-2">Konda Balaji Rao</span>
                         Automating{" "}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary via-primary to-accent-violet">
                             Cloud-Native Infrastructure,
@@ -69,7 +70,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="text-sm sm:text-base md:text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed font-normal">
-                        I’m Konda Balaji Rao, a final-semester B.Tech student. I build cloud infrastructure, automate deployments and apply machine learning to real applications.
+                        I’m a final-semester B.Tech student. I build cloud infrastructure, automate deployments and apply machine learning to real applications.
                     </p>
                 </div>
 

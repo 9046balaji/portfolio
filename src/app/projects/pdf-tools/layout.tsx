@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "PDF Tools — High-Throughput Document Processing Engine",
     description:
-        "Enterprise PDF processing engine with 25+ operations, async Celery workers, OCR support, AES-256 encryption, and real-time WebSocket progress tracking.",
+        "PDF processing project with Flask and FastAPI interfaces, Celery workers, OCR support and task status endpoints.",
     alternates: {
         canonical: "https://portfolio-sable-tau-b7ysjwnjns.vercel.app/projects/pdf-tools",
     },
