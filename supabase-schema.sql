@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS project_views (
   UNIQUE(project_id, visitor_hash)
 );
 
--- 3. Ratings table (one rating per visitor, can be updated)
+-- 3. Ratings table (one insert per visitor; anonymous updates are revoked below)
 CREATE TABLE IF NOT EXISTS project_ratings (
   id SERIAL PRIMARY KEY,
   project_id INT REFERENCES projects(id) ON DELETE CASCADE,
@@ -114,7 +114,7 @@ CREATE POLICY "Allow public insert on project_views" ON project_views FOR INSERT
 DROP POLICY IF EXISTS "Allow public select on project_views" ON project_views;
 CREATE POLICY "Allow public select on project_views" ON project_views FOR SELECT TO anon USING (true);
 
--- Allow public insert, select & update on project_ratings
+-- Allow public insert and select on project_ratings; remove anonymous update policy
 DROP POLICY IF EXISTS "Allow public insert on project_ratings" ON project_ratings;
 CREATE POLICY "Allow public insert on project_ratings" ON project_ratings FOR INSERT TO anon WITH CHECK (true);
 DROP POLICY IF EXISTS "Allow public select on project_ratings" ON project_ratings;

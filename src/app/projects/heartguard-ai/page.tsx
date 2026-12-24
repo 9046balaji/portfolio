@@ -21,10 +21,10 @@ const tabs = [
 ];
 
 const keyStats = [
-    { value: "Python", label: "Backend", icon: Terminal, color: "from-blue-500 to-cyan-500" },
-    { value: "220+", label: "Python Files", icon: FileText, color: "from-purple-500 to-pink-500" },
-    { value: "50+", label: "API Endpoints", icon: Globe, color: "from-green-500 to-emerald-500" },
-    { value: "10", label: "AI Agents", icon: Bot, color: "from-orange-500 to-red-500" },
+    { value: "Python", label: "Backend", icon: Terminal },
+    { value: "220+", label: "Python Files", icon: FileText },
+    { value: "50+", label: "API Endpoints", icon: Globe },
+    { value: "10", label: "AI Agents", icon: Bot },
 ];
 
 const techStack = ["Python", "FastAPI", "LangGraph", "MedGemma", "PostgreSQL", "Redis", "ChromaDB", "Docker"];
@@ -43,11 +43,11 @@ const COLOR_STYLES: Record<string, { bg: string; border: string; text: string; h
 };
 
 const capabilities = [
-    { icon: MessageSquare, title: "Smart Medical Chat", description: "Explores heart-health questions using retrieved sources; responses may be incorrect.", color: "blue" },
+    { icon: MessageSquare, title: "Smart Medical Chat", description: "Explores answers to heart-health questions using retrieved sources. Responses may be incorrect.", color: "blue" },
     { icon: Heart, title: "Heart Risk Prediction", description: "Explores risk assessment from entered health information; results are not clinically validated.", color: "red" },
-    { icon: Pill, title: "Drug Interaction Alerts", description: "Explores medication information from FDA data; consult a clinician or pharmacist.", color: "orange" },
-    { icon: Brain, title: "Patient Memory", description: "Includes a component intended to retain context across sessions.", color: "purple" },
-    { icon: Siren, title: "Emergency Triage", description: "Explores symptom urgency using ESI-inspired categories; this is not clinical triage.", color: "pink" },
+    { icon: Pill, title: "Drug Interaction Alerts", description: "Explores medication interaction information from FDA safety data; consult a clinician or pharmacist.", color: "orange" },
+    { icon: Brain, title: "Patient Memory", description: "Includes a memory component intended to retain context across sessions.", color: "purple" },
+    { icon: Siren, title: "Emergency Triage", description: "Explores symptom urgency using ESI-inspired categories; it is not a clinical triage service.", color: "pink" },
     { icon: Shield, title: "Security features", description: "The project includes privacy and access-control features; compliance has not been independently verified.", color: "green" },
 ];
 
@@ -61,7 +61,7 @@ function OverviewTab() {
                     <Heart className="text-red-500 w-7 h-7" /> What is HeartGuard AI?
                 </h2>
                 <p className="text-text-secondary leading-relaxed text-lg max-w-3xl">
-                    HeartGuard AI is a heart-health research chatbot that retrieves medical documents and includes
+                    HeartGuard AI is a heart-health research chatbot that retrieves medical literature and includes
                     a self-evaluation step. Its answers may be incorrect and are not a substitute for clinical advice.
                 </p>
             </section>
@@ -98,7 +98,7 @@ function OverviewTab() {
                         </div>
                         <h3 className="font-bold text-text-primary text-lg">The Result</h3>
                         <p className="text-text-tertiary text-sm leading-relaxed">
-                            The project aims to provide cited answers. Its accuracy and effect on hallucinations have not been independently validated.
+                            The project aims to provide cited answers and express uncertainty. Its accuracy and effect on hallucinations have not been independently validated.
                         </p>
                     </div>
                 </div>
@@ -403,13 +403,13 @@ function FeaturesTab() {
                     <Lock className="text-green-500 w-6 h-6" /> Security &amp; Privacy
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    The project describes privacy features; their effectiveness and compliance require independent review.
+                    The project describes access controls and privacy features. Their effectiveness and compliance have not been independently verified.
                 </p>
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                         { title: "PII Auto-Scrubbing", desc: "Personal info is detected and removed from AI responses automatically", icon: Eye },
-                        { title: "AES-256 Encryption", desc: "The project describes encryption; coverage depends on implementation and deployment.", icon: Lock },
+                        { title: "AES-256 Encryption", desc: "Encryption is described in the project; coverage depends on implementation and deployment.", icon: Lock },
                         { title: "Secure Authentication", desc: "JWT tokens with role-based access control", icon: Shield },
                         { title: "Rate Limiting", desc: "Prevents abuse with Redis-backed request throttling", icon: ShieldCheck },
                     ].map((item) => {
@@ -432,7 +432,7 @@ function FeaturesTab() {
                 </h2>
                 <p className="text-text-tertiary leading-relaxed max-w-3xl">
                     HeartGuard uses Google&apos;s <span className="text-primary font-semibold">MedGemma-4B-IT</span> model, fine-tuned specifically
-                    for cardiology using LoRA adapters. Its medical performance has not been independently benchmarked here. The model runs locally with <span className="text-secondary font-semibold">llama.cpp</span> as
+                    for cardiology using LoRA adapters. The effect on medical language understanding has not been independently benchmarked here. The model runs locally with <span className="text-secondary font-semibold">llama.cpp</span> as
                     the inference server — fast, private, and no cloud dependency.
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4">
@@ -753,10 +753,10 @@ export default function HeartGuardCaseStudy() {
                         {/* Key Stats */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                             {keyStats.map((stat, index) => (
-                                <div key={index} className={`p-4 rounded-xl bg-gradient-to-br ${stat.color} border border-border text-center`}>
-                                    <stat.icon className="w-5 h-5 text-text-primary mx-auto mb-2" />
-                                    <div className="text-2xl font-bold text-text-primary">{stat.value}</div>
-                                    <div className="text-xs text-text-secondary">{stat.label}</div>
+                                <div key={index} className="p-4 rounded-xl bg-card-bg border border-border text-center">
+                                    <stat.icon className="w-5 h-5 text-primary mx-auto mb-2" />
+                                    <div className="text-2xl font-bold text-primary">{stat.value}</div>
+                                    <div className="text-xs text-text-tertiary">{stat.label}</div>
                                 </div>
                             ))}
                         </div>

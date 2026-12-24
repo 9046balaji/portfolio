@@ -105,3 +105,79 @@ Build, ESLint and standalone TypeScript passed after the job-search copy and mob
 Shortened project filter staggering and case-study tab transitions. Credential previews now fade when switching documents, with a smaller opening movement. The build and ESLint passed. All 27 Playwright interaction groups passed with motion enabled, with no recorded console errors or broken internal links. Lighthouse scores above predate these motion changes.
 
 Removed 71 generated audit images, 32 JSON artifacts and three temporary test scripts. The optimized avatar is referenced by the hero. Original public images are intact.
+
+## Continuation checkpoint
+
+- [x] Inspected current Git state without replacing existing uncommitted work. ESLint, standalone TypeScript and static production build passed; `npm audit --omit=dev` reported zero vulnerabilities in this environment.
+- [x] Corrected README claims about automatic preloading, offline guarantees, telemetry and verified live policies; documented static export and public client configuration.
+- [ ] Review all current uncommitted changes and all routes visually in both themes at the requested widths; capture and inspect before/after evidence. Prior results above do not certify the current uncommitted state.
+- [ ] Complete interaction, keyboard/zoom, accessibility, link, console/network and Lighthouse checks on the current build; review all project claims against sources.
+- [ ] Review credentials and public documents for sensitive information. Confirm live Supabase policies, anti-spam and contact receipt without unauthorized production changes or messages.
+- [ ] Complete remaining targeted design, responsive and case-study fixes; document evidence and limitations.
+
+The installed Anthropic frontend-design guidance favors subject-specific content, restrained motion and purposeful hierarchy. The existing site identity should remain intact. The local Next.js static-export guide was consulted; `next build` generates `out/`.
+
+## Browser continuation
+
+- Captured six routes in dark and light themes at 1366px in `evidence/before/current-*.png` with external requests blocked. Homepage after captures are in `evidence/after/current-home-*.png`. These captures may contain public personal and academic information.
+- Inspected the homepage light capture and Aura Bank dark capture. Simplified About and Contact header decoration and large shadows, and qualified claims about production deployments and uptime. Kept the existing palette and layout. Corrected the Skills section's in-page project link.
+- Current static export: 132 route/theme/width document overflow checks passed at 320–1920px. This does not establish that nested elements never clip.
+- After scrolling and allowing animations to settle, axe reported zero violations in 12 default route/theme scans at 1366px. Automated scans do not establish full accessibility. Initial scans during transitions reported contrast failures, so they were repeated after settling.
+- Browser errors in this run were from intentionally blocked Supabase requests. Live policies and delivery remain unverified. No production writes were made.
+- Remaining: inspect every capture and interactive state; capture all after routes; full interaction, 200% zoom, keyboard, reduced-motion, Lighthouse and claim verification; resolve remaining generic visual patterns. Do not treat this checkpoint as acceptance.
+
+## HeartGuard claim review continuation
+
+- Inspected existing full-page captures of HeartGuard (dark), Hospital (light), ML Showcase (dark), and PDF Tools (light). HeartGuard contained unsupported claims of HIPAA compliance, guaranteed privacy, doctor-like verification, reduced hallucinations and safe medication checking. Qualified these claims, the risk and triage descriptions, and model comparison wording in `src/app/projects/heartguard-ai/page.tsx`. This is not an independent source or clinical audit.
+- Rebuilt successfully and ESLint passed. In the local static preview, all four HeartGuard tabs were clicked with outbound requests blocked; after captures for both themes are in `evidence/after/current-heartguard-ai-*.png`. A first capture named dark was actually light and was overwritten with the corrected capture.
+- Remaining checklist items above still apply, including full interaction coverage and live policy verification; screenshots should be treated as potentially sensitive local artifacts.
+
+## Interaction and diagram continuation
+
+- Fixed overlapping Hospital architecture API labels by allowing wrapping; the five-step flow now reflows on narrow screens. After rebuilding, a Playwright geometry check found no label overlap at the 11 requested widths; a desktop after capture is `evidence/after/current-hospital-management.png`.
+- A local link sweep checked 52 same-origin destinations across six default route states; all returned successful HTTP responses. This does not check every hidden state or external destination.
+- The inquiry form was exercised with intercepted synthetic 500 and 201 responses: the failure retained the message and showed an error; success cleared the fields and displayed confirmation. No request reached production and no real delivery was established.
+- DNS lookup of the configured Supabase host failed from this environment. The repository SQL is not proof of deployed RLS policies; the local schema allows anonymous inserts without a demonstrated anti-spam mechanism. Live policy and actual receipt remain unverified.
+- Default-state captures in both themes have now been inspected across all six routes, but they do not cover all responsive and interactive states. Full interaction and accessibility acceptance remain open.
+
+## Further interaction checks
+
+- With outbound requests intercepted, exercised the homepage project, skills and credentials filters, education view switcher and all four community tabs. Mobile menu opened and closed with Escape; theme change persisted after reload. Clicking a control alone is not exhaustive validation of its content or every viewport.
+- Exercised the three education document dialogs at 390px; each opened, Escape closed it after its exit animation, and focus returned to the trigger.
+- Guestbook synthetic 500 response showed an error and retained the input; synthetic 201 showed the inserted mock entry and cleared the form. No production writes were made.
+- Added `aria-expanded` and `aria-controls` to the mobile About disclosure and verified both states in Chromium. Production build and ESLint passed.
+- Full responsive interaction coverage, real browser zoom, deployed database policies, and real contact receipt remain open. Configured Supabase DNS did not resolve in the previous check; a synthetic response cannot prove real delivery.
+
+## Responsive control continuation
+
+- Playwright exercised 275 case-study selection clicks across 11 widths with reduced motion and outbound requests intercepted. Five first-load Aura clicks did not register before hydration; all six passed when retried after network idle. This indicates a timing limitation of the initial automated run; no claim is made about all possible early user clicks.
+- Project and credential filters passed 88 selected-state and document-overflow checks across those widths. Three education document dialogs passed 33 open, Escape-close and focus-restoration checks.
+- Added `aria-pressed` to the Skills category buttons and Community Hub view buttons. Exercised 77 selections across 11 widths; three immediate state reads at mobile widths were false, and all three passed after a 150ms settling wait. Build passed.
+- Headless Chromium did not change layout width or device pixel ratio after Ctrl+=; this is not evidence of real 200% browser zoom. Full interaction coverage and live Supabase/contact verification remain open; earlier DNS failure and absence of administrative policy access prevent verification here.
+
+## Latest verification checkpoint
+
+- Rebuilt current source successfully; ESLint passed and `npm audit --omit=dev` reported zero known vulnerabilities. Captured current full-page route screenshots in both themes as `evidence/after/final-*.png` at 1366px, with reduced motion and all external requests intercepted. Inspected current Aura Bank, HeartGuard, Hospital, ML Showcase and PDF Tools captures; these default-state images do not cover every screen state.
+- Current build returned zero axe violations in 12 default route/theme scans after settling; this is not a complete accessibility certification.
+- Read-only DNS lookup for the configured Supabase host again returned no such host. Actual policies, delivery and anti-spam remain unverified; synthetic form tests above are not real delivery tests.
+- Real 200% browser zoom remains unverified: headless keyboard shortcuts did not change the viewport, and the available Chrome window was minimized and could not be bound through the computer-use interface. Full responsive interaction combinations remain open.
+- The source-evidence inventory is in `PROJECT-CLAIM-VERIFICATION-2026-12-22.md`; it covers selected claims in 14 projects and explains where runtime or independent validation was not performed. The latest performance experiments and unmet mobile targets are recorded there.
+
+## Credential and mobile disclosure verification
+
+- At each of 11 requested widths, opened all 16 credential previews with Enter, verified that each image loaded, closed with Escape and checked focus restoration: 176 checks, zero failures. External requests were intercepted.
+- Mobile project-detail disclosures did not expose their expanded state to assistive technology. Added `aria-expanded` and `aria-controls` in `src/components/Projects.tsx`. All 13 expandable cards passed state and content checks at 320, 375, 390 and 430px (52 checks). Build, TypeScript and ESLint passed.
+- Current local Brotli Lighthouse measurement: mobile performance 89, accessibility 100, best practices 96, SEO 100, LCP 3.5s, TBT 80ms; desktop 100 in each category, LCP 0.7s, TBT 0ms. These are local synthetic single runs, not field data. The mobile target remains unmet. Results: `evidence/continuation-mobile.json` and `evidence/continuation-desktop.json`.
+- Live Supabase hostname remained unresolved on the latest lookup. Live policies and message receipt cannot be established by mocked requests. Real 200% browser zoom remains open; attempted Chrome UI access did not provide a usable browser window. These blockers do not establish that every remaining responsive or interaction state has passed.
+
+## Completion continuation
+
+- Applied Anthropic frontend-design guidance and supporting ui-ux-pro-max, ui-styling, design-system, design and brand guidance: retained the established colors and layout, used plain project-specific copy, reviewed mobile-first flow and existing focus indicators. See `PORTFOLIO-COMPLETION-CHECKLIST.md`.
+- Replaced Aura Bank's generic overview wording and allowed the five-stage transaction flow to stack on narrow screens. Inspected its 390px architecture view; the stages fit the viewport and remain legible.
+- Rebuilt the current checkout, passed ESLint and standalone TypeScript, and found zero production dependency audit advisories. Chromium checked 16 credential dialogs and all case-study selection controls. Six routes across two themes and 11 widths passed 132 document-overflow checks; 12 default-state axe scans reported zero violations. External calls were blocked in browser checks.
+- Inspected the public rank card and two academic mark sheets: they contain identifiers; the school certificate also contains a date of birth. The original assets remain public in `public/certificates`; removing them requires reconciling the existing user request to preserve academic images. Existing historical deployments and Git history may also retain copies.
+- These checks do not complete all requested visual inspection at every width, real 200% browser zoom, all interactive states, live Supabase policy verification or real message delivery. See the completion checklist for remaining work.
+- Fresh local Brotli Lighthouse: mobile scores 91, 89 and 92 with LCP 3.4, 3.3 and 3.4 seconds; desktop score 100 with LCP 0.7 seconds. Mobile targets remain unmet. No claim is made for deployed or field performance.
+- Local schema review: anonymous insert policies have unrestricted checks and no demonstrated server-side anti-spam. Corrected two obsolete comments claiming anonymous rating updates; no database policies or live data were changed. Live Supabase hostname previously failed DNS resolution, and no administrative policy evidence or real delivery test is available.
+- Inspected viewport captures for all six routes in both themes at 320, 768 and 1366px (36 screenshots). The most visible inconsistency was HeartGuard's saturated stat tiles; replaced them with the existing card tokens and inspected settled 390px captures in both themes: `evidence/after/heartguard-refined-390-dark.png` and `evidence/after/heartguard-refined-390-light.png`. The Aura flow capture is `evidence/after/aura-flow-390-dark.png`.
+- After the HeartGuard styling change, production build and ESLint passed again; 132 overflow checks, 12 default-state axe scans, 16 credential dialogs and all five case-study control groups passed with external calls blocked.

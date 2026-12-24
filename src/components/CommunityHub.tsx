@@ -341,6 +341,7 @@ export default function CommunityHub() {
           <button
             type="button"
             onClick={() => setActiveTab("inquiry")}
+            aria-pressed={activeTab === "inquiry"}
             className={`px-3 py-2 rounded-xl transition-all duration-200 flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 min-h-[36px] ${
               activeTab === "inquiry"
                 ? "bg-primary text-white font-bold shadow-md shadow-primary/25"
@@ -354,6 +355,7 @@ export default function CommunityHub() {
           <button
             type="button"
             onClick={() => setActiveTab("endorsements")}
+            aria-pressed={activeTab === "endorsements"}
             className={`px-3 py-2 rounded-xl transition-all duration-200 flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 min-h-[36px] ${
               activeTab === "endorsements"
                 ? "bg-primary text-white font-bold shadow-md shadow-primary/25"
@@ -367,6 +369,7 @@ export default function CommunityHub() {
           <button
             type="button"
             onClick={() => setActiveTab("guestbook")}
+            aria-pressed={activeTab === "guestbook"}
             className={`px-3 py-2 rounded-xl transition-all duration-200 flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 min-h-[36px] ${
               activeTab === "guestbook"
                 ? "bg-primary text-white font-bold shadow-md shadow-primary/25"
@@ -380,6 +383,7 @@ export default function CommunityHub() {
           <button
             type="button"
             onClick={() => setActiveTab("poll")}
+            aria-pressed={activeTab === "poll"}
             className={`px-3 py-2 rounded-xl transition-all duration-200 flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 min-h-[36px] ${
               activeTab === "poll"
                 ? "bg-primary text-white font-bold shadow-md shadow-primary/25"

@@ -7,7 +7,6 @@ import {
     Cpu,
     GitBranch,
     Server,
-    Sparkles,
     Target,
     Zap,
     Terminal,
@@ -32,7 +31,7 @@ const corePillars = [
         badge: "Fast Delivery",
         accentColor: "#2088ff",
         description:
-            "I build automated pipelines with Jenkins and GitHub Actions that test, build, and deploy software automatically whenever code is pushed.",
+            "I use Jenkins and GitHub Actions to build and test software through automated pipelines.",
     },
     {
         icon: Cloud,
@@ -48,7 +47,7 @@ const corePillars = [
         badge: "Prometheus & Grafana",
         accentColor: "#f46800",
         description:
-            "I configure monitoring dashboards with Prometheus and Grafana to track CPU, memory, and response times to catch issues before users notice.",
+            "I use Prometheus and Grafana to explore service metrics such as CPU, memory, and response times.",
     },
     {
         icon: Boxes,
@@ -56,7 +55,7 @@ const corePillars = [
         badge: "Docker & Kubernetes",
         accentColor: "#009688",
         description:
-            "I package applications into Docker containers and manage them with Kubernetes so they run smoothly on any machine and scale easily.",
+            "I package applications with Docker and explore orchestration with Kubernetes.",
     },
     {
         icon: Cpu,
@@ -64,7 +63,7 @@ const corePillars = [
         badge: "FastAPI & Python",
         accentColor: "#ec4899",
         description:
-            "I build fast backend APIs with Python and FastAPI, manage databases, and deploy machine learning models to production.",
+            "I build backend APIs with Python and FastAPI and explore machine learning integration.",
     },
 ] as const;
 
@@ -78,7 +77,7 @@ const engineeringValues = [
     {
         icon: ShieldCheck,
         title: "Reliability First",
-        desc: "Building systems that recover quickly and stay online without downtime.",
+        desc: "Designing for recovery and making system behaviour observable.",
     },
     {
         icon: Code2,
@@ -108,12 +107,6 @@ export default function About() {
             id="about"
             className="relative overflow-hidden pt-10 md:pt-14 pb-16 md:pb-20 px-4 bg-section-alt transition-colors duration-300"
         >
-            {/* Ambient Background Glows */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute left-1/2 top-10 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)] blur-3xl" />
-                <div className="absolute right-0 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.10)_0%,transparent_70%)] blur-3xl" />
-            </div>
-
             <div className="relative max-w-6xl mx-auto space-y-10">
                 {/* Section Header */}
                 <motion.div
@@ -123,10 +116,6 @@ export default function About() {
                     transition={{ duration: 0.55 }}
                     className="text-center"
                 >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
-                        <Sparkles className="h-3.5 w-3.5 text-secondary" />
-                        Cloud Infrastructure &amp; DevOps Engineering
-                    </div>
                     <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary">About Me</h2>
                     <p className="text-text-tertiary max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
                         Building automated pipelines, reliable cloud setups, and observable systems in simple and effective ways.
@@ -141,9 +130,8 @@ export default function About() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.55 }}
-                        className="lg:col-span-5 flex flex-col gap-4 rounded-3xl border border-glass-border bg-glass-bg p-5 shadow-2xl backdrop-blur-md relative overflow-hidden group"
+                        className="lg:col-span-5 flex flex-col gap-4 rounded-3xl border border-glass-border bg-glass-bg p-5 shadow-sm relative overflow-hidden group"
                     >
-                        <div className="absolute -inset-4 rounded-[2rem] bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
                         {/* Portrait Image Frame */}
                         <div ref={portrait} className="relative aspect-[4/4.5] sm:aspect-[1/1] lg:aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-glass-border bg-card-bg shadow-inner">
@@ -239,7 +227,7 @@ export default function About() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.55 }}
-                        className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-2xl backdrop-blur-md space-y-6"
+                        className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
                     >
                         <div className="space-y-4">
                             <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-3.5 py-1 text-xs text-text-secondary backdrop-blur-md font-medium">
@@ -253,7 +241,7 @@ export default function About() {
                                     I&apos;m <span className="font-bold text-primary">Konda Balaji Rao</span>, a B.Tech Computer Science student at VFSTR. I’m in the second semester of my fourth year, specializing in AI and machine learning. I’m looking for{' '}
                                     <span className="font-semibold text-secondary">full-time engineering roles and internships</span>.
                                 </p>
-                                <div className={`space-y-3.5 ${showFullBio ? "block" : "hidden md:block"}`}>
+                                <div id="about-full-bio" className={`space-y-3.5 ${showFullBio ? "block" : "hidden md:block"}`}>
                                     <p>
                                         My main focus is on <strong>practical cloud and DevOps engineering</strong>: writing automated pipelines with Jenkins and GitHub Actions, packaging applications with Docker and Kubernetes, and managing AWS cloud servers with Terraform code.
                                     </p>
@@ -264,6 +252,8 @@ export default function About() {
                                 <button
                                     type="button"
                                     onClick={() => setShowFullBio(!showFullBio)}
+                                    aria-expanded={showFullBio}
+                                    aria-controls="about-full-bio"
                                     className="md:hidden text-xs font-mono text-primary hover:underline inline-flex items-center gap-1.5 py-1 cursor-pointer font-medium"
                                 >
                                     <span>{showFullBio ? "Hide Full Bio" : "Read Full Background"}</span>
@@ -329,7 +319,7 @@ export default function About() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.55 }}
-                    className="rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-2xl backdrop-blur-md space-y-6"
+                    className="rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
                 >
                     <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary">
@@ -392,7 +382,7 @@ export default function About() {
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="text-center"
                 >
-                    <div className="inline-block max-w-4xl rounded-3xl border border-glass-border bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 px-6 py-7 shadow-2xl backdrop-blur-md md:px-10">
+                    <div className="inline-block max-w-4xl rounded-3xl border border-glass-border bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 px-6 py-7 shadow-sm md:px-10">
                         <Target className="mx-auto mb-3 h-6 w-6 text-secondary" />
                         <blockquote className="text-sm md:text-lg font-medium leading-relaxed text-text-primary">
                             &quot;My objective as an engineer is to turn complex manual operations into{' '}

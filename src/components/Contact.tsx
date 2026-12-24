@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Github, Linkedin, Code, Send, Sparkles } from "lucide-react";
+import { Mail, MapPin, Phone, Github, Linkedin, Code, Send } from "lucide-react";
 import CommunityHub from "./CommunityHub";
 import { useState } from "react";
 
@@ -11,7 +11,7 @@ const contactInfo = [
         label: "Email",
         value: "balajikonda9046@gmail.com",
         href: "mailto:balajikonda9046@gmail.com",
-        subtext: "Fastest response via email",
+        subtext: "Email me directly",
         color: "from-blue-500 to-cyan-500"
     },
     {
@@ -19,7 +19,7 @@ const contactInfo = [
         label: "Phone",
         value: "+91 83096 36226",
         href: "tel:+918309636226",
-        subtext: "Available Mon – Sat IST",
+        subtext: "Call or leave a message",
         color: "from-emerald-500 to-teal-500"
     },
     {
@@ -82,10 +82,6 @@ export default function Contact() {
                     transition={{ duration: 0.5 }}
                     className="text-center space-y-2"
                 >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-xs font-mono font-medium text-primary backdrop-blur-md">
-                        <Sparkles className="h-3.5 w-3.5 text-secondary animate-pulse" />
-                        Let&apos;s Connect &amp; Collaborate
-                    </div>
                     <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
                         Get In Touch
                     </h2>
@@ -95,7 +91,7 @@ export default function Contact() {
 
                     <div className="pt-2">
                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono text-emerald-400">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
                             Open to full-time roles &amp; internships · Class of 2027
                         </span>
                     </div>
@@ -212,7 +208,7 @@ export default function Contact() {
                                 Ready to Build &amp; Automate Resilient Systems
                             </h3>
                             <p className="text-xs md:text-sm text-text-secondary max-w-lg mx-auto leading-relaxed">
-                                Looking for an adaptable engineer to automate your CI/CD pipelines, provision AWS cloud infrastructure with Terraform, monitor service availability with SRE observability, or deploy production AI workloads? Let&apos;s build together.
+                                Have a role or project in mind? Send me a message or connect on LinkedIn.
                             </p>
                         </div>
 

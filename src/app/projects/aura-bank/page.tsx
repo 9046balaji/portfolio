@@ -45,10 +45,9 @@ function OverviewTab() {
                     <Banknote className="text-primary" /> Overview
                 </h2>
                 <p className="text-text-secondary leading-relaxed text-lg">
-                    Aura Bank is a comprehensive, full-stack banking management system that brings together
-                    modern web technologies and AI-powered features. Designed for both customers and administrators,
-                    it provides a seamless digital banking experience with real-time transactions, intelligent
-                    loan analysis, fraud detection, and much more.
+                    Aura Bank is a banking application project with customer and administrator interfaces,
+                    transaction and loan workflows, and an AI service. Its repository also includes infrastructure,
+                    monitoring and CI configuration for exploring how the system is built and operated.
                 </p>
             </section>
 
@@ -293,7 +292,7 @@ function ArchitectureTab() {
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Database className="text-green-600 dark:text-green-400" /> Transaction Data Flow
                 </h2>
-                <div className="grid grid-cols-5 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                     {[
                         { step: "1", name: "REQUEST", desc: "User Action", colorStyle: "bg-blue-500/20 border-blue-500/30 text-blue-600 dark:text-blue-400" },
                         { step: "2", name: "VALIDATE", desc: "Auth + Input", colorStyle: "bg-purple-500/20 border-purple-500/30 text-purple-600 dark:text-purple-400" },

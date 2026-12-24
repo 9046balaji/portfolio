@@ -473,7 +473,7 @@ export default function Projects() {
                                             <p className="text-text-secondary text-xs leading-relaxed line-clamp-2 sm:line-clamp-3">
                                                 {project.description}
                                             </p>
-                                            <ul className="space-y-1.5 text-[11px] text-text-muted">
+                                            <ul id={`project-points-${project.id}`} className="space-y-1.5 text-[11px] text-text-muted">
                                                 {project.points
                                                     .slice(0, isMobile && !expandedCardIds[project.id] ? 1 : project.points.length)
                                                     .map((point, i) => (
@@ -487,6 +487,8 @@ export default function Projects() {
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleCardExpand(project.id)}
+                                                    aria-expanded={!!expandedCardIds[project.id]}
+                                                    aria-controls={`project-points-${project.id}`}
                                                     className="md:hidden text-[10px] font-mono text-primary hover:underline flex items-center gap-1 pt-0.5 cursor-pointer"
                                                 >
                                                     <span>
