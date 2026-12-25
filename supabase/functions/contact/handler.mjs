@@ -1,5 +1,17 @@
 // Dependency-free handler shared by Deno Edge and Node's local integration tests.
-// No mail is sent: success confirms storage only.
+// Stores inquiries in community_inquiries and optionally sends email via Resend
+// when RESEND_API_KEY, CONTACT_EMAIL_FROM, and CONTACT_EMAIL_TO are configured.
+const ALLOWED_TRUSTED_IP_HEADERS = new Set(['cf-connecting-ip', 'x-real-ip']);
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function contactHandler(env, fetcher = fetch) {
   return async request => {
     const origin = request.headers.get('origin');
@@ -51,15 +63,26 @@ export function contactHandler(env, fetcher = fetch) {
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(input.id || '') || typeof input.captcha !== 'string' || input.captcha.length > 2048 || !input.captcha) return reply(400, {error: 'Invalid email, request ID or verification'});
       if (input.website) return reply(400, {error: 'Submission rejected'});
+
+      // Use only an explicitly configured platform-overwritten IP header; never trust x-forwarded-for.
+      // Fail closed if unset or absent.
+      const trustedHeader = ALLOWED_TRUSTED_IP_HEADERS.has(env.TRUSTED_IP_HEADER) ? env.TRUSTED_IP_HEADER : null;
+      const ip = trustedHeader ? request.headers.get(trustedHeader)?.trim() : null;
+
+      const verifyParams = new URLSearchParams({
+        secret: env.TURNSTILE_SECRET_KEY,
+        response: input.captcha,
+        idempotency_key: input.id,
+      });
+      if (ip) verifyParams.set('remoteip', ip);
+
       const verify = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST', body: new URLSearchParams({secret: env.TURNSTILE_SECRET_KEY, response: input.captcha}), signal: AbortSignal.timeout(8000),
+        method: 'POST', body: verifyParams, signal: AbortSignal.timeout(8000),
       });
       const proof = await verify.json();
       if (!verify.ok || !proof.success || proof.action !== 'portfolio-contact' || !allowed.some(url => new URL(url).hostname === proof.hostname)) return reply(400, {error: 'Verification failed; please retry'});
-      // Use only the platform-injected IP header; never trust x-forwarded-for.
-      // If the hosting platform cannot provide a trusted IP, fail closed.
-      const ip = env.TRUSTED_IP_HEADER === 'x-real-ip' ? request.headers.get('x-real-ip') : null;
       if (!ip) return reply(503, {error: 'Contact protection unavailable; please email directly.'});
+
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.TURNSTILE_SECRET_KEY + ':' + ip));
       const fingerprint = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
       const serviceHeaders = {apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY, 'Content-Type': 'application/json'};
@@ -72,7 +95,51 @@ export function contactHandler(env, fetcher = fetch) {
         method: 'POST', headers: {...serviceHeaders, Prefer: 'resolution=ignore-duplicates,return=minimal'}, body: JSON.stringify({...payload,id:input.id}), signal: AbortSignal.timeout(8000),
       });
       if (!saved.ok) return reply(503, {error: 'Could not confirm storage. Retry with the same request ID.'});
-      return reply(201, {stored:true, emailed:false});
+
+      // Optional transactional email via Resend REST API (never fails an already-stored inquiry).
+      let emailed = false;
+      if (env.RESEND_API_KEY && env.CONTACT_EMAIL_FROM && env.CONTACT_EMAIL_TO) {
+        const safeSubject = `[Portfolio] ${payload.role_type} inquiry from ${payload.name}`.replace(/[\r\n]+/g, ' ').slice(0, 180);
+        try {
+          const emailRes = await fetcher('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + env.RESEND_API_KEY,
+              'Content-Type': 'application/json',
+              'Idempotency-Key': input.id,
+            },
+            body: JSON.stringify({
+              from: env.CONTACT_EMAIL_FROM,
+              to: [env.CONTACT_EMAIL_TO],
+              reply_to: payload.email,
+              subject: safeSubject,
+              html: [
+                `<h2>New Portfolio Inquiry</h2>`,
+                `<p><strong>Name:</strong> ${escapeHtml(payload.name)}</p>`,
+                `<p><strong>Email:</strong> ${escapeHtml(payload.email)}</p>`,
+                `<p><strong>Company:</strong> ${escapeHtml(payload.company || 'Not specified')}</p>`,
+                `<p><strong>Role type:</strong> ${escapeHtml(payload.role_type)}</p>`,
+                `<p><strong>Message:</strong></p>`,
+                `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(payload.message)}</pre>`,
+                `<p style="color:#666;font-size:12px">Inquiry ID: ${escapeHtml(input.id)}</p>`,
+              ].join('\n'),
+              text: `New Portfolio Inquiry\n\nName: ${payload.name}\nEmail: ${payload.email}\nCompany: ${payload.company || 'Not specified'}\nRole type: ${payload.role_type}\n\n${payload.message}\n\nInquiry ID: ${input.id}`,
+            }),
+            signal: AbortSignal.timeout(8000),
+          });
+          emailed = emailRes.ok;
+        } catch {
+          emailed = false;
+        }
+        await fetcher(`${env.SUPABASE_URL}/rest/v1/community_inquiries?id=eq.${encodeURIComponent(input.id)}`, {
+          method: 'PATCH',
+          headers: {...serviceHeaders, Prefer: 'return=minimal'},
+          body: JSON.stringify({delivery_status: emailed ? 'emailed' : 'failed'}),
+          signal: AbortSignal.timeout(8000),
+        }).catch(() => {});
+      }
+
+      return reply(201, {stored:true, emailed});
     } catch {
       return reply(503, {error: 'Could not confirm storage. Please retry or email directly.'});
     }

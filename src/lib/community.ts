@@ -32,16 +32,18 @@ export async function saveCommunityFeedback(kind: string, subject: string, value
   if (result.error) throw new Error("Could not save feedback. Please retry later.");
 }
 
-export async function saveInquiry(payload: Record<string,string>, id: string, captcha: string, website = "") {
+export async function saveInquiry(payload: Record<string,string>, id: string, captcha: string, website = ""): Promise<{stored: boolean; emailed: boolean}> {
   const {getSupabase} = await import("./supabase");
   const db = getSupabase();
   if (!db) throw new Error("Contact is unavailable.");
   if (communityV2) {
     const {data,error} = await db.functions.invoke("contact", {body:{...payload,id,captcha,website}, signal:AbortSignal.timeout(12000)});
     if (error || !data?.stored) throw new Error("Could not confirm storage.");
+    return {stored: true, emailed: Boolean(data.emailed)};
   } else {
     // Keep the existing production contract until v2 is explicitly approved.
     const {error} = await db.from("recruiter_inquiries").insert(payload).abortSignal(AbortSignal.timeout(12000));
     if (error) throw error;
+    return {stored: true, emailed: false};
   }
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { communityV2, communitySnapshot, saveCommunityFeedback, saveInquiry } from "@/lib/community";
 import CommunityAccount from "./CommunityAccount";
 import ContactVerification from "./ContactVerification";
@@ -117,6 +116,7 @@ export default function CommunityHub() {
   const [inquiryMessage, setInquiryMessage] = useState("");
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const [inquirySent, setInquirySent] = useState(false);
+  const [inquiryEmailed, setInquiryEmailed] = useState(false);
   const [captcha,setCaptcha] = useState("");
   const [website,setWebsite] = useState("");
   const [captchaAttempt,setCaptchaAttempt] = useState(0);
@@ -231,10 +231,13 @@ export default function CommunityHub() {
 
     setInquiryError("");
     setInquirySent(false);
+    setInquiryEmailed(false);
+    let emailed = false;
     try {
       const id = requestId || crypto.randomUUID();
       setRequestId(id);
-      await saveInquiry(payload,id,captcha,website);
+      const result = await saveInquiry(payload,id,captcha,website);
+      emailed = result.emailed;
     } catch {
       setInquiryError("Could not confirm submission. Your message is still here. Retry or email balajikonda9046@gmail.com.");
       return;
@@ -243,6 +246,7 @@ export default function CommunityHub() {
       setCaptcha("");
       setCaptchaAttempt(current=>current+1);
     }
+    setInquiryEmailed(emailed);
     setInquirySent(true);
     setInquiryName("");
     setInquiryEmail("");
@@ -432,13 +436,7 @@ export default function CommunityHub() {
 
       {/* ── TAB 1: RECRUITER INQUIRY FORM (FULL-TIME & INTERNSHIP FOCUSED) ── */}
       {activeTab === "inquiry" && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="grid md:grid-cols-12 gap-6 items-start"
-        >
+        <div className="grid md:grid-cols-12 gap-6 items-start">
           {/* Left Context Card */}
           <div className="md:col-span-5 space-y-4 p-5 rounded-2xl bg-gradient-to-br from-primary/10 via-card-bg to-secondary/10 border border-border/80">
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase tracking-wider">
@@ -567,34 +565,21 @@ export default function CommunityHub() {
                 <span>{inquirySubmitting ? "Sending..." : "Send inquiry"}</span>
               </button>
 
-              <AnimatePresence>
                 {inquiryError && <p role="alert">{inquiryError}</p>}
                 {inquirySent && (
-                  <motion.div
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono"
-                  >
+                  <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span role="status">Inquiry saved. Email delivery is not confirmed.</span>
-                  </motion.div>
+                    <span role="status">{inquiryEmailed ? "Inquiry saved and email notification sent." : "Inquiry saved. Email delivery is not confirmed."}</span>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </form>
-        </motion.div>
+        </div>
       )}
 
       {/* ── TAB 2: 1-CLICK SKILL ENDORSEMENTS ── */}
       {activeTab === "endorsements" && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="space-y-4"
-        >
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-text-primary">
@@ -613,13 +598,12 @@ export default function CommunityHub() {
             {Object.entries(endorsements).map(([key, item]) => {
               const isEndorsed = !!userEndorsed[key];
               return (
-                <motion.button
+                <button
                   key={key}
-                  whileTap={{ scale: 0.96 }}
                   aria-pressed={isEndorsed} onClick={() => handleEndorseSkill(key)}
                   type="button"
                   disabled={communityPending}
-                  className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between space-y-3 cursor-pointer ${
+                  className={`p-3.5 rounded-2xl border text-left transition-all duration-200 active:scale-[0.96] flex flex-col justify-between space-y-3 cursor-pointer ${
                     isEndorsed
                       ? "border-primary bg-primary/15 shadow-md shadow-primary/10"
                       : "border-border/80 bg-card-bg hover:border-primary/40 hover:bg-card-bg-hover"
@@ -646,22 +630,16 @@ export default function CommunityHub() {
                       </span>
                     </div>
                   </div>
-                </motion.button>
+                </button>
               );
             })}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* ── TAB 3: PUBLIC GUESTBOOK & ENDORSEMENTS ── */}
       {activeTab === "guestbook" && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="space-y-6"
-        >
+        <div className="space-y-6">
           {/* Sign Guestbook Mini Form */}
           <form
             onSubmit={handleGuestbookSubmit}
@@ -672,20 +650,13 @@ export default function CommunityHub() {
                 <MessageSquare className="w-3.5 h-3.5 text-secondary" />
                 Sign the Engineering Guestbook
               </span>
-              <AnimatePresence>
                 {guestError && <p role="alert">{guestError}</p>}
                 {gbSuccess && (
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="text-xs text-emerald-400 font-mono flex items-center gap-1"
-                  >
+                  <span className="text-xs text-emerald-400 font-mono flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span role="status">{communityV2 ? "Entry saved for review." : "Entry saved."}</span>
-                  </motion.span>
+                  </span>
                 )}
-              </AnimatePresence>
             </div>
 
             <div className="grid sm:grid-cols-3 gap-2.5">
@@ -732,10 +703,8 @@ export default function CommunityHub() {
           {communityV2 && <CommunityEntries />}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {guestbookEntries.map((entry) => (
-              <motion.div
+              <div
                 key={entry.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
                 className="p-3.5 rounded-xl bg-card-bg border border-border/80 flex flex-col justify-between space-y-2 shadow-sm"
               >
                 <div className="space-y-1.5">
@@ -759,21 +728,15 @@ export default function CommunityHub() {
                   </div>
 
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* ── TAB 4: 6 EXPANDED & CLEAR DEVOPS ROADMAP LABS ── */}
       {activeTab === "poll" && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="space-y-4"
-        >
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-sm font-bold text-text-primary">
@@ -842,7 +805,7 @@ export default function CommunityHub() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       )}
     </div>
   );
