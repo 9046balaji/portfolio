@@ -45,12 +45,32 @@ interface Certificate {
   description: string;
   skills: string[];
   verificationUrl?: string;
+  gallery?: { image: string; label: string }[];
 }
 
 // ─── Verified Credentials & Honors Dataset ────────────────────────────────────
 
 const certifications: Certificate[] = [
   // ─── PREMIER CLOUD & DEVOPS CREDENTIALS ───────────────────────────
+  {
+    id: "hackerrank-orchestrate-december-2026",
+    title: "HackerRank Orchestrate — December 2026",
+    issuer: "HackerRank",
+    date: "December 2026",
+    category: "hackathons",
+    badgeText: "Rank #88 of 4,459",
+    score: "Final rank: 88 / 4,459",
+    featured: true,
+    image: "/certificates/hackerrank-orchestrate-2026-12-certificate.png",
+    description: "Certificate of achievement records participation in the December 2026 Orchestrate edition, building and deploying an AI agent, with a final rank of 88 out of 4,459. Supporting images show HackerRank’s separate 2026 recap.",
+    skills: ["AI agents", "Hackathon", "AI-assisted development"],
+    gallery: [
+      { image: "/certificates/hackerrank-2026-building-hours.png", label: "2026 recap: 70.73 hours building agents" },
+      { image: "/certificates/hackerrank-2026-ai-tools.png", label: "2026 recap: Antigravity, Copilot, Kiro and Codex" },
+      { image: "/certificates/hackerrank-2026-best-finish.png", label: "2026 recap: best finish #88 in December" },
+      { image: "/certificates/hackerrank-2026-summary.png", label: "2026 recap: 4 of 6 editions, 70.73 building hours, 17.68 hours to submit and 4 AI tools" },
+    ],
+  },
   {
     id: "aws-cloud-practitioner",
     title: "AWS Certified Cloud Practitioner",
@@ -286,6 +306,7 @@ function CredentialCard({
   const [imgLoaded, setImgLoaded] = useState(false);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -323,6 +344,7 @@ function CredentialCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       role="button"
+      aria-haspopup="dialog"
       tabIndex={0}
       onKeyDown={event => {
         if (["Enter", " "].includes(event.key)) {
@@ -468,6 +490,10 @@ function VerificationModal({
 }) {
   useDialogFocus(true);
   const [copied, setCopied] = useState(false);
+  const [preview,setPreview] = useState({certId:cert.id,index:0});
+  const images = [{image:cert.image,label:cert.title,buttonLabel:"Certificate"},...(cert.gallery ?? []).map((image,index)=>({...image,buttonLabel:["Building hours","AI tools","Best finish","2026 summary"][index] || `Evidence ${index+1}`}))];
+  const imageIndex = preview.certId === cert.id ? preview.index : 0;
+  const activeImage = images[imageIndex] ?? images[0];
 
   // Keyboard navigation & escape listener
   useEffect(() => {
@@ -552,18 +578,18 @@ function VerificationModal({
         </div>
 
         {/* Modal Main Content: Split View (Image on Left, Technical Breakdown on Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto max-h-[calc(92vh-58px)]">
+        <div className="block lg:grid lg:grid-cols-12 lg:items-start overflow-y-auto max-h-[calc(92vh-58px)]">
           {/* Left Column: Certificate Preview (Col 7) */}
-          <div className="lg:col-span-7 bg-black/60 p-4 sm:p-6 flex flex-col items-center justify-center relative min-h-[260px] sm:min-h-[400px]">
+          <div data-credential-preview className="lg:col-span-7 bg-section-alt p-4 sm:p-6 flex flex-col items-center justify-center relative min-h-[260px] sm:min-h-[400px]">
             <motion.div
-              key={cert.id}
+              key={activeImage.image}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.16 }}
-              className="relative w-full h-full max-h-[55vh] flex items-center justify-center rounded-xl overflow-hidden border border-glass-border bg-black/40 shadow-2xl">
+              className="relative w-full shrink-0 max-h-[55vh] flex items-center justify-center rounded-xl overflow-hidden border border-glass-border bg-black/40 shadow-2xl">
               <Image
-                src={cert.image}
-                alt={cert.title}
+                src={activeImage.image}
+                alt={activeImage.label}
                 width={1600}
                 height={1100}
                 quality={95}
@@ -574,7 +600,7 @@ function VerificationModal({
 
             <div className="mt-3 flex items-center gap-3 text-xs font-mono text-text-tertiary">
               <a
-                href={cert.image}
+                href={activeImage.image}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-primary hover:underline"
@@ -583,10 +609,17 @@ function VerificationModal({
                 <span>Open Full-Resolution Asset</span>
               </a>
             </div>
+            {images.length > 1 && <div role="group" aria-label="Achievement evidence" className="mt-4 w-full space-y-2">
+              <p className="text-xs text-text-secondary">Certificate and platform recap</p>
+              <div className="flex flex-wrap gap-2">
+                {images.map((image,index)=><button key={image.image} type="button" aria-pressed={imageIndex===index} aria-label={`${image.buttonLabel}: ${image.label}`} onClick={()=>setPreview({certId:cert.id,index})} className={`rounded-lg border px-3 py-2 text-xs text-left transition-colors ${imageIndex===index ? "border-primary bg-primary/15 text-primary" : "border-border bg-card-bg text-text-secondary hover:border-primary/40"}`}>{image.buttonLabel}</button>)}
+              </div>
+              <p role="status" className="text-xs text-text-secondary">{activeImage.label}</p>
+            </div>}
           </div>
 
           {/* Right Column: Metadata & Technical Verification (Col 5) */}
-          <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-card-bg/80 border-t lg:border-t-0 lg:border-l border-glass-border">
+          <div data-credential-details className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-card-bg/80 border-t lg:border-t-0 lg:border-l border-glass-border">
             <div className="space-y-4">
               {/* Category & Verified Badge */}
               <div className="flex items-center justify-between gap-2">
@@ -764,9 +797,6 @@ export default function Certifications() {
       <div className="max-w-6xl mx-auto">
         {/* ── Section Header ─────────────────────────────────── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           transition={{ duration: 0.55 }}
           className="text-center mb-10"
         >
