@@ -10,6 +10,8 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  preload: false,
+  display: "optional",
   subsets: ["latin"],
 });
 
@@ -21,8 +23,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#060913" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f19" },
   ],
 };
 
@@ -78,8 +80,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/assets/profile.jpg",
-        width: 1200,
-        height: 630,
         alt: "Konda Balaji Rao — Cloud & DevOps Engineer",
       },
     ],

@@ -1,6 +1,26 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Code samples must scroll inside their panel instead of widening a grid
+   column and pushing nearby API headings outside the mobile viewport. */
+[data-project-panel] .grid > *,
+[data-project-panel] .flex-1 {
+  min-width: 0;
+}
+[data-project-panel] pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+[data-project-panel] code {
+  overflow-wrap: anywhere;
+}
+@media (width < 768px) {
+  [data-project-preview="true"] > :nth-child(n + 4),
+  [data-project-expanded="false"] > li:nth-child(n + 2) {
+    display: none;
+  }
+}
+
 /* ── Dark theme (default) ── */
 :root,
 html.dark {
@@ -271,17 +291,6 @@ html.dark :is(.text-indigo-500, .text-indigo-600) { color: var(--color-indigo-30
 html.light :is(.text-violet-400, .text-violet-500, .text-violet-600) { color: var(--color-violet-800); }
 html.dark :is(.text-violet-500, .text-violet-600) { color: var(--color-violet-300); }
 
-/* Reserve the stacked layout until a mobile section nears the viewport.
-   Dialogs need the viewport as their fixed-position containing block. */
-@media (max-width: 639px) {
-  #projects { --section-estimate: 120rem; }
-  #skills { --section-estimate: 92rem; }
-  #education { --section-estimate: 174rem; }
-  #certifications { --section-estimate: 222rem; }
-  #contact { --section-estimate: 148rem; }
+/* Keep section geometry stable when focus moves between document dialogs and
+   community controls. Intrinsic-size skipping caused mobile clicks to miss. */
 
-  :is(#projects, #skills, #education, #certifications, #contact):not(:has([role="dialog"])):not(:target):not(:focus-within) {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto var(--section-estimate);
-  }
-}

@@ -135,7 +135,7 @@ export default function NeuralBackground() {
         let visible = false;
         const update = () => {
             cancelAnimationFrame(animationFrameId);
-            if (visible && !motion.matches && !document.hidden) animationFrameId = requestAnimationFrame(animate);
+            if (visible && !motion.matches && !document.hidden && document.documentElement.dataset.portfolioWelcome !== "active") animationFrameId = requestAnimationFrame(animate);
         };
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
@@ -144,11 +144,13 @@ export default function NeuralBackground() {
         observer.observe(canvas);
         motion.addEventListener("change", update);
         document.addEventListener("visibilitychange", update);
+        window.addEventListener("portfolio-welcome-visibility", update);
 
         return () => {
             observer.disconnect();
             motion.removeEventListener("change", update);
             document.removeEventListener("visibilitychange", update);
+            window.removeEventListener("portfolio-welcome-visibility", update);
             cancelAnimationFrame(animationFrameId);  // ← cancel on unmount
             window.removeEventListener("resize", handleResize);
             window.removeEventListener("mousemove", handleMouseMove);
