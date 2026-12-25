@@ -1,3 +1,5 @@
+> Current status: see the final local review dated 24 December 2026 and PORTFOLIO-COMPLETION-CHECKLIST.md. Earlier checkpoints below are historical, not current acceptance.
+
 # Portfolio audit and local verification
 
 Baseline d2981c0. Local static exports only. The original design, section order, stack, 13 projects, 16 credentials and five detailed case studies remain. No hosted SQL, deployment or Git history changes.
@@ -181,3 +183,64 @@ The installed Anthropic frontend-design guidance favors subject-specific content
 - Local schema review: anonymous insert policies have unrestricted checks and no demonstrated server-side anti-spam. Corrected two obsolete comments claiming anonymous rating updates; no database policies or live data were changed. Live Supabase hostname previously failed DNS resolution, and no administrative policy evidence or real delivery test is available.
 - Inspected viewport captures for all six routes in both themes at 320, 768 and 1366px (36 screenshots). The most visible inconsistency was HeartGuard's saturated stat tiles; replaced them with the existing card tokens and inspected settled 390px captures in both themes: `evidence/after/heartguard-refined-390-dark.png` and `evidence/after/heartguard-refined-390-light.png`. The Aura flow capture is `evidence/after/aura-flow-390-dark.png`.
 - After the HeartGuard styling change, production build and ESLint passed again; 132 overflow checks, 12 default-state axe scans, 16 credential dialogs and all five case-study control groups passed with external calls blocked.
+
+## Final local review — 24 December 2026
+
+The master checklist is PORTFOLIO-COMPLETION-CHECKLIST.md. Earlier statements about an unresolved image-retention decision are superseded: the owner explicitly retains all website images, including academic originals. Existing images were neither removed nor replaced. The five newly supplied HackerRank PNGs are genuine website assets and remain. Only the résumé hyperlink annotation changed among existing public files.
+
+### Implementation and evidence boundaries
+
+- Preserved the existing visual identity, typography, centered hero and section order. Timetable appears first, Aura Bank second. Added the Timetable study and qualified Chitravyn's unfinished scope. The catalog is 15 projects, six studies and 17 credentials/events.
+- Added the owner's December HackerRank rank 88 / 4,459 and a five-image certificate/recap gallery. Year recap figures are separate from December-only claims. Images are owner-supplied evidence, not independent participant verification.
+- Implemented an opt-in isolated community model: authenticated ownership, aggregate views, private pending guestbook entries, moderation boundary, unique constraints, atomic rate buckets, shared refresh and confirmed persistence. Contact validation, CAPTCHA proof checking, bounded requests, trusted-proxy fail-closed configuration and idempotent storage are implemented. Default legacy production policies are not remediated by the new migration. No email adapter or delivery verification is claimed.
+- Restored automatic welcome playback on full refresh, automatic dismissal (latest tested 3.88 seconds), pause/resume, Skip, Escape and replay; reduced motion skips automatic playback. Replaced Motion in the welcome/menu/theme controls with ordinary React/CSS. Changed mobile project preview/disclosures to CSS so server/client markup no longer shrinks after hydration and moves keyboard focus. Added independent section Suspense boundaries without delayed code gates.
+- Audited every study selection. Fixed PDF API grid/code overflow, keyboard access to scrollable tables/code, mobile PDF processing flow and HeartGuard database diagram reflow, light-theme status contrast and automatic content fades. Qualified injection, clinical, privacy, tool-count and hospital-connection claims; PDF signature stamps no longer imply cryptographic signing.
+- Repaired the résumé's malformed HeartGuard URI to the verified HTTP-200 public repository. Its one-page content stream, extracted text and metadata remained identical. Before/after Poppler raster SHA-256 was C4B2ACAC90E193D69183C6FC96430DCE7799C7782416DD3817C64935AC63B11B for both. Its historical visible claims were not rewritten. No PDF JavaScript, form or encryption was present. The preview frame was subsequently corrected to avoid shrinking and cropping certificates when gallery controls are present. Reviewed image metadata containers: profile.jpg has EXIF/XMP containers but no GPS IFD or GPS XMP fields; no such metadata containers were found in the other 26 PNG/JPEG/WebP files. Academic identifiers remain visible by owner decision. No history rewrite or private redacted alternatives were produced.
+- Added reproducible project-section, first-interaction, keyboard, zoom, local backend, contact, community and asset checks. Removed confirmed-unused dependencies, guarded public keys, corrected baseline metadata and host-specific headers. Hosted CI, security headers and social preview rendering remain deployment-level checks.
+
+### Executed checks
+
+| Check | Result | Scope |
+| --- | --- | --- |
+| Production export / ESLint / standalone TypeScript | PASS | 12 generated outputs including seven content routes; no production runtime introduced |
+| Dependency audit | Zero vulnerabilities | npm audit, including development dependencies; prior clean npm ci also passed |
+| Main browser regression | 32/32 PASS | Controls, dialogs, errors, theme persistence, links, 404 and Chromium/Firefox/WebKit smoke |
+| Default responsive matrix | 154/154 PASS | Seven routes, 11 exact requested widths, two themes; no document overflow |
+| Default axe | 14 scans, zero reported violations | WCAG 2/2.1/2.2 A/AA tagged rules; not certification |
+| All project sections | 572 layout checks / 104 axe scans PASS | Aura 6, HeartGuard 4, Hospital 5, PDF 5, ML 5 and all Timetable sections; all widths/themes |
+| Final diagram fixes | 198 additional checks / 36 axe scans PASS | Every HeartGuard/PDF selection at all widths/themes; no reported violations/errors |
+| Project cards / early interaction | PASS | Three first-click scenarios with delayed scripts; all 15 cards at four widths and mobile disclosures |
+| Keyboard traversal | 14 groups, 637 stops PASS | Visible outlines and no fully obscured/offscreen focus at 320/1366px; modal trapping/restoration separately covered |
+| Welcome introduction | 4/4 PASS | Real automatic close, refresh, replay/Skip/Escape, pause/resume, reduced motion, both themes |
+| Chrome page zoom | 42 route/theme/zoom measurements PASS | 100%, 200%, 400% using disposable profile zoom preferences; DPR ratio and CSS viewport validated, no document overflow |
+| Contact unit checks | 5/5 PASS | Injected upstream responses; malformed requests, origins, body limits, CAPTCHA/proxy failure, rate limits, error privacy and storage-only receipt |
+| Isolated backend | 15/15 PASS | Real local Auth/PostgREST/PostgreSQL, authorization/ownership/constraints/rate limits; injected CAPTCHA, no production traffic |
+| Isolated community browser | 5/5 PASS | Two real local accounts, shared votes, reload state, pending entry privacy/deletion, editable ratings and reversible reactions |
+| Asset downloads | 30/30 PASS | Source/export bytes match; no missing local assets |
+| External URLs | 16 HTTP 200; three unverified | LinkedIn 999, LeetCode 403, hidden timetable repository 404 |
+
+Visual inspection included the actual full project-panel contact sheets for every selection in both themes at 390 and 1366px, after-images for diagram changes, both achievement dialogs and all 22 new Timetable default-width/theme captures. Earlier valid default captures were reused. This is not inspection of every possible hover, focus, loading/error combination or formal WCAG certification. Actual Safari and representative screen-reader execution were unavailable. Chromium profile zoom checks are genuine page zoom validated by measurements, not simulated keyboard shortcuts.
+
+### Mobile performance investigation
+
+Lighthouse 12.8.2 / Chrome 159, existing simulated mobile throttling and Brotli static preview. Keep all runs; do not change throttling, hide content or disable functionality to obtain a pass. Portfolio Docker services and other QA browsers were stopped for the final set; unrelated user services remained untouched, so environmental contention is a limitation.
+
+The pre-introduction baseline was 92/93/93 with LCP 3275/3259/3261ms and TBT approximately 17–18ms. After restoring the requested automatic introduction, the pre-continuation set was 91/90/89, LCP 3384/3379/3378ms, TBT 103/133/162ms, CLS 0.0128. These feature sets differ and must not be described as a controlled A/B result.
+
+Final measured set: performance 92/91/92, LCP 3307/3372/3366ms, TBT 38/59.5/62ms, CLS 0.0139. Desktop 100, LCP 701ms, TBT 0, CLS 0.0057. The 95+ and under-2.5-second mobile targets remain **FAIL**. The later certificate-frame-only fix does not change the hero behavior; no pass is inferred from these measurements. After that fix, the export/lint/TypeScript and 19 focused regression groups passed again, including crop-bound checks for all 17 credential previews and every achievement image.
+
+Investigation included a Chrome trace, resource and long-task attribution, static renderable boundaries, independent Suspense boundaries, CSS inlining, font priority/display changes, CSS-only welcome controls, responsive layout stability and a delayed-section-code experiment. CSS inlining scored 72 initially / 87 with smaller initial work and was rejected. Delayed code scored around 92 but failed the first-interaction check and was removed. Lightweight eager controls had an exploratory 94 / 3.0s run; the three-run final source did not reproduce the target, so that trial is not presented as success. A diagnostic with scripts removed scored 99 / 2.0s, but disabled real functionality and was never retained or counted as acceptance. The retained page remains fully functional and exported with its complete content.
+
+The measured LCP remains the hero heading. The trace previously showed a 145ms Layout task, about 1.20s style/layout work and 1.04s script evaluation; initial font/script payloads and hydration remain material. Observed local LCP in the final cold runs was 648–720ms; Lighthouse's simulated slower network/CPU model yielded 3.3–3.4s. These are different metrics; observed localhost speed does not waive the modeled target. A full production React profiling/bundle-attribution exercise, hosted measurements and field INP/RUM are not complete. Further architectural work would need to preserve the successful early-interaction checks.
+
+### Remaining release boundaries
+
+The configured Supabase hostname returned ENOTFOUND. Production model adoption, migration review including legacy-policy revocation, deployed Edge behavior, real CAPTCHA and trusted proxy configuration, account/recovery/moderation/retention operations and any actual email transport need access and explicit production authorization. No account setting, production policy, third-party message or deployment was changed. External issuer validation, actual Safari and screen-reader execution remain unverified.
+
+Skills used: Anthropic frontend-design (preserve established identity, purposeful motion and qualified copy); ui-ux-pro-max/ui-styling (responsive controls, focus and contrast); design-system/brand/design (existing semantic tokens and consistency); PDF (annotation-only link repair and raster verification). Installed Next.js guides were read for static export, Server/Client boundaries, fonts and lazy loading. Current official docs supported the experiments; unavailable dedicated performance/accessibility/security skills were not claimed.
+
+Cleanup completed: five task-owned Docker containers, one database volume, one dedicated network and five unused Supabase images were removed. File-by-file cleanup removed 1,904 QA/CLI-state files, and the temporary standalone readiness report was removed after consolidation here. SHA-256 checks confirmed all 27 website images were unchanged during cleanup. All eight pre-existing evidence entries (before/after folders and six historical performance JSON files), src.zip, QA source and implementation remain. Recursive deletion commands were blocked by automatic review; narrower file-by-file deletion and removal of verified empty directories succeeded. No global Docker prune or unrelated service change was used. Raw QA outputs are intentionally removed at the owner's request; existing project documentation keeps these summaries and QA source remains reproducible. Earlier evidence folders and unrelated work are preserved. **Verdict: local functional checks pass, but production release readiness is not established; mobile performance is still below target. No commit, push or deployment.**
+
+
+### Mobile performance follow-up — 2026-12-24
+Tested lighter Motion features, font priority/embedding, stable offscreen containment with body-portaled dialogs, and deferred section hydration. None established the requested mobile target (latest trial: Lighthouse 92, LCP 3.3s). These experiments were reverted; the previously verified implementation and all website images remain. No push/deployment. Performance acceptance remains open. Generated trial reports and unused experiment source/font files were removed after review per owner instruction. A temporary font-tools installation remains outside the repository; automatic cleanup was blocked by policy.

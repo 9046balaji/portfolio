@@ -1,4 +1,32 @@
+## Current addendum — 24 December 2026
+
+The catalog now contains **15 projects, six detailed studies and 17 credential/event entries**. Historical counts below refer to earlier source revisions. The added Timetable study separates source-level architecture from production acceptance. Its local source includes Next.js, FastAPI, PostgreSQL institution policies, Redis/Celery, CP-SAT and incremental validation; this portfolio task did not execute the timetable application's acceptance suite or establish model-quality gains. Chitravyn is explicitly work in progress, with professional quality gates unfinished.
+
+The December 2026 HackerRank record is supported by the owner's supplied certificate: rank **88 / 4,459**. The four recap images describe a separate 2026 collection: 4/6 editions, 70.73 building hours, 17.68 time to submit and four AI tools. These are not all December-only metrics. No independently retrieved participant ranking or derived percentile is claimed. The May records remain.
+
+Reviewed every case-study selection, including non-default architecture, API, configuration, security, AI and category panels. Additional corrections distinguish PDF signature stamps from cryptographic signing; qualify injection-risk, rate-limit and hospital-connection statements; remove unsupported tool/table counts; and qualify local inference privacy/performance. Source presence is not an executed security, clinical, infrastructure or benchmarking result. Issuer authentication, blocked external services and actual application runtime acceptance remain outside the completed portfolio UI checks.
+
+The résumé's HeartGuard URI now points to the public repository (HTTP 200). Its visible contents, page stream, text and metadata were preserved; before/after raster hashes were identical. This link repair is not a new verification of every historical résumé claim.
+
+---
+
 # Project claim verification — 22 December 2026
+
+## 24 December continuation
+
+New owner-supplied evidence now records **HackerRank Orchestrate December 2026, rank #88 out of 4,459**. Added its original PNG certificate and four recap images without alteration. They form one new achievement entry (17 total), with a five-image preview; the two May 2026 records are preserved. The recap separately reports 4/6 editions attended, 70.73 hours building, 17.68 hours to submit, four AI tools (Antigravity, Copilot, Kiro and Codex), and best finish #88. Do not describe these recap figures as December-only measurements, average latency, productivity benchmarks or independent runtime verification. The exact rank comes from the supplied certificate, not an independently queried participant record. The [official contest archive](https://embed.hackerrank.com/contests) confirms that the December edition existed and ended 13 December 2026; it does not by itself verify this participant’s rank.
+
+Per the owner's explicit ordering, Smart Timetable is first and Aura Bank second. Added a sixth detailed case study at `/projects/smart-timetable`, extending coverage to seven routes. Rechecked `frontend/package.json`, `backend/requirements.txt`, `backend/app/core/tenant_context.py`, `backend/tasks/celery_app.py`, the RLS migration `20261106_phase1c_rls.py`, `backend/solver/hybrid_cpsat_solver.py`, `backend/solver/incremental_validator.py`, and the existing GNN warm-start diagnostic. These support source-level Next.js, FastAPI, PostgreSQL, Celery/Redis, CP-SAT, institution context, policy migrations and indexed validation claims. The case study explicitly preserves deployment, portability, institutional acceptance and model-evaluation limits. Its diagram is drawn from source; it is not a fabricated application screenshot or proof of a deployed topology.
+
+The current catalog now has **15 projects**: the original 14 plus Chitravyn Studio. Its new card is explicitly work in progress. Inspected current `ClippingStudio/PROJECT_STATE.json`, `PROGRESS.md` and the `clipping/` source modules (core, editorial, finish, jobs and tracker worker). They establish source presence and recorded private experiments, with multilingual alignment, editorial/context holds and professional release gates unresolved. No benchmark, professional acceptance, GPU speedup or publicly deployed service is claimed. No private media, source identifiers, screenshots or outputs were copied into public assets.
+
+Smart Timetable remains first in the catalog. Rechecked local HEAD `ff38884f`, README, backend dependency declarations and the presence of tenant context, Redis cache, Celery tasks and multi-tenant test sources. These are implementation evidence, not certification of live multi-tenancy, deployed RLS, complete solver acceptance or current test results. Existing narrow card wording is retained. Its public GitHub URL still returns 404 unauthenticated, so the code link remains hidden.
+
+Removed unsupported sub-millisecond Redis latency and an unverified Helm-chart count from Skills. Replaced production labels with project/toolkit wording. Academic images support the displayed rank and marks, but do not independently prove a cohort denominator, top-five-percent placement or school-topper distinction; those derived claims were removed while rank, scores, original images and academic evidence remain.
+
+The 16 credential/event entries retain the earlier local-image review described below and in PORTFOLIO-CONTINUATION-2026-12-22.md. The AWS link is a general verification destination, not an independently completed validation of this specific certificate. Issuer-level validation remains PARTIAL; no new claim of independent certification was added. The displayed HackerRank records remain image-backed records only. No challenge source, private submission result or unverified achievement was added.
+
+The five case studies retain the earlier source comparisons below. Source/repository presence must not be described as executed tests, model evaluation, deployed infrastructure or production acceptance. The current continuation is not an exhaustive independent runtime audit of every project.
 
 The checks below compare selected portfolio statements with repository source. File presence or a declared workflow is evidence of implementation, not proof of execution, model accuracy, a secure deployment, or production acceptance. GitHub destinations are public source links except Smart Timetable, whose origin returned 404 without authentication.
 

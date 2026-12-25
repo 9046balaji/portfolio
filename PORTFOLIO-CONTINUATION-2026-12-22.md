@@ -1,3 +1,5 @@
+> Historical checkpoint. Current scope is 15 projects, six studies and 17 credentials/events. Final 24 December results and remaining limitations are in PORTFOLIO-COMPLETION-CHECKLIST.md and the final section of PORTFOLIO-AUDIT.md. The owner has explicitly approved retaining existing public images. This earlier document's open-image-decision wording is superseded.
+
 # Portfolio continuation verification — 22 December 2026
 
 This continuation preserves the existing visual design while improving navigation, the optional simulation, the project catalog and the credential gallery. The catalog contains 14 projects and 16 credential or event entries. Project links were checked as public HTTP destinations: 13 returned 200; the timetable repository returned 404 without authentication and its card has no public code link. HTTP status alone does not verify the contents or authorship of a repository.
