@@ -1,9 +1,7 @@
-"use client";
 
-import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Github, Linkedin, Code, Send } from "lucide-react";
 import CommunityHub from "./CommunityHub";
-import { useState } from "react";
+import CopyEmailButton from "./CopyEmailButton";
 
 const contactInfo = [
     {
@@ -57,15 +55,6 @@ const socialLinks = [
 ];
 
 export default function Contact() {
-    const [copyStatus, setCopyStatus] = useState("");
-    async function copyEmail() {
-        try {
-            await navigator.clipboard.writeText("balajikonda9046@gmail.com");
-            setCopyStatus("Email address copied.");
-        } catch {
-            setCopyStatus("Could not copy. Please select the email address above.");
-        }
-    }
     return (
         <section id="contact" className="relative overflow-hidden py-16 md:py-20 px-4 transition-colors duration-300">
             {/* Ambient Background Glow */}
@@ -75,11 +64,7 @@ export default function Contact() {
 
             <div className="relative max-w-5xl mx-auto space-y-10">
                 {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5 }}
+                <div
                     className="text-center space-y-2"
                 >
                     <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
@@ -95,20 +80,15 @@ export default function Contact() {
                             Open to full-time roles &amp; internships · Class of 2027
                         </span>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Direct Contact Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
                     {contactInfo.map((info, index) => {
                         const Icon = info.icon;
                         const cardContent = (
-                            <motion.div
+                            <div
                                 key={index}
-                                initial={{ opacity: 0, y: 15 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.4, delay: index * 0.08 }}
-                                whileHover={{ y: -2 }}
                                 className="p-5 rounded-2xl bg-card-bg border border-border hover:border-primary/40 transition-all duration-300 text-center h-full shadow-sm hover:shadow-md backdrop-blur-md flex flex-col items-center justify-center space-y-2 group"
                             >
                                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${info.color} p-[1px]`}>
@@ -127,7 +107,7 @@ export default function Contact() {
                                         {info.subtext}
                                     </span>
                                 </div>
-                            </motion.div>
+                            </div>
                         );
 
                         return info.href ? (
@@ -142,27 +122,16 @@ export default function Contact() {
                     })}
                 </div>
 
-                <div className="text-center">
-                    <button type="button" onClick={copyEmail} className="rounded-xl border border-border bg-card-bg px-4 py-2 text-sm text-text-secondary hover:text-primary hover:border-primary/50 transition-colors">Copy email address</button>
-                    <p role="status" className="mt-2 text-sm text-text-secondary">{copyStatus}</p>
-                </div>
+                <CopyEmailButton />
 
                 {/* Interactive Visitor Hub: Recruiter Inquiry, Guestbook & Roadmap Poll */}
-                <motion.div
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.5, delay: 0.15 }}
+                <div
                 >
                     <CommunityHub />
-                </motion.div>
+                </div>
 
                 {/* Social Networks & Professional Profiles */}
-                <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, delay: 0.2 }}
+                <div
                     className="space-y-3 text-center"
                 >
                     <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-text-muted">
@@ -192,14 +161,10 @@ export default function Contact() {
                             );
                         })}
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Final Call to Action Box */}
-                <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, delay: 0.25 }}
+                <div
                     className="text-center pt-2"
                 >
                     <div className="inline-block w-full max-w-3xl p-6 md:p-8 rounded-3xl bg-gradient-to-r from-primary/10 via-card-bg to-secondary/10 border border-primary/20 backdrop-blur-md shadow-xl space-y-4">
@@ -231,7 +196,7 @@ export default function Contact() {
                             </a>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );
