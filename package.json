@@ -17,7 +17,8 @@
     "qa:projects": "node qa/projects-detailed.mjs",
     "qa:early": "node qa/early-interactions.mjs",
     "qa:keyboard": "node qa/keyboard.mjs",
-    "qa:zoom": "node qa/zoom-reflow.mjs"
+    "qa:zoom": "node qa/zoom-reflow.mjs",
+    "qa:hosted": "node qa/hosted-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
