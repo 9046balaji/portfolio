@@ -42,6 +42,7 @@ try {
   for (const name of process.argv.slice(2)) {
     const file = 'evidence/'+name+'.json';
     const args = [cli,'http://127.0.0.1:'+server.address().port,'--quiet','--chrome-flags=--headless','--output=json','--output-path='+file];
+    if (process.env.TRACE === '1') args.push('--save-assets');
     if (name.includes('desktop')) args.push('--preset=desktop');
     await promisify(execFile)(process.execPath,args);
     const result = JSON.parse(readFileSync(file,'utf8'));
