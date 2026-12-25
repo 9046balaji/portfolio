@@ -21,17 +21,49 @@ const EXPERTISE_TAGS = [
   { icon: Terminal, label: "Bash & Linux Sysadmin" },
 ];
 
-const INTRO_DURATION = 3200;
+const FULL_INTRO_DURATION = 3200;
+const SHORT_INTRO_DURATION = 1000;
+const PLAY_COUNT_KEY = "portfolio_welcome_play_count";
+const SESSION_SEEN_KEY = "portfolio_welcome_seen_session";
 let autoPlayedThisDocument = false;
+
+function shouldAutoPlayWelcome(): boolean {
+  try {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const navType = nav?.type;
+    // Never replay when navigating back/forward to the homepage.
+    if (navType === "back_forward") return false;
+    // Explicit browser reload always replays (duration shortens from 3rd+ play).
+    if (navType === "reload") return true;
+    // Avoid replaying when returning to "/" inside the same tab session.
+    if (sessionStorage.getItem(SESSION_SEEN_KEY) === "1") return false;
+    sessionStorage.setItem(SESSION_SEEN_KEY, "1");
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function nextIntroDuration(): number {
+  try {
+    const count = Number(localStorage.getItem(PLAY_COUNT_KEY) || "0") + 1;
+    localStorage.setItem(PLAY_COUNT_KEY, String(count));
+    return count >= 3 ? SHORT_INTRO_DURATION : FULL_INTRO_DURATION;
+  } catch {
+    return FULL_INTRO_DURATION;
+  }
+}
 
 export default function PortfolioWelcome() {
   const [visible,setVisible] = useState(false);
   const [progress,setProgress] = useState(0);
   const [playing,setPlaying] = useState(false);
   const elapsed = useRef(0);
+  const durationRef = useRef(FULL_INTRO_DURATION);
   useDialogFocus(visible);
 
   const start = useCallback(() => {
+    durationRef.current = nextIntroDuration();
     elapsed.current = 0;
     setProgress(0);
     setPlaying(true);
@@ -42,30 +74,36 @@ export default function PortfolioWelcome() {
     setPlaying(false);
   },[]);
 
-  // Run once per browser document, so a full refresh replays the introduction
-  // while client-side returns from case studies do not interrupt navigation.
+  // Run once per browser document, skipping back/forward navigation and
+  // same-tab returns so opening a project/certificate and going back never replays it.
   useEffect(() => {
     if (autoPlayedThisDocument) return;
     const frame = requestAnimationFrame(() => {
       if (autoPlayedThisDocument) return;
       autoPlayedThisDocument = true;
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+      if (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        shouldAutoPlayWelcome()
+      ) {
+        start();
+      }
     });
     return () => cancelAnimationFrame(frame);
   },[start]);
 
   useEffect(() => {
     if (!visible || !playing) return;
+    const duration = durationRef.current;
     const started = performance.now() - elapsed.current;
     const tick = () => {
-      elapsed.current = Math.min(INTRO_DURATION,performance.now()-started);
-      setProgress(Math.min(100,Math.round(elapsed.current/INTRO_DURATION*100)));
-      if (elapsed.current >= INTRO_DURATION) {
+      elapsed.current = Math.min(duration,performance.now()-started);
+      setProgress(Math.min(100,Math.round(elapsed.current/duration*100)));
+      if (elapsed.current >= duration) {
         clearInterval(interval);
         setPlaying(false);
       }
     };
-    const interval = window.setInterval(tick,80);
+    const interval = window.setInterval(tick,50);
     document.addEventListener("visibilitychange",tick);
     return () => {clearInterval(interval);document.removeEventListener("visibilitychange",tick);};
   },[visible,playing]);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import {
     ExternalLink,
     Github,
@@ -375,16 +375,13 @@ export default function Projects() {
         <section id="projects" className="py-24 px-4 bg-section-alt relative overflow-hidden">
             {/* Background glowing gradients */}
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute left-1/4 top-1/6 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,transparent_70%)] blur-3xl" />
-                <div className="absolute right-1/4 bottom-1/6 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.05)_0%,transparent_70%)] blur-3xl" />
+                <div className="absolute left-1/4 top-1/6 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,transparent_70%)]" />
+                <div className="absolute right-1/4 bottom-1/6 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.05)_0%,transparent_70%)]" />
             </div>
 
             <div className="max-w-6xl mx-auto relative">
                 {/* Header */}
-                <motion.div
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-10"
-                >
+                <div className="text-center mb-10">
                     <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
                         <Sparkles className="h-3.5 w-3.5 text-secondary" />
                         Selected engineering projects
@@ -395,7 +392,7 @@ export default function Projects() {
                     <p className="text-text-tertiary max-w-2xl mx-auto text-sm md:text-base">
                         Explore my projects in automated delivery, cloud infrastructure and applied AI.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* Filter Tabs */}
                 <div className="max-w-xl mx-auto mb-5">
@@ -432,22 +429,15 @@ export default function Projects() {
                 </div>
 
                 {/* Projects Grid */}
-                <motion.div
-                    layout
+                <div
                     data-project-preview={shouldLimit}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
-                    <AnimatePresence mode="popLayout">
-                        {displayedProjects.map((project, index) => {
+                        {displayedProjects.map((project) => {
                             const IconComponent = project.icon;
                             return (
-                                <motion.div
+                                <div
                                     key={project.id}
-                                    layout
-                                    initial={{ opacity: 0, y: 8 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                                    transition={{ duration: 0.22, ease: "easeOut", delay: Math.min(index, 4) * 0.025 }}
                                     className="bg-card-bg border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 group flex flex-col hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 backdrop-blur-md"
                                 >
                                     <div className="p-4 sm:p-5 flex-grow flex flex-col">
@@ -543,30 +533,25 @@ export default function Projects() {
                                                 <Github className="w-3.5 h-3.5" /> View Code
                                             </a>}
                                             {project.links.demo && (
-                                                <a
+                                                <Link
                                                     href={project.links.demo}
+                                                    prefetch={false}
                                                     className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-white transition-all py-1 px-2.5 rounded-md bg-primary/10 hover:bg-primary border border-primary/20"
                                                 >
                                                     Case Study <ExternalLink className="w-3 h-3" />
-                                                </a>
+                                                </Link>
                                             )}
                                         </div>
                                     </div>
-                                </motion.div>
+                                </div>
                             );
                         })}
-                    </AnimatePresence>
-                </motion.div>
+                </div>
 
                 {categoryProjects.length === 0 && <p role="status" className="text-center text-text-secondary py-6">No projects match your search. Try another term or category.</p>}
                 {/* Show More / Show Less Button */}
                 {categoryProjects.length > initialCount && activeCategory === "all" && !search.trim() && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="mt-10 text-center"
-                    >
+                    <div className="mt-10 text-center">
                         <button
                             onClick={() => setIsExpanded(!isExpanded)}
                             className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 bg-card-bg border border-border hover:border-primary text-text-primary hover:text-primary shadow-lg hover:shadow-primary/15 cursor-pointer backdrop-blur-md group"
@@ -582,7 +567,7 @@ export default function Projects() {
                                 <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
                             )}
                         </button>
-                    </motion.div>
+                    </div>
                 )}
             </div>
         </section>

@@ -32,6 +32,27 @@ try {
   assert(await page.getByRole('button',{name:'Replay welcome introduction',exact:true}).evaluate(el=>el===document.activeElement));
   results.push({name:'Refresh replays; Skip, replay and Escape restore focus',status:'PASS'});
   console.log('PASS: refresh, Skip, replay and Escape');
+  await page.reload();await intro.waitFor();const fastStart=Date.now();
+  await intro.waitFor({state:'detached',timeout:4000});
+  const fastElapsed=Date.now()-fastStart;assert(fastElapsed<2200,`Expected reduced intro under 2200ms, got ${fastElapsed}ms`);
+  results.push({name:'3rd+ load uses shortened introduction duration',status:'PASS',elapsedMs:fastElapsed});
+  console.log('PASS: 3rd+ load shortened intro',fastElapsed+'ms');
+  // Navigating into a project and clicking Back must NOT reload or replay welcome.
+  await page.getByRole('link',{name:/Case Study/i}).first().click();
+  await page.waitForURL(/\/projects\//);
+  await page.goBack();
+  await page.waitForURL(u=>u.pathname==='/');
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.getByRole('dialog',{name:'Deployment simulation'}).count(),0);
+  // Clicking the in-page "Back to Projects" link must also skip welcome.
+  await page.getByRole('link',{name:/Case Study/i}).first().click();
+  await page.waitForURL(/\/projects\//);
+  await page.getByRole('link',{name:/Back to Projects/i}).click();
+  await page.waitForURL(u=>u.pathname==='/');
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.getByRole('dialog',{name:'Deployment simulation'}).count(),0);
+  results.push({name:'Project browser Back and Back to Projects do not replay welcome',status:'PASS'});
+  console.log('PASS: project Back and Back to Projects skip welcome');
   await ctx.close();
 
   for(const theme of ['dark','light']) {
@@ -62,5 +83,5 @@ try {
   console.log(JSON.stringify({passed:results.length,results},null,2));
 } finally {
   await browser.close();server.close();
-  writeFileSync('evidence/readiness-welcome.json',JSON.stringify({results,complete:results.length===4},null,2));
+  writeFileSync('evidence/readiness-welcome.json',JSON.stringify({results,complete:results.length===6},null,2));
 }
