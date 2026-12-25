@@ -1,0 +1,52 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 3 days at 06:00 UTC to prevent free-tier inactivity pauses (7-day limit).
+    - cron: "0 6 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Ping Supabase Auth and database
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_ANON_KEY}" ]; then
+            echo "::error::Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY repository secrets."
+            exit 1
+          fi
+
+          base_url="${SUPABASE_URL%/}"
+
+          # 1. Auth health check
+          auth_status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            "${base_url}/auth/v1/health")
+          echo "Auth health status: ${auth_status}"
+          if [ "${auth_status}" -lt 200 ] || [ "${auth_status}" -ge 300 ]; then
+            echo "::error::Supabase Auth health check failed with HTTP ${auth_status}."
+            exit 1
+          fi
+
+          # 2. Lightweight read-only database query so PostgreSQL activity is recorded
+          db_status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            "${base_url}/rest/v1/projects?select=id&limit=1")
+          echo "Database ping status: ${db_status}"
+          if [ "${db_status}" -lt 200 ] || [ "${db_status}" -ge 300 ]; then
+            echo "::error::Supabase database ping failed with HTTP ${db_status}."
+            exit 1
+          fi
+
+          echo "Supabase keep-alive succeeded."
