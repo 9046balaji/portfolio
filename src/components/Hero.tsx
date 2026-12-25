@@ -1,7 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin, Code, FileText, ArrowRight, Terminal, Cloud, Cpu, Activity } from "lucide-react";
+import { Github, Linkedin, Code, FileText, ArrowRight, Terminal, Cloud, Award, Activity } from "lucide-react";
 import Link from "next/link";
 import PortfolioWelcome from "./PortfolioWelcome";
 import Image from "next/image";
@@ -11,7 +8,7 @@ const metrics = [
     { value: "AWS Certified", label: "Cloud Practitioner", icon: Cloud },
     { value: "GitHub", label: "Open-source projects", icon: Activity },
     { value: "7 Stages", label: "Automated CI/CD Pipeline", icon: Terminal },
-    { value: "Helm", label: "Kubernetes & Helm Microservices", icon: Cpu },
+    { value: "#88 / 4,459", label: "HackerRank Orchestrate · Dec 2026", icon: Award },
 ];
 
 export default function Hero() {
@@ -97,15 +94,11 @@ export default function Hero() {
                 <PortfolioWelcome />
                 {/* Stats / Credentials Metric Badges */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 max-w-4xl mx-auto pt-3 md:pt-4">
-                    {metrics.map((m, idx) => {
+                    {metrics.map((m) => {
                         const Icon = m.icon;
                         return (
-                            <motion.div
+                            <div
                                 key={m.label}
-                                initial={false}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.25 + idx * 0.06, duration: 0.45 }}
-                                whileHover={{ y: -2 }}
                                 className="p-3 sm:p-3.5 rounded-2xl bg-card-bg border border-border hover:border-primary/30 backdrop-blur-md transition-all duration-300 flex flex-col items-center justify-center text-center shadow-sm"
                             >
                                 <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-1.5">
@@ -117,7 +110,7 @@ export default function Hero() {
                                 <div className="text-[9px] sm:text-[10px] md:text-[11px] text-text-tertiary mt-0.5 font-medium">
                                     {m.label}
                                 </div>
-                            </motion.div>
+                            </div>
                         );
                     })}
                 </div>

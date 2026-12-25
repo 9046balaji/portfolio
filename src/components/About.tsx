@@ -110,9 +110,6 @@ export default function About() {
             <div className="relative max-w-6xl mx-auto space-y-10">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
                     transition={{ duration: 0.55 }}
                     className="text-center"
                 >
@@ -126,9 +123,6 @@ export default function About() {
                 <div className="grid gap-8 lg:grid-cols-12 items-start">
                     {/* Left: Portrait Card with Highlights (Col 5) */}
                     <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.55 }}
                         className="lg:col-span-5 flex flex-col gap-4 rounded-3xl border border-glass-border bg-glass-bg p-5 shadow-sm relative overflow-hidden group"
                     >
@@ -223,9 +217,6 @@ export default function About() {
 
                     {/* Right: Story & Biography Box (Col 7) */}
                     <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.55 }}
                         className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
                     >
@@ -243,7 +234,7 @@ export default function About() {
                                 </p>
                                 <div id="about-full-bio" className={`space-y-3.5 ${showFullBio ? "block" : "hidden md:block"}`}>
                                     <p>
-                                        My main focus is on <strong>practical cloud and DevOps engineering</strong>: writing automated pipelines with Jenkins and GitHub Actions, packaging applications with Docker and Kubernetes, and managing AWS cloud servers with Terraform code.
+                                        My main focus is on <strong>practical cloud and DevOps engineering</strong>: writing automated pipelines with Jenkins and GitHub Actions, packaging applications with Docker and Kubernetes, and managing AWS cloud servers with Terraform code. I placed 88 out of 4,459 in HackerRank Orchestrate in December 2026.
                                     </p>
                                     <p>
                                         I also use my background in AI &amp; Machine Learning to deploy backend services and data tools with Python and FastAPI. As an <strong>AWS Certified Cloud Practitioner</strong>, I am excited to join an engineering team where I can help build and maintain reliable software systems.
@@ -267,9 +258,6 @@ export default function About() {
                             {stats.map((item, index) => (
                                 <motion.div
                                     key={item.label}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.3 }}
                                     transition={{ duration: 0.3, delay: index * 0.05 }}
                                     className="rounded-2xl border border-glass-border bg-card-bg/80 p-3.5 backdrop-blur-md"
                                 >
@@ -315,9 +303,6 @@ export default function About() {
 
                 {/* ── ROW 2: "CORE DEVOPS & INFRASTRUCTURE CAPABILITIES" (5-PILLAR SHOWCASE) ── */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.55 }}
                     className="rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
                 >
@@ -337,9 +322,6 @@ export default function About() {
                             return (
                                 <motion.div
                                     key={item.title}
-                                    initial={{ opacity: 0, y: 15 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.2 }}
                                     transition={{ duration: 0.4, delay: index * 0.05 }}
                                     whileHover={{ y: -3 }}
                                     className="group rounded-2xl border border-glass-border bg-glass-bg-subtle p-4 backdrop-blur-md transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 flex flex-col justify-between space-y-3"
@@ -376,9 +358,6 @@ export default function About() {
 
                 {/* ── ROW 3: MISSION STATEMENT ── */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="text-center"
                 >

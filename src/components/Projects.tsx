@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     ExternalLink,
@@ -19,7 +19,6 @@ import {
     Binary,
     ChevronDown,
     ChevronUp,
-    Gauge,
     CalendarDays
 } from "lucide-react";
 
@@ -52,32 +51,10 @@ const projects: ProjectItem[] = [
         badge: "Scheduling",
         icon: CalendarDays,
         description: "A timetable scheduling application with a Next.js frontend, FastAPI backend and OR-Tools constraint solver. Institutional acceptance remains in progress.",
-        infraTags: ["FastAPI", "PostgreSQL", "Docker"],
+        infraTags: ["FastAPI", "PostgreSQL", "Redis", "Celery"],
         aiCoreTags: ["Next.js", "OR-Tools", "CP-SAT"],
-        points: ["Supports academic master data and timetable generation.", "Includes independent schedule checks; complete institutional acceptance remains a separate release gate."],
-        links: {},
-        featuredInAll: true,
-    },
-    // --- TOP 6 HIGHLIGHTS FOR INITIAL DISPLAY ---
-    {
-        id: "heartguard-ai",
-        title: "HeartGuard AI",
-        tagline: "Heart health research assistant",
-        category: "core",
-        badge: "AI & Healthcare",
-        icon: Activity,
-        description:
-            "A heart health research project with agent orchestration, document retrieval and a local medical language model.",
-        infraTags: ["FastAPI", "PostgreSQL", "Docker", "ChromaDB"],
-        aiCoreTags: ["LangGraph", "MedGemma 4B", "TurboQuant", "Self-RAG"],
-        points: [
-            "The repository includes LangGraph orchestration and MedGemma configuration.",
-            "Retrieval and self-evaluation are research features, not independent clinical validation.",
-        ],
-        links: {
-            github: "https://github.com/9046balaji/Heart",
-            demo: "/projects/heartguard-ai",
-        },
+        points: ["Academic master data, CP-SAT scheduling, background jobs and indexed validation for proposed changes.", "Institution-scoped context and PostgreSQL RLS migrations are present; deployment isolation and institutional acceptance remain separate verification gates."],
+        links: {demo:"/projects/smart-timetable"},
         featuredInAll: true,
     },
     {
@@ -98,6 +75,42 @@ const projects: ProjectItem[] = [
         links: {
             github: "https://github.com/9046balaji/bank-management-system",
             demo: "/projects/aura-bank",
+        },
+        featuredInAll: true,
+    },
+    {
+        id: "chitravyn-studio",
+        title: "Chitravyn Studio",
+        tagline: "Local video automation and review tooling",
+        category: "core",
+        badge: "Work in progress",
+        icon: Cpu,
+        description: "A local video-processing toolkit with transcription, captioning, tracking and private review workflows. Professional quality and release gates remain open.",
+        infraTags: ["Python", "FFmpeg", "Local processing"],
+        aiCoreTags: ["Speech recognition", "Caption alignment", "Tracking"],
+        points: ["Source includes video-processing workers and guarded GPU paths; acceleration varies by workload.", "Multilingual alignment and editorial quality remain under evaluation. No production-readiness or benchmark claim."],
+        links: {},
+        featuredInAll: true,
+    },
+    // --- TOP HIGHLIGHTS FOR INITIAL DISPLAY ---
+    {
+        id: "heartguard-ai",
+        title: "HeartGuard AI",
+        tagline: "Heart health research assistant",
+        category: "core",
+        badge: "AI & Healthcare",
+        icon: Activity,
+        description:
+            "A heart health research project with agent orchestration, document retrieval and a local medical language model.",
+        infraTags: ["FastAPI", "PostgreSQL", "Docker", "ChromaDB"],
+        aiCoreTags: ["LangGraph", "MedGemma 4B", "TurboQuant", "Self-RAG"],
+        points: [
+            "The repository includes LangGraph orchestration and MedGemma configuration.",
+            "Retrieval and self-evaluation are research features, not independent clinical validation.",
+        ],
+        links: {
+            github: "https://github.com/9046balaji/Heart",
+            demo: "/projects/heartguard-ai",
         },
         featuredInAll: true,
     },
@@ -329,36 +342,29 @@ const categories = [
 ] as const;
 
 export default function Projects() {
+    const [search, setSearch] = useState("");
     const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
     const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
-    const [isMobile, setIsMobile] = useState<boolean>(false);
-
-    useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
-        checkMobile();
-        window.addEventListener("resize", checkMobile);
-        return () => window.removeEventListener("resize", checkMobile);
-    }, []);
-
     const toggleCardExpand = (id: string) => {
         setExpandedCardIds((prev) => ({ ...prev, [id]: !prev[id] }));
     };
 
     // Filter projects according to category
-    const categoryProjects =
+    const categoryProjects = (
         activeCategory === "all"
             ? projects
-            : projects.filter((project) => project.category === activeCategory);
+            : projects.filter((project) => project.category === activeCategory)
+    ).filter(project => [project.title, project.description, ...project.infraTags, ...project.aiCoreTags].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
 
-    // Responsive initial count: 3 on mobile to avoid scroll fatigue, 6 on desktop
-    const initialCount = isMobile ? 3 : INITIAL_DISPLAY_COUNT;
-    const shouldLimit = activeCategory === "all" && !isExpanded && categoryProjects.length > initialCount;
+    // CSS shows three preview cards on mobile and six on desktop, with
+    // identical server/client markup to prevent hydration-time layout shifts.
+    const initialCount = INITIAL_DISPLAY_COUNT;
+    const shouldLimit = activeCategory === "all" && !search.trim() && !isExpanded && categoryProjects.length > initialCount;
     const displayedProjects = shouldLimit
         ? categoryProjects.slice(0, initialCount)
         : categoryProjects;
 
-    const remainingCount = categoryProjects.length - initialCount;
 
     const handleCategoryChange = (cat: ProjectCategory) => {
         setActiveCategory(cat);
@@ -376,15 +382,12 @@ export default function Projects() {
             <div className="max-w-6xl mx-auto relative">
                 {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
                     className="text-center mb-10"
                 >
                     <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
                         <Sparkles className="h-3.5 w-3.5 text-secondary" />
-                        Production Engineering Showcase
+                        Selected engineering projects
                     </div>
                     <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary">
                         DevOps, Cloud &amp; AI Systems
@@ -395,6 +398,10 @@ export default function Projects() {
                 </motion.div>
 
                 {/* Filter Tabs */}
+                <div className="max-w-xl mx-auto mb-5">
+                    <label htmlFor="project-search" className="block text-sm text-text-secondary mb-2">Search projects</label>
+                    <input id="project-search" type="search" maxLength={120} value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search by project or technology" className="w-full rounded-xl border border-border bg-card-bg px-4 py-3 text-text-primary focus:outline-2 focus:outline-primary" />
+                </div>
                 <div className="flex items-center justify-start sm:justify-center gap-2 mb-8 md:mb-10 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
                     {categories.map((cat) => {
                         const isActive = activeCategory === cat.id;
@@ -427,6 +434,7 @@ export default function Projects() {
                 {/* Projects Grid */}
                 <motion.div
                     layout
+                    data-project-preview={shouldLimit}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
                     <AnimatePresence mode="popLayout">
@@ -449,9 +457,6 @@ export default function Projects() {
                                                 <IconComponent className="w-3.5 h-3.5" />
                                                 {project.badge}
                                             </span>
-                                            <span className="text-[10px] text-text-muted font-mono uppercase tracking-wider">
-                                                {project.category === "core" ? "System" : "DevOps"}
-                                            </span>
                                         </div>
 
                                         <h3 className="text-base sm:text-lg font-bold mb-1 group-hover:text-primary transition-colors text-text-primary">
@@ -461,22 +466,12 @@ export default function Projects() {
                                             {project.tagline}
                                         </p>
 
-                                        {/* Metric Pill */}
-                                        <div className="mb-3 p-2 rounded-lg bg-card-bg-hover border border-border-subtle flex items-center gap-2">
-                                            <Gauge className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                                            <span className="text-[10.5px] sm:text-[11px] font-mono font-medium text-text-secondary leading-none">
-                                                {project.infraTags.slice(0, 2).join(" · ")}
-                                            </span>
-                                        </div>
-
                                         <div className="space-y-2.5 mb-3.5 flex-grow">
                                             <p className="text-text-secondary text-xs leading-relaxed line-clamp-2 sm:line-clamp-3">
                                                 {project.description}
                                             </p>
-                                            <ul id={`project-points-${project.id}`} className="space-y-1.5 text-[11px] text-text-muted">
-                                                {project.points
-                                                    .slice(0, isMobile && !expandedCardIds[project.id] ? 1 : project.points.length)
-                                                    .map((point, i) => (
+                                            <ul id={`project-points-${project.id}`} data-project-expanded={!!expandedCardIds[project.id]} className="space-y-1.5 text-[11px] text-text-muted">
+                                                {project.points.map((point, i) => (
                                                         <li key={i} className="flex items-start gap-1.5 leading-snug">
                                                             <span className="text-primary shrink-0 font-bold">›</span>
                                                             <span>{point}</span>
@@ -563,8 +558,9 @@ export default function Projects() {
                     </AnimatePresence>
                 </motion.div>
 
+                {categoryProjects.length === 0 && <p role="status" className="text-center text-text-secondary py-6">No projects match your search. Try another term or category.</p>}
                 {/* Show More / Show Less Button */}
-                {categoryProjects.length > initialCount && activeCategory === "all" && (
+                {categoryProjects.length > initialCount && activeCategory === "all" && !search.trim() && (
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -578,7 +574,7 @@ export default function Projects() {
                             <span>
                                 {isExpanded
                                     ? "Show Less Projects"
-                                    : `Explore All ${categoryProjects.length} Projects (+${remainingCount} more)`}
+                                    : `Explore All ${categoryProjects.length} Projects`}
                             </span>
                             {isExpanded ? (
                                 <ChevronUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />

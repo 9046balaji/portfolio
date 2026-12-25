@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
@@ -21,6 +20,7 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [activeSection, setActiveSection] = useState("");
     const progressBar = useRef<HTMLDivElement>(null);
+    const menuTrigger = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         let frame = 0;
@@ -38,7 +38,10 @@ export default function Navbar() {
         const handleScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
         update();
         const close = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setIsOpen(false);
+            if (event.key === "Escape" && document.getElementById("mobile-navigation")) {
+                setIsOpen(false);
+                menuTrigger.current?.focus();
+            }
         };
         window.addEventListener("keydown", close);
         window.addEventListener("scroll", handleScroll);
@@ -86,9 +89,10 @@ export default function Navbar() {
                     <div className="lg:hidden flex items-center gap-2.5">
                         <ThemeToggle />
                         <button
+                            ref={menuTrigger}
                             onClick={() => setIsOpen(!isOpen)}
                             className="p-2.5 rounded-xl border border-border bg-card-bg/60 text-text-secondary hover:text-primary hover:bg-card-bg active:scale-95 transition-all flex items-center justify-center min-w-[44px] min-h-[44px] "
-                            aria-expanded={isOpen} aria-label="Toggle Navigation Menu"
+                            aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label="Toggle Navigation Menu"
                         >
                             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                         </button>
@@ -98,13 +102,11 @@ export default function Navbar() {
 
             <div ref={progressBar} aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 bg-primary/70 origin-left w-full" style={{ transform: "scaleX(0)" }} />
 
-            <AnimatePresence>
+            <>
                 {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                    <div
+                        id="mobile-navigation"
+
                         className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden shadow-2xl"
                     >
                         <div className="px-4 pt-3 pb-4 space-y-1">
@@ -120,9 +122,9 @@ export default function Navbar() {
                                 </Link>
                             ))}
                         </div>
-                    </motion.div>
+                    </div>
                 )}
-            </AnimatePresence>
+            </>
         </nav>
     );
 }

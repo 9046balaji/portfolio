@@ -101,7 +101,7 @@ const domainCategories: Record<
                 accentColor: "#0db7ed",
                 stats: "Helm · ECS",
                 architectureHighlight:
-                    "Alpine multi-stage builds across Go, Node, Python & Spring PetClinic with Docker Compose, AWS ECS & 11 Helm charts.",
+                    "Container examples across Go, Node, Python and Spring PetClinic, with Docker Compose and infrastructure configuration for ECS and Helm.",
                 tools: [
                     { name: "Docker Multi-Stage", color: "#0db7ed" },
                     { name: "Docker Compose", color: "#2496ed" },
@@ -307,15 +307,12 @@ export default function Skills() {
             <div className="relative max-w-6xl mx-auto space-y-6">
                 {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5 }}
                     className="text-center space-y-1.5"
                 >
                     <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-xs font-mono font-medium text-primary backdrop-blur-md">
                         <Sparkles className="h-3.5 w-3.5 text-secondary animate-pulse" />
-                        Production Technology Stack
+                        Engineering toolkit
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-text-primary">
                         Cloud Native &amp; Systems Stack
@@ -497,12 +494,12 @@ export default function Skills() {
                         <span className="text-border hidden sm:inline">•</span>
                         <div className="flex items-center gap-1.5">
                             <Boxes className="w-3.5 h-3.5 text-amber-400" />
-                            <span>11 Helm Charts &amp; AWS ECS</span>
+                            <span>Helm configuration &amp; AWS ECS</span>
                         </div>
                         <span className="text-border hidden sm:inline">•</span>
                         <div className="flex items-center gap-1.5">
                             <Gauge className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Sub-ms Redis Caching</span>
+                            <span>Redis caching</span>
                         </div>
                     </div>
                 </div>

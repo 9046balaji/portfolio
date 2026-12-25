@@ -55,17 +55,17 @@ const academicDocuments: Record<DocType, AcademicDocument> = {
         image: "/certificates/ap_eapcet_rank_card.webp",
         width: 900,
         height: 707,
-        standing: "State Rank: 9046 (Top 5% in State)",
+        standing: "State Rank: 9046",
         scoreSummary: "State Rank: 9046 · Region Rank: 6210",
         breakdown: [
             { label: "Student Name", value: "Konda Balaji Rao" },
-            { label: "State Rank", value: "#9046 (Top 5%)", isHighlight: true },
+            { label: "State Rank", value: "#9046", isHighlight: true },
             { label: "Region Rank (AU)", value: "6210" },
             { label: "12th MPC Marks", value: "578 / 600 (96.33%)", isHighlight: true },
             { label: "Total Entrance Score", value: "56.1719" },
         ],
         attestation: "Convener, AP EAPCET - 2023, JNTU Anantapur on behalf of APSCHE",
-        note: "This state rank of 9046 out of 200,000+ students is where the username @9046balaji comes from.",
+        note: "This state rank of 9046 is where the username @9046balaji comes from.",
     },
     inter: {
         id: "inter",
@@ -113,7 +113,7 @@ const academicDocuments: Record<DocType, AcademicDocument> = {
             { label: "Telugu & Hindi", value: "92 / 100 each" },
         ],
         attestation: "Z.P. High School, Pedairlapadu, Prakasam District (PIN: 523117)",
-        note: "School topper with 99 in Maths and 100 in Social Studies.",
+        note: "Scored 99 in Maths and 100 in Social Studies.",
     },
 };
 
@@ -122,7 +122,7 @@ const academicMetrics = [
     {
         label: "AP EAPCET Rank",
         value: "#9046",
-        subtext: "Top 5% in State (AU: 6210)",
+        subtext: "State rank 9046 · AU rank 6210",
         docId: "eapcet" as DocType,
         icon: TrendingUp,
         color: "text-amber-500 dark:text-amber-400",
@@ -152,7 +152,7 @@ const academicMetrics = [
     {
         label: "10th Grade (SSC)",
         value: "575 / 600",
-        subtext: "95.8% · School Topper",
+        subtext: "95.8% · First Division",
         docId: "ssc" as DocType,
         icon: Sparkles,
         color: "text-purple-500 dark:text-purple-400",
@@ -223,13 +223,13 @@ const educationTimeline = [
         accreditation: "State Level Engineering Exam",
         location: "Andhra Pradesh (AU Region: 6210)",
         score: "State Rank: 9046",
-        scoreLabel: "Top 5% in State",
+        scoreLabel: "State entrance rank",
         status: "Official Rank Card",
         year: "2023",
         badge: "State Rank",
         docId: "eapcet" as DocType,
         highlight:
-            "Ranked 9046 out of 200,000+ students across Andhra Pradesh. This rank is also where my username @9046balaji comes from.",
+            "Recorded state rank 9046 in the Andhra Pradesh entrance exam. This rank is also where my username @9046balaji comes from.",
         courseworkHighlights: [
             "Mathematics",
             "Physics",
@@ -264,7 +264,7 @@ const educationTimeline = [
         badge: "10th Grade",
         docId: "ssc" as DocType,
         highlight:
-            "Passed in First Division with 575 out of 600 (95.8%). Scored 99/100 in Mathematics, 98/100 in English, and 100/100 in Social Studies as the school topper.",
+            "Passed in First Division with 575 out of 600 (95.8%). Scored 99/100 in Mathematics, 98/100 in English, and 100/100 in Social Studies.",
         courseworkHighlights: ["Mathematics (99/100)", "English (98/100)", "Social Studies (100/100)", "Science (94/100)"],
     },
 ];
@@ -330,9 +330,6 @@ export default function Education() {
             <div className="relative max-w-5xl mx-auto space-y-10">
                 {/* Section Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5 }}
                     className="text-center space-y-3"
                 >
@@ -380,9 +377,6 @@ export default function Education() {
 
                 {/* Key Metrics Counter Strip */}
                 <motion.div
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
                 >
@@ -445,9 +439,6 @@ export default function Education() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {/* 1. HERO BENTO TILE: B.Tech Degree (Spans 2 cols on desktop) */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5 }}
                             className="md:col-span-2 rounded-3xl border border-border bg-card-bg/90 backdrop-blur-md p-6 md:p-7 space-y-5 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden group"
                         >
@@ -526,9 +517,6 @@ export default function Education() {
 
                         {/* 2. SPOTLIGHT TILE: AP EAPCET State Rank 9046 (1 col on desktop) */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: 0.1 }}
                             className="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/5 via-card-bg to-card-bg p-6 md:p-7 space-y-4 hover:border-amber-500/60 transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden flex flex-col justify-between group"
                         >
@@ -570,7 +558,7 @@ export default function Education() {
                                 </div>
 
                                 <p className="text-[11px] text-text-tertiary leading-relaxed">
-                                    Ranked in the <strong>top 5% out of 200,000+ students</strong> across Andhra Pradesh. This rank is also where my handle <span className="font-mono text-primary font-semibold">@9046balaji</span> comes from.
+                                    Recorded a <strong>state rank of 9046</strong> in AP EAPCET. This rank is also where my handle <span className="font-mono text-primary font-semibold">@9046balaji</span> comes from.
                                 </p>
                             </div>
 
@@ -589,9 +577,6 @@ export default function Education() {
 
                         {/* 3. INTERMEDIATE EDUCATION CARD */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: 0.15 }}
                             className="md:col-span-1 rounded-3xl border border-border bg-card-bg/90 backdrop-blur-md p-6 space-y-4 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between"
                         >
@@ -651,9 +636,6 @@ export default function Education() {
 
                         {/* 4. SECONDARY SCHOOL CERTIFICATE (SSC) CARD */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="md:col-span-1 rounded-3xl border border-border bg-card-bg/90 backdrop-blur-md p-6 space-y-4 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between"
                         >
@@ -695,7 +677,7 @@ export default function Education() {
                                 </div>
 
                                 <p className="text-[11px] text-text-tertiary leading-relaxed">
-                                    Graduated as the school topper with 575/600 (95.8%). Scored 99 in Mathematics and 98 in English.
+                                    Passed in First Division with 575/600 (95.8%). Scored 99 in Mathematics and 98 in English.
                                 </p>
                             </div>
 
@@ -713,9 +695,6 @@ export default function Education() {
 
                         {/* 5. LEARNING PHILOSOPHY CARD */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: 0.25 }}
                             className="md:col-span-1 rounded-3xl border border-border bg-card-bg/90 backdrop-blur-md p-6 space-y-4 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between"
                         >
@@ -755,9 +734,6 @@ export default function Education() {
                         {educationTimeline.map((edu, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.45, delay: index * 0.08 }}
                                 className="relative flex items-start md:items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
                             >

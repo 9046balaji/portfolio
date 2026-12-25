@@ -1,5 +1,3 @@
-"use client";
-
 import { Github, Linkedin, Code, Mail, Heart } from "lucide-react";
 import Link from "next/link";
 
