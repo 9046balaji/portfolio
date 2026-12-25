@@ -2,6 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { communityV2, communitySnapshot, saveCommunityFeedback, saveInquiry } from "@/lib/community";
+import CommunityAccount from "./CommunityAccount";
+import ContactVerification from "./ContactVerification";
+import CommunityEntries from "./CommunityEntries";
 import {
   Send,
   MessageSquare,
@@ -102,16 +106,6 @@ const INITIAL_ENDORSEMENTS: Record<string, { label: string; icon: string; count:
   fastapi: { label: "FastAPI Model Serving", icon: "⚡", count: 0, category: "AI/ML" },
 };
 
-function getVisitorId(): string {
-  if (typeof window === "undefined") return "";
-  let id = localStorage.getItem("portfolio_visitor_id");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("portfolio_visitor_id", id);
-  }
-  return id;
-}
-
 export default function CommunityHub() {
   const [activeTab, setActiveTab] = useState<"inquiry" | "guestbook" | "poll" | "endorsements">("inquiry");
 
@@ -123,6 +117,13 @@ export default function CommunityHub() {
   const [inquiryMessage, setInquiryMessage] = useState("");
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
   const [inquirySent, setInquirySent] = useState(false);
+  const [captcha,setCaptcha] = useState("");
+  const [website,setWebsite] = useState("");
+  const [captchaAttempt,setCaptchaAttempt] = useState(0);
+  const [requestId,setRequestId] = useState("");
+  const [communityError,setCommunityError] = useState("");
+  const [communityPending,setCommunityPending] = useState(false);
+  const [sharedLoaded,setSharedLoaded] = useState(false);
 
   // ── 2. Guestbook State ──
   const [guestbookEntries, setGuestbookEntries] = useState<Entry[]>([]);
@@ -144,14 +145,43 @@ export default function CommunityHub() {
 
   useEffect(() => {
     let active = true;
+    if (communityV2) {
+      let generation = 0;
+      const refresh = async () => {
+        const current = ++generation;
+        try {
+          const snapshot = await communitySnapshot();
+          if (!active || current !== generation) return;
+          const votes: Record<string,number> = {};
+          const skills = Object.fromEntries(Object.entries(INITIAL_ENDORSEMENTS).map(([key,value])=>[key,{...value}]));
+          for (const row of snapshot.counts) {
+            if (row.kind === "poll") votes[row.value] = row.count;
+            if (row.kind === "endorsement" && skills[row.subject]) skills[row.subject].count = row.count;
+          }
+          setPollVotes(votes); setEndorsements(skills);
+          setUserVotedOption(snapshot.mine.find(row=>row.kind === "poll")?.value ?? null);
+          setUserEndorsed(Object.fromEntries(snapshot.mine.filter(row=>row.kind === "endorsement").map(row=>[row.subject,true])));
+          setGuestbookEntries(snapshot.entries.map(row=>({id:row.id,name:row.name,role:row.role_badge,message:row.message,timestamp:new Date(row.created_at).toLocaleDateString()})));
+          setCommunityError("");
+          setSharedLoaded(true);
+        } catch { if (active) setCommunityError("Shared community could not load. Please try again later."); }
+      };
+      void refresh();
+      const visibleRefresh = () => { if (document.visibilityState === "visible") void refresh(); };
+      const interval = window.setInterval(visibleRefresh,15000);
+      window.addEventListener("focus",visibleRefresh);
+      window.addEventListener("community-changed",visibleRefresh);
+      return () => {active = false; clearInterval(interval); window.removeEventListener("focus",visibleRefresh); window.removeEventListener("community-changed",visibleRefresh);};
+    }
     if (activeTab !== "guestbook") return;
     async function loadCommunity() {
       const db = await loadDatabase();
       if (!db) return;
       const { data, error } = await db.from("guestbook_entries")
         .select("id,name,role_badge,message,created_at")
-        .order("created_at", { ascending: false }).limit(10);
-      if (!active || error || !data) return;
+        .order("created_at", { ascending: false }).limit(10).abortSignal(AbortSignal.timeout(12000));
+      if (!active) return;
+      if (error || !data) {setGuestError("The guestbook could not load. Please try later.");return;}
       setGuestbookEntries(current => [
         ...current,
         ...data.filter(row => !current.some(entry => entry.id === row.id)).map(row => ({
@@ -160,11 +190,12 @@ export default function CommunityHub() {
         }))
       ]);
     }
-    loadCommunity();
+    void loadCommunity().catch(()=>{if (active) setGuestError("The guestbook could not load. Please try later.");});
     return () => { active = false; };
   }, [activeTab]);
 
   useEffect(() => {
+    if (communityV2) return;
     const restore = requestAnimationFrame(() => {
       try {
         const vote = localStorage.getItem("portfolio_user_voted_option");
@@ -196,28 +227,28 @@ export default function CommunityHub() {
       company: inquiryCompany.trim() || "Not specified",
       role_type: inquiryRole,
       message: inquiryMessage.trim(),
-      created_at: new Date().toISOString(),
     };
 
     setInquiryError("");
     setInquirySent(false);
     try {
-      const db = await loadDatabase();
-      if (!db) throw new Error("Unavailable");
-      const { error } = await db.from("recruiter_inquiries").insert(payload)
-        .abortSignal(AbortSignal.timeout(12000));
-      if (error) throw error;
+      const id = requestId || crypto.randomUUID();
+      setRequestId(id);
+      await saveInquiry(payload,id,captcha,website);
     } catch {
       setInquiryError("Could not confirm submission. Your message is still here. Retry or email balajikonda9046@gmail.com.");
       return;
     } finally {
       setInquirySubmitting(false);
+      setCaptcha("");
+      setCaptchaAttempt(current=>current+1);
     }
     setInquirySent(true);
     setInquiryName("");
     setInquiryEmail("");
     setInquiryCompany("");
     setInquiryMessage("");
+    setRequestId("");
 
     setTimeout(() => setInquirySent(false), 6000);
   };
@@ -235,6 +266,15 @@ export default function CommunityHub() {
     try {
       const db = await loadDatabase();
       if (!db) throw new Error("Unavailable");
+      if (communityV2) {
+        const {data,error} = await db.auth.getSession();
+        if (error || !data.session) throw new Error("Sign in required");
+        const result = await db.from("community_guestbook").insert({name:gbName.trim(),role_badge:gbRole.trim() || "Visitor",message:gbMessage.trim()}).abortSignal(AbortSignal.timeout(12000));
+        if (result.error) throw result.error;
+        setGbSuccess(true); setGbName(""); setGbMessage("");
+        window.dispatchEvent(new Event("community-changed"));
+        return;
+      }
       const { data, error } = await db.from("guestbook_entries").insert({
         name: gbName.trim(), role_badge: gbRole.trim() || "Visitor", message: gbMessage.trim()
       }).select("id,name,role_badge,message").abortSignal(AbortSignal.timeout(12000)).single();
@@ -243,7 +283,7 @@ export default function CommunityHub() {
         id: data.id, name: data.name, message: data.message, role: data.role_badge, timestamp: "Just now"
       }, ...entries.filter(entry => entry.id !== data.id)]);
     } catch {
-      setGuestError("Could not confirm your guestbook entry. Check the guestbook before retrying.");
+      setGuestError(communityV2 ? "Sign in to post. If signed in, your entry could not be confirmed; please retry later." : "Could not confirm your guestbook entry. Check the guestbook before retrying.");
       return;
     } finally {
       setGbSubmitting(false);
@@ -257,7 +297,17 @@ export default function CommunityHub() {
 
   // ── Handle Poll Vote ──
   const handleVote = async (optionId: string) => {
+    if (communityPending) return;
     if (userVotedOption === optionId) return;
+    if (communityV2) {
+      setCommunityPending(true); setCommunityError("");
+      try {
+        await saveCommunityFeedback("poll","roadmap",optionId);
+        window.dispatchEvent(new Event("community-changed"));
+      } catch (error) {setCommunityError(error instanceof Error ? error.message : "Could not save vote.");}
+      finally {setCommunityPending(false);}
+      return;
+    }
 
     const previousVote = userVotedOption;
     const updated = { ...pollVotes };
@@ -271,25 +321,21 @@ export default function CommunityHub() {
     setUserVotedOption(optionId);
 
 
-    localStorage.setItem("portfolio_user_voted_option", optionId);
-
-    const visitorId = getVisitorId();
-    const supabase = await loadDatabase();
-    if (supabase && visitorId) {
-      try {
-        await supabase.from("roadmap_votes").upsert(
-          {
-            option_id: optionId,
-            visitor_hash: visitorId,
-          },
-          { onConflict: "visitor_hash" }
-        );
-      } catch {}
-    }
+    try {localStorage.setItem("portfolio_user_voted_option", optionId);} catch {setCommunityError("Your choice will last for this visit only.");}
   };
 
   // ── Handle 1-Click Skill Endorsement ──
   const handleEndorseSkill = async (key: string) => {
+    if (communityPending) return;
+    if (communityV2) {
+      setCommunityPending(true); setCommunityError("");
+      try {
+        await saveCommunityFeedback("endorsement",key,"1",!!userEndorsed[key]);
+        window.dispatchEvent(new Event("community-changed"));
+      } catch (error) {setCommunityError(error instanceof Error ? error.message : "Could not save endorsement.");}
+      finally {setCommunityPending(false);}
+      return;
+    }
     const isAlready = !!userEndorsed[key];
     const newCount = (endorsements[key]?.count || 0) + (isAlready ? -1 : 1);
 
@@ -303,36 +349,24 @@ export default function CommunityHub() {
     setUserEndorsed(updatedUser);
 
 
-    localStorage.setItem("portfolio_user_endorsed_skills", JSON.stringify(updatedUser));
-    if (isAlready) return;
-
-    const visitorId = getVisitorId();
-    const supabase = await loadDatabase();
-    if (supabase && visitorId) {
-      try {
-        await supabase.from("skill_endorsements").insert(
-          {
-            skill_key: key,
-            visitor_hash: visitorId,
-          }
-        );
-      } catch {}
-    }
+    try {localStorage.setItem("portfolio_user_endorsed_skills", JSON.stringify(updatedUser));} catch {setCommunityError("Your choice will last for this visit only.");}
   };
 
   const totalVotes = Object.values(pollVotes).reduce((a, b) => a + b, 0);
 
   return (
     <div className="w-full max-w-5xl mx-auto rounded-3xl border border-glass-border bg-card-bg/85 backdrop-blur-xl shadow-2xl p-4 sm:p-6 md:p-8 space-y-6">
+      <CommunityAccount />
+      {communityError && <p role="status" className="text-sm text-text-secondary">{communityError}</p>}
       {/* Interactive Tabs Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/80 pb-5">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs font-mono text-primary font-medium mb-1.5">
             <Sparkles className="w-3.5 h-3.5 text-secondary animate-pulse" />
-            Interactive Visitor Hub · Full-Time &amp; Internship Opportunities
+            Community
           </div>
           <h3 className="text-xl md:text-2xl font-bold text-text-primary">
-            Connect, Endorse &amp; Shape Upcoming Labs
+            Get in touch and share feedback
           </h3>
         </div>
 
@@ -377,7 +411,7 @@ export default function CommunityHub() {
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            <span>Guestbook ({guestbookEntries.length})</span>
+            <span>Guestbook</span>
           </button>
 
           <button
@@ -409,7 +443,7 @@ export default function CommunityHub() {
           <div className="md:col-span-5 space-y-4 p-5 rounded-2xl bg-gradient-to-br from-primary/10 via-card-bg to-secondary/10 border border-border/80">
             <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase tracking-wider">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Direct Priority Inbox</span>
+              <span>Engineering opportunities</span>
             </div>
             <h4 className="text-lg font-bold text-text-primary">
               Open to Full-Time Engineering Roles &amp; Internships
@@ -432,6 +466,7 @@ export default function CommunityHub() {
 
           {/* Right Form */}
           <form onSubmit={handleInquirySubmit} className="md:col-span-7 space-y-4">
+            {communityV2 && <div className="hidden" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={event=>setWebsite(event.target.value)} /></label></div>}
             <div className="grid sm:grid-cols-2 gap-3">
               <div>
                 <label htmlFor="inquiryName" className="block text-xs font-mono text-text-secondary mb-1">
@@ -442,8 +477,8 @@ export default function CommunityHub() {
                   <input
                     type="text"
                     required
-                    id="inquiryName" value={inquiryName}
-                    onChange={(e) => setInquiryName(e.target.value)}
+                    maxLength={80} id="inquiryName" value={inquiryName}
+                    onChange={(e) => {setInquiryName(e.target.value);setRequestId("");}}
                     placeholder="e.g., Alex Vance"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
                   />
@@ -459,8 +494,8 @@ export default function CommunityHub() {
                   <input
                     type="email"
                     required
-                    id="inquiryEmail" value={inquiryEmail}
-                    onChange={(e) => setInquiryEmail(e.target.value)}
+                    maxLength={254} id="inquiryEmail" value={inquiryEmail}
+                    onChange={(e) => {setInquiryEmail(e.target.value);setRequestId("");}}
                     placeholder="alex@company.com"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
                   />
@@ -477,8 +512,8 @@ export default function CommunityHub() {
                   <Building className="w-4 h-4 text-text-tertiary absolute left-3 top-3" />
                   <input
                     type="text"
-                    id="inquiryCompany" value={inquiryCompany}
-                    onChange={(e) => setInquiryCompany(e.target.value)}
+                    maxLength={120} id="inquiryCompany" value={inquiryCompany}
+                    onChange={(e) => {setInquiryCompany(e.target.value);setRequestId("");}}
                     placeholder="e.g., CloudTech Labs"
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans"
                   />
@@ -493,7 +528,7 @@ export default function CommunityHub() {
                   <Briefcase className="w-4 h-4 text-text-tertiary absolute left-3 top-2.5 pointer-events-none" />
                   <select aria-label="Role type"
                     id="inquiryRole" value={inquiryRole}
-                    onChange={(e) => setInquiryRole(e.target.value)}
+                  onChange={(e) => {setInquiryRole(e.target.value);setRequestId("");}}
                     className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans appearance-none cursor-pointer"
                   >
                     {ROLE_OPTIONS.map((opt) => (
@@ -514,21 +549,22 @@ export default function CommunityHub() {
               <textarea
                 required
                 rows={3}
-                id="inquiryMessage" value={inquiryMessage}
-                onChange={(e) => setInquiryMessage(e.target.value)}
+                maxLength={4000} minLength={10} id="inquiryMessage" value={inquiryMessage}
+                onChange={(e) => {setInquiryMessage(e.target.value);setRequestId("");}}
                 placeholder="Discuss an open role, internship opportunity, or technical question..."
                 className="w-full p-3 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary transition-colors font-sans resize-none placeholder:text-text-muted"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            {communityV2 && <ContactVerification onVerify={setCaptcha} attempt={captchaAttempt} />}
+            <div className="flex flex-wrap items-center gap-3 justify-between pt-1">
               <button
                 type="submit"
-                disabled={inquirySubmitting}
+                disabled={inquirySubmitting || (communityV2 && !captcha)}
                 className="px-6 py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-primary via-indigo-600 to-accent-violet shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 text-xs disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{inquirySubmitting ? "Sending..." : "Send Priority Message"}</span>
+                <span>{inquirySubmitting ? "Sending..." : "Send inquiry"}</span>
               </button>
 
               <AnimatePresence>
@@ -541,7 +577,7 @@ export default function CommunityHub() {
                     className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Inquiry saved. Thank you.</span>
+                    <span role="status">Inquiry saved. Email delivery is not confirmed.</span>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -565,11 +601,11 @@ export default function CommunityHub() {
                 1-Click Peer &amp; Recruiter Skill Endorsements
               </h4>
               <p className="text-xs text-text-tertiary">
-                Click any core technical competency to endorse it. Selections show your preferences on this device.
+                {communityV2 ? "Endorse a skill with your account. Counts are shared across visitors." : "Select skills you found useful. These choices are saved on this device."}
               </p>
             </div>
             <span className="text-xs font-mono text-secondary bg-secondary/10 border border-secondary/20 px-3 py-1 rounded-full">
-              LinkedIn-Style Endorsements
+              {communityV2 ? "Shared endorsements" : "Device preferences"}
             </span>
           </div>
 
@@ -582,6 +618,7 @@ export default function CommunityHub() {
                   whileTap={{ scale: 0.96 }}
                   aria-pressed={isEndorsed} onClick={() => handleEndorseSkill(key)}
                   type="button"
+                  disabled={communityPending}
                   className={`p-3.5 rounded-2xl border text-left transition-all duration-200 flex flex-col justify-between space-y-3 cursor-pointer ${
                     isEndorsed
                       ? "border-primary bg-primary/15 shadow-md shadow-primary/10"
@@ -598,7 +635,7 @@ export default function CommunityHub() {
                   <div>
                     <h5 className="font-bold text-xs text-text-primary">{item.label}</h5>
                     <div className="mt-1 flex items-center justify-between text-xs font-mono">
-                      <span className="text-primary font-bold">+{item.count} endorsements</span>
+                      <span className="text-primary font-bold">{communityV2 ? sharedLoaded ? `${item.count} endorsements` : "Count unavailable" : isEndorsed ? "Selected on this device" : "Not selected"}</span>
                       <span
                         className={`text-[11px] font-semibold flex items-center gap-1 ${
                           isEndorsed ? "text-emerald-400" : "text-text-tertiary hover:text-primary"
@@ -645,7 +682,7 @@ export default function CommunityHub() {
                     className="text-xs text-emerald-400 font-mono flex items-center gap-1"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Signed successfully!</span>
+                    <span role="status">{communityV2 ? "Entry saved for review." : "Entry saved."}</span>
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -655,7 +692,7 @@ export default function CommunityHub() {
               <input
                 type="text"
                 required
-                aria-label="Guestbook name" value={gbName}
+                maxLength={80} aria-label="Guestbook name" value={gbName}
                 onChange={(e) => setGbName(e.target.value)}
                 placeholder="Your Name (or @handle)"
                 className="w-full px-3 py-2.5 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary font-sans min-h-[40px]"
@@ -663,7 +700,7 @@ export default function CommunityHub() {
 
               <input
                 type="text"
-                aria-label="Guestbook role" value={gbRole}
+                maxLength={80} aria-label="Guestbook role" value={gbRole}
                 onChange={(e) => setGbRole(e.target.value)}
                 placeholder="Role (e.g., Recruiter, Senior DevOps, Peer)"
                 className="w-full px-3 py-2.5 text-xs rounded-xl bg-background border border-border focus:border-primary focus:outline-none text-text-primary font-sans min-h-[40px]"
@@ -681,7 +718,8 @@ export default function CommunityHub() {
 
             <textarea
               required
-              maxLength={220}
+              minLength={10}
+              maxLength={1000}
               rows={2}
               aria-label="Guestbook message" value={gbMessage}
               onChange={(e) => setGbMessage(e.target.value)}
@@ -691,6 +729,7 @@ export default function CommunityHub() {
           </form>
 
           {/* Guestbook Entries Stream */}
+          {communityV2 && <CommunityEntries />}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {guestbookEntries.map((entry) => (
               <motion.div
@@ -741,11 +780,11 @@ export default function CommunityHub() {
                 Which Cloud &amp; DevOps Lab Should I Build Next?
               </h4>
               <p className="text-xs text-text-tertiary">
-                1-Click vote to help prioritize my next open-source production architecture labs.
+                Choose a topic for a future lab.
               </p>
             </div>
             <span className="text-xs font-mono text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
-              Your vote on this device
+              {communityV2 ? "Shared votes" : "Your choice on this device"}
             </span>
           </div>
 
@@ -759,6 +798,7 @@ export default function CommunityHub() {
                 <button
                   key={opt.id}
                   type="button"
+                  disabled={communityPending}
                   aria-pressed={isSelected} onClick={() => handleVote(opt.id)}
                   className={`relative p-4 rounded-2xl border text-left transition-all duration-200 overflow-hidden group cursor-pointer flex flex-col justify-between space-y-3 ${
                     isSelected
@@ -778,7 +818,7 @@ export default function CommunityHub() {
                         {opt.badge}
                       </span>
                       <span className="text-xs font-mono font-bold text-primary">
-                        {percentage}% ({count})
+                        {communityV2 ? sharedLoaded ? `${percentage}% (${count})` : "—" : isSelected ? "Selected" : "Choose"}
                       </span>
                     </div>
 
