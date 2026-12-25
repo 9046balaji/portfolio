@@ -10,7 +10,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-    theme: "dark",
+    theme: "light",
     toggleTheme: () => { },
 });
 
@@ -22,7 +22,7 @@ function subscribe(listener: () => void) {
 }
 
 function currentTheme(): Theme {
-    return document.documentElement.classList.contains("light") ? "light" : "dark";
+    return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function toggleTheme() {
@@ -34,6 +34,6 @@ function toggleTheme() {
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
-    const theme = useSyncExternalStore(subscribe, currentTheme, (): Theme => "dark");
+    const theme = useSyncExternalStore(subscribe, currentTheme, (): Theme => "light");
     return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }

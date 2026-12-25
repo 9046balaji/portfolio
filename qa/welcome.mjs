@@ -25,6 +25,12 @@ try {
   assert.notEqual(await page.evaluate(()=>document.body.style.overflow),'hidden');
   results.push({name:'Automatic introduction completes and dismisses with real timers',status:'PASS',elapsedMs:elapsed});
   console.log('PASS: automatic introduction dismisses',elapsed+'ms');
+  // 2nd play (first reload) must immediately use the shortened duration.
+  await page.reload();await intro.waitFor();const fastStart=Date.now();
+  await intro.waitFor({state:'detached',timeout:4000});
+  const fastElapsed=Date.now()-fastStart;assert(fastElapsed<2200,`Expected reduced intro under 2200ms, got ${fastElapsed}ms`);
+  results.push({name:'2nd+ load uses shortened introduction duration',status:'PASS',elapsedMs:fastElapsed});
+  console.log('PASS: 2nd+ load shortened intro',fastElapsed+'ms');
   await page.reload();await intro.waitFor();
   await intro.getByRole('button',{name:'Skip (Esc)',exact:true}).click();await intro.waitFor({state:'detached'});
   await page.getByRole('button',{name:'Replay welcome introduction',exact:true}).click();await intro.waitFor();
@@ -32,11 +38,6 @@ try {
   assert(await page.getByRole('button',{name:'Replay welcome introduction',exact:true}).evaluate(el=>el===document.activeElement));
   results.push({name:'Refresh replays; Skip, replay and Escape restore focus',status:'PASS'});
   console.log('PASS: refresh, Skip, replay and Escape');
-  await page.reload();await intro.waitFor();const fastStart=Date.now();
-  await intro.waitFor({state:'detached',timeout:4000});
-  const fastElapsed=Date.now()-fastStart;assert(fastElapsed<2200,`Expected reduced intro under 2200ms, got ${fastElapsed}ms`);
-  results.push({name:'3rd+ load uses shortened introduction duration',status:'PASS',elapsedMs:fastElapsed});
-  console.log('PASS: 3rd+ load shortened intro',fastElapsed+'ms');
   // Navigating into a project and clicking Back must NOT reload or replay welcome.
   await page.getByRole('link',{name:/Case Study/i}).first().click();
   await page.waitForURL(/\/projects\//);

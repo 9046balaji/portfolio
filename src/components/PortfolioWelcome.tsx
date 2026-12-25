@@ -48,7 +48,7 @@ function nextIntroDuration(): number {
   try {
     const count = Number(localStorage.getItem(PLAY_COUNT_KEY) || "0") + 1;
     localStorage.setItem(PLAY_COUNT_KEY, String(count));
-    return count >= 3 ? SHORT_INTRO_DURATION : FULL_INTRO_DURATION;
+    return count >= 2 ? SHORT_INTRO_DURATION : FULL_INTRO_DURATION;
   } catch {
     return FULL_INTRO_DURATION;
   }

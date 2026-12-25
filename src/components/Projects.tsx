@@ -19,7 +19,9 @@ import {
     Binary,
     ChevronDown,
     ChevronUp,
-    CalendarDays
+    CalendarDays,
+    Search,
+    X
 } from "lucide-react";
 
 type ProjectCategory = "all" | "core" | "devops";
@@ -343,12 +345,26 @@ const categories = [
 
 export default function Projects() {
     const [search, setSearch] = useState("");
+    const [searchOpen, setSearchOpen] = useState(false);
     const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
     const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
     const toggleCardExpand = (id: string) => {
         setExpandedCardIds((prev) => ({ ...prev, [id]: !prev[id] }));
     };
+
+    const quickSuggestions = ["Docker", "Kubernetes", "AWS", "FastAPI", "Terraform", "PostgreSQL"];
+    const allProjectTerms = Array.from(
+        new Set(
+            projects.flatMap((p) => [p.title, ...p.infraTags, ...p.aiCoreTags])
+        )
+    );
+    const trimmedSearch = search.trim().toLowerCase();
+    const projectSuggestions = trimmedSearch
+        ? allProjectTerms
+              .filter((term) => term.toLowerCase().includes(trimmedSearch) && term.toLowerCase() !== trimmedSearch)
+              .slice(0, 6)
+        : [];
 
     // Filter projects according to category
     const categoryProjects = (
@@ -372,7 +388,7 @@ export default function Projects() {
     };
 
     return (
-        <section id="projects" className="py-24 px-4 bg-section-alt relative overflow-hidden">
+        <section id="projects" className="py-14 md:py-16 px-4 bg-section-alt relative overflow-hidden">
             {/* Background glowing gradients */}
             <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute left-1/4 top-1/6 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.06)_0%,transparent_70%)]" />
@@ -381,12 +397,12 @@ export default function Projects() {
 
             <div className="max-w-6xl mx-auto relative">
                 {/* Header */}
-                <div className="text-center mb-10">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
+                <div className="text-center mb-5">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-2.5">
                         <Sparkles className="h-3.5 w-3.5 text-secondary" />
                         Selected engineering projects
                     </div>
-                    <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary">
+                    <h2 className="text-3xl md:text-5xl font-bold mb-2 text-text-primary">
                         DevOps, Cloud &amp; AI Systems
                     </h2>
                     <p className="text-text-tertiary max-w-2xl mx-auto text-sm md:text-base">
@@ -394,12 +410,83 @@ export default function Projects() {
                     </p>
                 </div>
 
-                {/* Filter Tabs */}
-                <div className="max-w-xl mx-auto mb-5">
-                    <label htmlFor="project-search" className="block text-sm text-text-secondary mb-2">Search projects</label>
-                    <input id="project-search" type="search" maxLength={120} value={search} onChange={event=>setSearch(event.target.value)} placeholder="Search by project or technology" className="w-full rounded-xl border border-border bg-card-bg px-4 py-3 text-text-primary focus:outline-2 focus:outline-primary" />
+                {/* Search with Live Suggestions & Quick Chips */}
+                <div className="max-w-xl mx-auto mb-4 relative z-20">
+                    <label htmlFor="project-search" className="sr-only">Search projects</label>
+                    <div className="relative group">
+                        <Search className="w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                        <input
+                            id="project-search"
+                            type="text"
+                            role="searchbox"
+                            maxLength={120}
+                            value={search}
+                            onFocus={() => setSearchOpen(true)}
+                            onBlur={() => setSearchOpen(false)}
+                            onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }}
+                            onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }}
+                            placeholder="Search by project or technology (e.g. Docker, FastAPI)..."
+                            className="w-full rounded-xl border border-border bg-card-bg pl-11 pr-10 py-2.5 text-sm text-text-primary placeholder:text-text-tertiary shadow-sm transition-all duration-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        />
+                        {search && (
+                            <button
+                                type="button"
+                                onClick={() => { setSearch(""); setSearchOpen(false); }}
+                                aria-label="Clear project search"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-text-tertiary hover:text-text-primary hover:bg-card-bg-hover transition-colors cursor-pointer"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                            </button>
+                        )}
+                        {searchOpen && projectSuggestions.length > 0 && (
+                            <ul
+                                role="listbox"
+                                aria-label="Project search suggestions"
+                                className="animate-dropdown-in absolute left-0 right-0 mt-1.5 rounded-xl border border-border bg-surface shadow-xl overflow-hidden py-1 z-30"
+                            >
+                                {projectSuggestions.map((term) => (
+                                    <li key={term}>
+                                        <button
+                                            type="button"
+                                            onMouseDown={(e) => e.preventDefault()}
+                                            onClick={() => { setSearch(term); setSearchOpen(false); }}
+                                            className="w-full px-3.5 py-2 text-left text-xs sm:text-sm text-text-secondary hover:text-primary hover:bg-primary/10 transition-colors flex items-center gap-2 cursor-pointer"
+                                        >
+                                            <Search className="w-3.5 h-3.5 text-text-tertiary shrink-0" aria-hidden="true" />
+                                            <span className="truncate">{term}</span>
+                                        </button>
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2.5">
+                        <span className="text-[11px] font-mono text-text-tertiary mr-0.5">Try:</span>
+                        {quickSuggestions.map((chip) => {
+                            const selected = trimmedSearch === chip.toLowerCase();
+                            return (
+                                <button
+                                    key={chip}
+                                    type="button"
+                                    onClick={() => setSearch(selected ? "" : chip)}
+                                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono border transition-all duration-200 cursor-pointer active:scale-95 ${
+                                        selected
+                                            ? "bg-primary/15 border-primary/40 text-primary font-semibold"
+                                            : "bg-card-bg border-border text-text-tertiary hover:text-primary hover:border-primary/40 hover:-translate-y-0.5"
+                                    }`}
+                                >
+                                    {chip}
+                                </button>
+                            );
+                        })}
+                        {trimmedSearch && (
+                            <span role="status" className="text-[11px] font-mono text-primary ml-1">
+                                {categoryProjects.length} {categoryProjects.length === 1 ? "match" : "matches"}
+                            </span>
+                        )}
+                    </div>
                 </div>
-                <div className="flex items-center justify-start sm:justify-center gap-2 mb-8 md:mb-10 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
+                <div className="flex items-center justify-start sm:justify-center gap-2 mb-6 md:mb-7 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
                     {categories.map((cat) => {
                         const isActive = activeCategory === cat.id;
                         return (
@@ -433,110 +520,118 @@ export default function Projects() {
                     data-project-preview={shouldLimit}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                 >
-                        {displayedProjects.map((project) => {
+                        {displayedProjects.map((project, index) => {
                             const IconComponent = project.icon;
                             return (
                                 <div
-                                    key={project.id}
-                                    className="bg-card-bg border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 group flex flex-col hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 backdrop-blur-md"
+                                    key={`${activeCategory}-${trimmedSearch ? "q" : "all"}-${project.id}`}
+                                    style={{ animationDelay: `${Math.min(index, 5) * 35}ms` }}
+                                    className="animate-card-enter bg-card-bg border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 group flex flex-col p-4 sm:p-5 h-full hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 backdrop-blur-md"
                                 >
-                                    <div className="p-4 sm:p-5 flex-grow flex flex-col">
-                                        {/* Top Badge & Category */}
-                                        <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
-                                            <span className="inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary">
-                                                <IconComponent className="w-3.5 h-3.5" />
-                                                {project.badge}
-                                            </span>
-                                        </div>
-
-                                        <h3 className="text-base sm:text-lg font-bold mb-1 group-hover:text-primary transition-colors text-text-primary">
-                                            {project.title}
-                                        </h3>
-                                        <p className="text-[11px] text-secondary font-mono mb-2.5 sm:mb-3">
-                                            {project.tagline}
-                                        </p>
-
-                                        <div className="space-y-2.5 mb-3.5 flex-grow">
-                                            <p className="text-text-secondary text-xs leading-relaxed line-clamp-2 sm:line-clamp-3">
-                                                {project.description}
-                                            </p>
-                                            <ul id={`project-points-${project.id}`} data-project-expanded={!!expandedCardIds[project.id]} className="space-y-1.5 text-[11px] text-text-muted">
-                                                {project.points.map((point, i) => (
-                                                        <li key={i} className="flex items-start gap-1.5 leading-snug">
-                                                            <span className="text-primary shrink-0 font-bold">›</span>
-                                                            <span>{point}</span>
-                                                        </li>
-                                                    ))}
-                                            </ul>
-                                            {project.points.length > 1 && (
-                                                <button
-                                                    type="button"
-                                                    onClick={() => toggleCardExpand(project.id)}
-                                                    aria-expanded={!!expandedCardIds[project.id]}
-                                                    aria-controls={`project-points-${project.id}`}
-                                                    className="md:hidden text-[10px] font-mono text-primary hover:underline flex items-center gap-1 pt-0.5 cursor-pointer"
-                                                >
-                                                    <span>
-                                                        {expandedCardIds[project.id]
-                                                            ? "Hide Architecture Specs"
-                                                            : "View Architecture Specs"}
-                                                    </span>
-                                                    <ChevronDown
-                                                        className={`w-3 h-3 transition-transform duration-200 ${
-                                                            expandedCardIds[project.id] ? "rotate-180" : ""
-                                                        }`}
-                                                    />
-                                                </button>
-                                            )}
-                                        </div>
+                                    {/* Top Badge */}
+                                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                                        <span className="inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary">
+                                            <IconComponent className="w-3.5 h-3.5" />
+                                            {project.badge}
+                                        </span>
                                     </div>
 
-                                    {/* Footer Section with Separate Infra & AI Tags */}
-                                    <div className="p-4 sm:p-5 pt-0 mt-auto border-t border-border/40">
-                                        {/* Infra Tags */}
-                                        <div className="pt-2.5 mb-2 flex items-center gap-1.5 flex-wrap">
-                                            <span className="text-[9px] uppercase font-mono tracking-wider text-text-muted mr-0.5">
-                                                Infra:
-                                            </span>
+                                    {/* Title & Tagline */}
+                                    <h3 className="text-base sm:text-lg font-bold mb-1 group-hover:text-primary transition-colors text-text-primary leading-snug">
+                                        {project.title}
+                                    </h3>
+                                    <p className="text-[11px] text-secondary font-mono mb-2.5">
+                                        {project.tagline}
+                                    </p>
+
+                                    {/* Description & Key Points (compact, natural flow — no empty void) */}
+                                    <div className="space-y-2">
+                                        <p className="text-text-secondary text-xs leading-relaxed line-clamp-2 sm:line-clamp-3">
+                                            {project.description}
+                                        </p>
+                                        <ul id={`project-points-${project.id}`} data-project-expanded={!!expandedCardIds[project.id]} className="space-y-1.5 text-[11px] text-text-muted">
+                                            {project.points.map((point, i) => (
+                                                <li key={i} className="flex items-start gap-1.5 leading-snug">
+                                                    <span className="text-primary shrink-0 font-bold">›</span>
+                                                    <span>{point}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        {project.points.length > 1 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => toggleCardExpand(project.id)}
+                                                aria-expanded={!!expandedCardIds[project.id]}
+                                                aria-controls={`project-points-${project.id}`}
+                                                className="md:hidden text-[10px] font-mono text-primary hover:underline flex items-center gap-1 pt-0.5 cursor-pointer"
+                                            >
+                                                <span>
+                                                    {expandedCardIds[project.id]
+                                                        ? "Hide Architecture Specs"
+                                                        : "View Architecture Specs"}
+                                                </span>
+                                                <ChevronDown
+                                                    className={`w-3 h-3 transition-transform duration-200 ${
+                                                        expandedCardIds[project.id] ? "rotate-180" : ""
+                                                    }`}
+                                                />
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    {/* Aligned Infra & AI/Core Tag Grid (sits directly under bullets) */}
+                                    <div className="mt-3.5 pt-3 border-t border-border/40 grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-2 gap-y-2 items-start">
+                                        <span className="text-[9.5px] uppercase font-mono font-semibold tracking-wider text-text-muted pt-1">
+                                            Infra
+                                        </span>
+                                        <div className="flex flex-wrap gap-1.5 min-w-0">
                                             {project.infraTags.map((t) => (
                                                 <span
                                                     key={t}
-                                                    className="text-[9.5px] sm:text-[10px] px-2 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md border border-blue-500/20 font-mono"
+                                                    className="text-[10px] px-2 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md border border-blue-500/20 font-mono leading-tight"
                                                 >
                                                     {t}
                                                 </span>
                                             ))}
                                         </div>
 
-                                        {/* AI / Core Tags */}
-                                        <div className="mb-3.5 flex items-center gap-1.5 flex-wrap">
-                                            <span className="text-[9px] uppercase font-mono tracking-wider text-text-muted mr-0.5">
-                                                AI/Core:
-                                            </span>
+                                        <span className="text-[9.5px] uppercase font-mono font-semibold tracking-wider text-text-muted pt-1">
+                                            AI/Core
+                                        </span>
+                                        <div className="flex flex-wrap gap-1.5 min-w-0">
                                             {project.aiCoreTags.map((t) => (
                                                 <span
                                                     key={t}
-                                                    className="text-[9.5px] sm:text-[10px] px-2 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-md border border-purple-500/20 font-mono"
+                                                    className="text-[10px] px-2 py-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-md border border-purple-500/20 font-mono leading-tight"
                                                 >
                                                     {t}
                                                 </span>
                                             ))}
                                         </div>
+                                    </div>
 
-                                        <div className="flex items-center justify-between pt-2 border-t border-border/30">
-                                            {project.links.github && <a
-                                                href={project.links.github}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-primary transition-colors py-1 px-2 rounded-md hover:bg-card-bg-hover"
-                                            >
-                                                <Github className="w-3.5 h-3.5" /> View Code
-                                            </a>}
+                                    {/* Symmetrical Bottom Action Bar */}
+                                    <div className="mt-auto pt-3.5">
+                                        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-border/40 min-h-[34px]">
+                                            {project.links.github ? (
+                                                <a
+                                                    href={project.links.github}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-primary transition-colors py-1 px-2 -ml-2 rounded-md hover:bg-card-bg-hover"
+                                                >
+                                                    <Github className="w-3.5 h-3.5" /> View Code
+                                                </a>
+                                            ) : (
+                                                <span className="text-[11px] font-mono text-text-muted">
+                                                    {project.links.demo ? "Private repository" : "Active work in progress"}
+                                                </span>
+                                            )}
                                             {project.links.demo && (
                                                 <Link
                                                     href={project.links.demo}
                                                     prefetch={false}
-                                                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-white transition-all py-1 px-2.5 rounded-md bg-primary/10 hover:bg-primary border border-primary/20"
+                                                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-white transition-all py-1 px-2.5 rounded-md bg-primary/10 hover:bg-primary border border-primary/20 ml-auto"
                                                 >
                                                     Case Study <ExternalLink className="w-3 h-3" />
                                                 </Link>

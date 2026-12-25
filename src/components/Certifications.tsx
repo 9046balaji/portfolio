@@ -21,7 +21,8 @@ import {
   Sparkles,
   Cloud,
   Cpu,
-  GraduationCap
+  GraduationCap,
+  Search
 } from "lucide-react";
 import Image from "next/image";
 
@@ -729,6 +730,18 @@ export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const quickSuggestions = ["AWS", "HackerRank", "Docker", "Cloud", "AI"];
+  const trimmedSearch = search.trim().toLowerCase();
+  const allCertTerms = Array.from(
+    new Set(certifications.flatMap((c) => [c.title, c.issuer, ...c.skills]))
+  );
+  const certSuggestions = trimmedSearch
+    ? allCertTerms
+        .filter((term) => term.toLowerCase().includes(trimmedSearch) && term.toLowerCase() !== trimmedSearch)
+        .slice(0, 6)
+    : [];
 
   // Category counts
   const counts = CATEGORIES.reduce<Record<Category, number>>((acc, cat) => {
@@ -766,7 +779,7 @@ export default function Certifications() {
   };
 
   return (
-    <section id="certifications" className="py-24 px-4 relative overflow-hidden bg-section-alt">
+    <section id="certifications" className="py-14 md:py-16 px-4 relative overflow-hidden bg-section-alt">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10">
         <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_70%)]" />
@@ -775,13 +788,13 @@ export default function Certifications() {
 
       <div className="max-w-6xl mx-auto">
         {/* ── Section Header ─────────────────────────────────── */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
+        <div className="text-center mb-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-2.5">
             <Sparkles className="h-3.5 w-3.5 text-secondary" />
             Credentials &amp; Honors
           </div>
 
-          <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary tracking-tight">
+          <h2 className="text-3xl md:text-5xl font-bold mb-2 text-text-primary tracking-tight">
             Industry Certifications{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-500 to-secondary">
               &amp; Awards
@@ -793,14 +806,82 @@ export default function Certifications() {
           </p>
         </div>
 
-        <div className="max-w-md mx-auto mb-5">
-          <label htmlFor="certificate-search" className="block text-sm text-text-secondary mb-2">Search credentials</label>
-          <input id="certificate-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title, issuer or skill" className="w-full rounded-xl border border-border bg-card-bg px-4 py-3 text-text-primary focus:outline-2 focus:outline-primary" />
-          <p role="status" className="mt-2 text-sm text-text-tertiary">{allFiltered.length} {allFiltered.length === 1 ? "credential" : "credentials"} found</p>
+        {/* Search with Live Suggestions & Quick Chips */}
+        <div className="max-w-xl mx-auto mb-4 relative z-20">
+          <label htmlFor="certificate-search" className="sr-only">Search credentials</label>
+          <div className="relative group">
+            <Search className="w-4 h-4 text-text-tertiary group-focus-within:text-primary transition-colors absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            <input
+              id="certificate-search"
+              type="text"
+              role="searchbox"
+              value={search}
+              onFocus={() => setSearchOpen(true)}
+              onBlur={() => setSearchOpen(false)}
+              onKeyDown={(e) => { if (e.key === "Escape") setSearchOpen(false); }}
+              onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }}
+              placeholder="Search by title, issuer or skill (e.g. AWS, HackerRank)..."
+              className="w-full rounded-xl border border-border bg-card-bg pl-11 pr-10 py-2.5 text-sm text-text-primary placeholder:text-text-tertiary shadow-sm transition-all duration-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => { setSearch(""); setSearchOpen(false); }}
+                aria-label="Clear credential search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-text-tertiary hover:text-text-primary hover:bg-card-bg-hover transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+            {searchOpen && certSuggestions.length > 0 && (
+              <ul
+                role="listbox"
+                aria-label="Credential search suggestions"
+                className="animate-dropdown-in absolute left-0 right-0 mt-1.5 rounded-xl border border-border bg-surface shadow-xl overflow-hidden py-1 z-30"
+              >
+                {certSuggestions.map((term) => (
+                  <li key={term}>
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => { setSearch(term); setSearchOpen(false); }}
+                      className="w-full px-3.5 py-2 text-left text-xs sm:text-sm text-text-secondary hover:text-primary hover:bg-primary/10 transition-colors flex items-center gap-2 cursor-pointer"
+                    >
+                      <Search className="w-3.5 h-3.5 text-text-tertiary shrink-0" aria-hidden="true" />
+                      <span className="truncate">{term}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2.5">
+            <span className="text-[11px] font-mono text-text-tertiary mr-0.5">Try:</span>
+            {quickSuggestions.map((chip) => {
+              const selected = trimmedSearch === chip.toLowerCase();
+              return (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => setSearch(selected ? "" : chip)}
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono border transition-all duration-200 cursor-pointer active:scale-95 ${
+                    selected
+                      ? "bg-primary/15 border-primary/40 text-primary font-semibold"
+                      : "bg-card-bg border-border text-text-tertiary hover:text-primary hover:border-primary/40 hover:-translate-y-0.5"
+                  }`}
+                >
+                  {chip}
+                </button>
+              );
+            })}
+            <span role="status" className="text-[11px] font-mono text-text-secondary ml-1">
+              · {allFiltered.length} {allFiltered.length === 1 ? "credential" : "credentials"} found
+            </span>
+          </div>
         </div>
 
         {/* ── Category Filter Tabs (Swipeable on Mobile) ─────── */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 mb-10 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
+        <div className="flex items-center justify-start sm:justify-center gap-2 mb-6 md:mb-7 overflow-x-auto no-scrollbar py-1 px-1 -mx-2 px-2 sm:mx-0 sm:px-0">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
             const Icon = cat.icon;
@@ -837,12 +918,17 @@ export default function Certifications() {
 
         {/* ── Credentials Grid ───────────────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-            {visible.map((cert) => (
-              <CredentialCard
-                key={cert.id}
-                cert={cert}
-                onClick={() => setSelectedCert(cert)}
-              />
+            {visible.map((cert, index) => (
+              <div
+                key={`${activeCategory}-${trimmedSearch ? "q" : "all"}-${cert.id}`}
+                style={{ animationDelay: `${Math.min(index, 5) * 35}ms` }}
+                className="animate-card-enter h-full"
+              >
+                <CredentialCard
+                  cert={cert}
+                  onClick={() => setSelectedCert(cert)}
+                />
+              </div>
             ))}
         </div>
         {allFiltered.length === 0 && <p className="text-center text-text-secondary">No credentials match your search. Try another term or category.</p>}
