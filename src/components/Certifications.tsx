@@ -3,7 +3,6 @@
 import { useDialogFocus } from "./useDialogFocus";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Award,
   Calendar,
@@ -292,11 +291,9 @@ const CATEGORIES: { id: Category; label: string; icon: typeof Award }[] = [
 function CredentialCard({
   cert,
   onClick,
-  index
 }: {
   cert: Certificate;
   onClick: () => void;
-  index: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
@@ -333,13 +330,8 @@ function CredentialCard({
   }, []);
 
   return (
-    <motion.div
+    <div
       ref={cardRef}
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.22, ease: "easeOut", delay: Math.min(index, 4) * 0.025 }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
@@ -359,13 +351,11 @@ function CredentialCard({
       }}
       className="group cursor-pointer relative rounded-2xl transition-shadow duration-300"
     >
-      <motion.div
-        animate={{
-          rotateX,
-          rotateY,
-          scale: isHovered ? 1.02 : 1
+      <div
+        style={{
+          transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${isHovered ? 1.02 : 1})`,
+          transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-        transition={{ type: "spring", stiffness: 400, damping: 28 }}
         className="relative flex flex-col justify-between h-full rounded-2xl border border-glass-border bg-card-bg/90 hover:border-primary/50 shadow-lg hover:shadow-2xl hover:shadow-primary/10 overflow-hidden backdrop-blur-md transition-colors"
       >
         {/* Dynamic Radial Mouse Spotlight Glow */}
@@ -470,8 +460,8 @@ function CredentialCard({
             </div>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -519,19 +509,11 @@ function VerificationModal({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+    <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto bg-black/80 backdrop-blur-md"
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.985, y: 6 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.985, y: 6 }}
-        transition={{ duration: 0.18, ease: "easeOut" }}
+      <div
         role="dialog" aria-modal="true" aria-label={cert.title}
         className="relative w-full max-w-5xl rounded-3xl border border-glass-border bg-background shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
@@ -581,11 +563,8 @@ function VerificationModal({
         <div className="block lg:grid lg:grid-cols-12 lg:items-start overflow-y-auto max-h-[calc(92vh-58px)]">
           {/* Left Column: Certificate Preview (Col 7) */}
           <div data-credential-preview className="lg:col-span-7 bg-section-alt p-4 sm:p-6 flex flex-col items-center justify-center relative min-h-[260px] sm:min-h-[400px]">
-            <motion.div
+            <div
               key={activeImage.image}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.16 }}
               className="relative w-full shrink-0 max-h-[55vh] flex items-center justify-center rounded-xl overflow-hidden border border-glass-border bg-black/40 shadow-2xl">
               <Image
                 src={activeImage.image}
@@ -596,7 +575,7 @@ function VerificationModal({
                 preload
                 className="w-auto h-auto max-h-[52vh] max-w-full object-contain rounded-lg"
               />
-            </motion.div>
+            </div>
 
             <div className="mt-3 flex items-center gap-3 text-xs font-mono text-text-tertiary">
               <a
@@ -738,8 +717,8 @@ function VerificationModal({
             </div>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -790,16 +769,13 @@ export default function Certifications() {
     <section id="certifications" className="py-24 px-4 relative overflow-hidden bg-section-alt">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10">
-        <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_70%)] blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-[26rem] h-[26rem] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.07)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_70%)]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[26rem] h-[26rem] rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.07)_0%,transparent_70%)]" />
       </div>
 
       <div className="max-w-6xl mx-auto">
         {/* ── Section Header ─────────────────────────────────── */}
-        <motion.div
-          transition={{ duration: 0.55 }}
-          className="text-center mb-10"
-        >
+        <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-4 py-1.5 text-xs uppercase tracking-[0.24em] text-text-tertiary backdrop-blur-md mb-3">
             <Sparkles className="h-3.5 w-3.5 text-secondary" />
             Credentials &amp; Honors
@@ -815,7 +791,7 @@ export default function Certifications() {
           <p className="text-text-tertiary text-sm md:text-base max-w-xl mx-auto leading-relaxed">
             {certifications.length} certificates, competition records and event photographs documenting learning and participation.
           </p>
-        </motion.div>
+        </div>
 
         <div className="max-w-md mx-auto mb-5">
           <label htmlFor="certificate-search" className="block text-sm text-text-secondary mb-2">Search credentials</label>
@@ -860,30 +836,20 @@ export default function Certifications() {
         </div>
 
         {/* ── Credentials Grid ───────────────────────────────── */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7"
-        >
-          <AnimatePresence mode="popLayout">
-            {visible.map((cert, index) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            {visible.map((cert) => (
               <CredentialCard
                 key={cert.id}
                 cert={cert}
-                index={index}
                 onClick={() => setSelectedCert(cert)}
               />
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
         {allFiltered.length === 0 && <p className="text-center text-text-secondary">No credentials match your search. Try another term or category.</p>}
 
         {/* ── Show More / Show Less Button ─────────────────────── */}
         {allFiltered.length > INITIAL_COUNT && activeCategory === "all" && !search.trim() && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-12 text-center"
-          >
+          <div className="mt-12 text-center">
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
@@ -900,12 +866,11 @@ export default function Certifications() {
                 <ChevronDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               )}
             </button>
-          </motion.div>
+          </div>
         )}
       </div>
 
       {/* ── Technical Verification Lightbox Modal ────────────── */}
-      <AnimatePresence>
         {selectedCert && (
           <VerificationModal
             cert={selectedCert}
@@ -914,7 +879,6 @@ export default function Certifications() {
             onNext={handleNext}
           />
         )}
-      </AnimatePresence>
     </section>
   );
 }

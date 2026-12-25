@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
     Cloud,
     Cpu,
@@ -300,16 +299,13 @@ export default function Skills() {
         <section id="skills" className="relative overflow-hidden py-16 px-4 bg-section-alt transition-colors duration-300">
             {/* Ambient Background Glows */}
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute left-1/3 top-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.06)_0%,transparent_70%)] blur-3xl" />
-                <div className="absolute right-1/4 bottom-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,transparent_70%)] blur-3xl" />
+                <div className="absolute left-1/3 top-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.06)_0%,transparent_70%)]" />
+                <div className="absolute right-1/4 bottom-8 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.06)_0%,transparent_70%)]" />
             </div>
 
             <div className="relative max-w-6xl mx-auto space-y-6">
                 {/* Header */}
-                <motion.div
-                    transition={{ duration: 0.5 }}
-                    className="text-center space-y-1.5"
-                >
+                <div className="text-center space-y-1.5">
                     <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-xs font-mono font-medium text-primary backdrop-blur-md">
                         <Sparkles className="h-3.5 w-3.5 text-secondary animate-pulse" />
                         Engineering toolkit
@@ -321,7 +317,7 @@ export default function Skills() {
                         Tools and technologies explored through infrastructure, automation and application projects.
                     </p>
                     <a href="#projects" className="inline-block pt-2 text-sm font-medium text-primary hover:underline underline-offset-4">Explore projects using these skills →</a>
-                </motion.div>
+                </div>
 
                 {/* ── 1. DUAL-STREAM INFINITE MOVING MARQUEE (Dynamic & Engaging) ── */}
                 <div className="relative overflow-hidden py-1 space-y-2">
@@ -335,7 +331,7 @@ export default function Skills() {
                             {[...devopsStream, ...devopsStream].map((item, idx) => (
                                 <div
                                     key={`stream1-${idx}`}
-                                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card-bg/90 shadow-sm backdrop-blur-md hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200 shrink-0"
+                                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card-bg shadow-sm hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200 shrink-0"
                                 >
                                     <div
                                         className="w-2 h-2 rounded-full shrink-0 shadow-sm"
@@ -358,7 +354,7 @@ export default function Skills() {
                             {[...aimlStream, ...aimlStream].map((item, idx) => (
                                 <div
                                     key={`stream2-${idx}`}
-                                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card-bg/90 shadow-sm backdrop-blur-md hover:border-secondary/40 hover:-translate-y-0.5 transition-all duration-200 shrink-0"
+                                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card-bg shadow-sm hover:border-secondary/40 hover:-translate-y-0.5 transition-all duration-200 shrink-0"
                                 >
                                     <div
                                         className="w-2 h-2 rounded-full shrink-0 shadow-sm"
@@ -407,22 +403,16 @@ export default function Skills() {
                     </div>
 
                     {/* Compact 4-Column Bento Matrix (Fits completely on screen in a single row) */}
-                    <AnimatePresence mode="wait">
-                        <motion.div
+                        <div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -8 }}
-                            transition={{ duration: 0.2 }}
                             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 max-w-6xl mx-auto"
                         >
                             {currentCategory.pillars.map((pillar) => {
                                 const Icon = pillar.icon;
                                 return (
-                                    <motion.div
+                                    <div
                                         key={pillar.id}
-                                        whileHover={{ y: -2 }}
-                                        className="p-3.5 rounded-xl border border-border bg-card-bg hover:border-primary/40 transition-all duration-200 shadow-sm hover:shadow-md backdrop-blur-md flex flex-col justify-between space-y-2.5"
+                                        className="p-3.5 rounded-xl border border-border bg-card-bg hover:border-primary/40 hover:-translate-y-0.5 transition-all duration-200 shadow-sm hover:shadow-md flex flex-col justify-between space-y-2.5"
                                     >
                                         {/* Card Header: Icon + Title + Stat Tag */}
                                         <div>
@@ -467,11 +457,10 @@ export default function Skills() {
                                         <p className="text-[11px] text-text-tertiary leading-snug pt-1 border-t border-border/40">
                                             {pillar.architectureHighlight}
                                         </p>
-                                    </motion.div>
+                                    </div>
                                 );
                             })}
-                        </motion.div>
-                    </AnimatePresence>
+                        </div>
                 </div>
 
                 {/* ── 3. ULTRA-COMPACT SYSTEM TELEMETRY RIBBON (Single-Line, Minimalist) ── */}

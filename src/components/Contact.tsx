@@ -59,7 +59,7 @@ export default function Contact() {
         <section id="contact" className="relative overflow-hidden py-16 md:py-20 px-4 transition-colors duration-300">
             {/* Ambient Background Glow */}
             <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute left-1/3 bottom-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_70%)] blur-3xl" />
+                <div className="absolute left-1/3 bottom-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.08)_0%,transparent_70%)]" />
             </div>
 
             <div className="relative max-w-5xl mx-auto space-y-10">

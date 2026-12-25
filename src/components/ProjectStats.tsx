@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { Eye, Star } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
 import { PROJECT_IDS } from "@/lib/projects";
@@ -140,7 +139,7 @@ export default function ProjectStats({ slug }: ProjectStatsProps) {
   }
 
   return (
-    <motion.div
+    <div
       role="group" aria-label="Project feedback"
       className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4 p-3 sm:p-3.5 sm:px-4 rounded-2xl bg-card-bg/90 border border-border/80 backdrop-blur-md shadow-sm"
     >
@@ -199,13 +198,12 @@ export default function ProjectStats({ slug }: ProjectStatsProps) {
           const count = reactions[item.type] || 0;
           const isSelected = !!userReactions[item.type];
           return (
-            <motion.button
+            <button
               key={item.type}
-              whileTap={{ scale: 1.15 }}
               disabled={pending || (!communityV2 && isSelected)} aria-pressed={isSelected} aria-label={`${item.label} ${loaded ? count : "count unavailable"}`} onClick={() => submit(item.type)}
               type="button"
               title={`${item.label} (${loaded ? count : "count unavailable"})`}
-              className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-xs font-mono transition-all duration-200 border min-h-[30px] ${
+              className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-xs font-mono transition-all duration-200 border min-h-[30px] active:scale-110 ${
                 isSelected
                   ? "bg-primary/15 border-primary/40 text-primary font-bold shadow-sm"
                   : "bg-card-bg/60 border-border/70 text-text-secondary hover:border-primary/30 hover:bg-card-bg-hover"
@@ -213,12 +211,12 @@ export default function ProjectStats({ slug }: ProjectStatsProps) {
             >
               <span aria-hidden="true" className="text-sm">{item.emoji}</span>
               <span className="text-[10px] sm:text-[11px]">{loaded ? count : "—"}</span>
-            </motion.button>
+            </button>
           );
         })}
       </div>
 
       <span role="status" className={feedback ? "w-full text-xs text-text-secondary" : "sr-only"}>{feedback}</span>
-    </motion.div>
+    </div>
   );
 }

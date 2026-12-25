@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState, useRef, useEffect } from "react";
 import {
     Cloud,
     Cpu,
@@ -99,7 +98,22 @@ const stats = [
 
 export default function About() {
     const portrait = useRef<HTMLDivElement>(null);
-    const nearPortrait = useInView(portrait, { once: true, margin: "240px" });
+    const [nearPortrait, setNearPortrait] = useState(false);
+    useEffect(() => {
+        const el = portrait.current;
+        if (!el) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setNearPortrait(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: "240px" }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
     const [showFullBio, setShowFullBio] = useState(false);
 
     return (
@@ -109,23 +123,17 @@ export default function About() {
         >
             <div className="relative max-w-6xl mx-auto space-y-10">
                 {/* Section Header */}
-                <motion.div
-                    transition={{ duration: 0.55 }}
-                    className="text-center"
-                >
+                <div className="text-center">
                     <h2 className="text-3xl md:text-5xl font-bold mb-3 text-text-primary">About Me</h2>
                     <p className="text-text-tertiary max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
                         Building automated pipelines, reliable cloud setups, and observable systems in simple and effective ways.
                     </p>
-                </motion.div>
+                </div>
 
                 {/* ── ROW 1: BALANCED 2-COLUMN INTRO (Portrait on Left, Story on Right) ── */}
                 <div className="grid gap-8 lg:grid-cols-12 items-start">
                     {/* Left: Portrait Card with Highlights (Col 5) */}
-                    <motion.div
-                        transition={{ duration: 0.55 }}
-                        className="lg:col-span-5 flex flex-col gap-4 rounded-3xl border border-glass-border bg-glass-bg p-5 shadow-sm relative overflow-hidden group"
-                    >
+                    <div className="lg:col-span-5 flex flex-col gap-4 rounded-3xl border border-glass-border bg-glass-bg p-5 shadow-sm relative overflow-hidden group">
 
                         {/* Portrait Image Frame */}
                         <div ref={portrait} className="relative aspect-[4/4.5] sm:aspect-[1/1] lg:aspect-[4/4.2] w-full overflow-hidden rounded-2xl border border-glass-border bg-card-bg shadow-inner">
@@ -213,13 +221,10 @@ export default function About() {
                                 <span className="text-[11px] sm:text-xs">VFSTR, Andhra Pradesh</span>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Right: Story & Biography Box (Col 7) */}
-                    <motion.div
-                        transition={{ duration: 0.55 }}
-                        className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
-                    >
+                    <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6">
                         <div className="space-y-4">
                             <div className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-glass-bg px-3.5 py-1 text-xs text-text-secondary backdrop-blur-md font-medium">
                                 <Terminal className="h-3.5 w-3.5 text-secondary" />
@@ -255,15 +260,14 @@ export default function About() {
 
                         {/* Stats Row */}
                         <div className="grid gap-3 sm:grid-cols-3">
-                            {stats.map((item, index) => (
-                                <motion.div
+                            {stats.map((item) => (
+                                <div
                                     key={item.label}
-                                    transition={{ duration: 0.3, delay: index * 0.05 }}
                                     className="rounded-2xl border border-glass-border bg-card-bg/80 p-3.5 backdrop-blur-md"
                                 >
                                     <div className="text-[10px] uppercase tracking-wider text-text-tertiary font-mono font-semibold">{item.label}</div>
                                     <div className="mt-1 text-xs md:text-sm font-bold text-text-primary truncate">{item.value}</div>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
 
@@ -298,14 +302,11 @@ export default function About() {
                                 })}
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* ── ROW 2: "CORE DEVOPS & INFRASTRUCTURE CAPABILITIES" (5-PILLAR SHOWCASE) ── */}
-                <motion.div
-                    transition={{ duration: 0.55 }}
-                    className="rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6"
-                >
+                <div className="rounded-3xl border border-glass-border bg-glass-bg p-6 md:p-8 shadow-sm space-y-6">
                     <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary">
                             <Target className="h-4 w-4" />
@@ -317,14 +318,12 @@ export default function About() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                        {corePillars.map((item, index) => {
+                        {corePillars.map((item) => {
                             const Icon = item.icon;
                             return (
-                                <motion.div
+                                <div
                                     key={item.title}
-                                    transition={{ duration: 0.4, delay: index * 0.05 }}
-                                    whileHover={{ y: -3 }}
-                                    className="group rounded-2xl border border-glass-border bg-glass-bg-subtle p-4 backdrop-blur-md transition-all hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 flex flex-col justify-between space-y-3"
+                                    className="group rounded-2xl border border-glass-border bg-glass-bg-subtle p-4 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 flex flex-col justify-between space-y-3"
                                 >
                                     <div>
                                         <div className="mb-2.5 flex items-center justify-between">
@@ -350,17 +349,14 @@ export default function About() {
                                     <p className="text-[11px] leading-relaxed text-text-tertiary">
                                         {item.description}
                                     </p>
-                                </motion.div>
+                                </div>
                             );
                         })}
                     </div>
-                </motion.div>
+                </div>
 
                 {/* ── ROW 3: MISSION STATEMENT ── */}
-                <motion.div
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-center"
-                >
+                <div className="text-center">
                     <div className="inline-block max-w-4xl rounded-3xl border border-glass-border bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 px-6 py-7 shadow-sm md:px-10">
                         <Target className="mx-auto mb-3 h-6 w-6 text-secondary" />
                         <blockquote className="text-sm md:text-lg font-medium leading-relaxed text-text-primary">
@@ -370,7 +366,7 @@ export default function About() {
                             <span className="text-primary font-semibold">observable systems</span> — ensuring developer velocity, system reliability, and production stability.&quot;
                         </blockquote>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

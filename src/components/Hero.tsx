@@ -20,8 +20,8 @@ export default function Hero() {
             {/* Ambient Background & Canvas */}
             <NeuralBackground />
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-20 pointer-events-none opacity-25 dark:opacity-35">
-                <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] bg-primary rounded-full blur-[140px]" />
-                <div className="absolute bottom-1/4 right-1/4 w-[26rem] h-[26rem] bg-secondary rounded-full blur-[130px]" />
+                <div className="absolute top-1/4 left-1/4 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,var(--primary)_0%,transparent_70%)]" />
+                <div className="absolute bottom-1/4 right-1/4 w-[26rem] h-[26rem] rounded-full bg-[radial-gradient(circle,var(--secondary)_0%,transparent_70%)]" />
             </div>
 
             <div

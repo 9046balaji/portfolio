@@ -1,6 +1,5 @@
 "use client";
 
-import { MotionConfig } from "framer-motion";
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
 type Theme = "dark" | "light";
@@ -36,5 +35,5 @@ function toggleTheme() {
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
     const theme = useSyncExternalStore(subscribe, currentTheme, (): Theme => "dark");
-    return <ThemeContext.Provider value={{ theme, toggleTheme }}><MotionConfig reducedMotion="user">{children}</MotionConfig></ThemeContext.Provider>;
+    return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
