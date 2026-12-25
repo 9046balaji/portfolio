@@ -14,6 +14,8 @@ details
 DEPLOYMENT_GUIDE.md
 # testing
 /coverage
+/evidence/
+/private-review/
 docs
 project details
 scripts
@@ -48,6 +50,7 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # vercel
 .vercel

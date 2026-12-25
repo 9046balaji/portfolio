@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -32,6 +32,35 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Lint and type check
+        run: |
+          npm run lint
+          npx tsc --noEmit --incremental false
+
+      - name: Contact validation tests
+        run: npm run qa:contact
+
+      - name: Install QA browsers
+        run: npx playwright-core install --with-deps chromium firefox webkit
+
+      - name: Browser and responsive regression
+        env:
+          QA_BROWSER_CHANNEL: chromium
+        run: npm run qa:browser
+
+      - name: Welcome introduction regression
+        env:
+          QA_BROWSER_CHANNEL: chromium
+        run: npm run qa:welcome
+
+      - name: Every project section and first interactions
+        env:
+          QA_BROWSER_CHANNEL: chromium
+        run: |
+          npm run qa:projects
+          npm run qa:early
+          npm run qa:keyboard
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
