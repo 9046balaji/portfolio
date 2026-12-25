@@ -1,6 +1,8 @@
 -- ============================================================
 -- Supabase Schema for Portfolio Analytics & Interactive Features
--- Run this in Supabase SQL Editor (https://supabase.com → SQL)
+-- LEGACY REFERENCE ONLY. Do not run against production without approval.
+-- Isolated authenticated replacement: supabase/migrations/202612240001_community_v2.sql
+-- This legacy model does not provide trustworthy identity or anti-spam.
 -- ============================================================
 
 -- 1. Projects table
