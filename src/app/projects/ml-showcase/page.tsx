@@ -294,8 +294,8 @@ export default function MLShowcase() {
                 <div className="max-w-6xl mx-auto">
                     {/* Header */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ duration: 0.5 }}
                         className="mb-12 text-center"
                     >
@@ -343,8 +343,8 @@ export default function MLShowcase() {
 
                     {/* Featured Projects */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ delay: 0.2, duration: 0.5 }}
                         className="mb-12"
                     >
@@ -393,6 +393,8 @@ export default function MLShowcase() {
                                 <button
                                     key={tab.id}
                                     aria-pressed={activeTab === tab.id}
+                                    data-project-selector={tab.id}
+                                    aria-controls="ml-showcase-content"
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -415,8 +417,10 @@ export default function MLShowcase() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            id="ml-showcase-content"
+                            data-project-panel={activeTab}
+
+
                             exit={{ opacity: 0, transition: { duration: 0.08 } }}
                             transition={{ duration: 0.16, ease: "easeOut" }}
                             className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
@@ -457,10 +461,10 @@ export default function MLShowcase() {
 
                     {/* Technology Summary */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ delay: 0.4, duration: 0.5 }}
-                        className="mt-12 bg-card-bg border border-border rounded-2xl p-8"
+                        className="mt-12 bg-card-bg border border-border rounded-2xl p-4 sm:p-8"
                     >
                         <h2 className="text-2xl font-bold text-text-primary mb-6">Technologies Used</h2>
                         <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">

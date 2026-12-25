@@ -46,7 +46,7 @@ function OverviewTab() {
             </section>
 
             {/* Architecture Flow Diagram */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-secondary" /> System Architecture Flow
                 </h2>
@@ -134,7 +134,7 @@ function OverviewTab() {
             </section>
 
             {/* Data Flow */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Activity className="text-primary" /> Request Data Flow
                 </h2>
@@ -156,7 +156,7 @@ function OverviewTab() {
             </section>
 
             {/* Key Achievements */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Shield className="text-green-500" /> Key Achievements
                 </h2>
@@ -238,7 +238,7 @@ function FeaturesTab() {
             </section>
 
             {/* Dashboard Preview */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <LayoutDashboard className="text-secondary" /> Admin Dashboard
                 </h2>
@@ -280,11 +280,11 @@ function APITab() {
 
     return (
         <div className="space-y-8">
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-primary" /> REST API Endpoints
                 </h2>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Reference table">
                     <table className="w-full text-sm">
                         <thead>
                             <tr className="border-b border-border">
@@ -315,7 +315,7 @@ function APITab() {
             </section>
 
             {/* Example Request */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Terminal className="text-secondary" /> Example Request
                 </h2>
@@ -350,7 +350,7 @@ function DatabaseTab() {
 
     return (
         <div className="space-y-8">
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Database className="text-secondary" /> PostgreSQL Schema
                 </h2>
@@ -381,7 +381,7 @@ function DatabaseTab() {
 function SecurityTab() {
     return (
         <div className="space-y-8">
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Shield className="text-green-600 dark:text-green-400" /> Security Implementation
                 </h2>
@@ -407,7 +407,7 @@ function SecurityTab() {
                             <li>• <strong>Helmet.js</strong> for security headers</li>
                             <li>• <strong>Rate Limiting</strong> (100 req/15min)</li>
                             <li>• <strong>CORS</strong> configuration</li>
-                            <li>• SQL Injection prevention via parameterized queries</li>
+                            <li>• Parameterized queries are used in reviewed routes; this is not a full injection audit</li>
                         </ul>
                     </div>
                 </div>
@@ -438,8 +438,8 @@ export default function HospitalManagementCaseStudy() {
                 <div className="max-w-6xl mx-auto">
                     {/* Header */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ duration: 0.5 }}
                         className="mb-12"
                     >
@@ -485,6 +485,8 @@ export default function HospitalManagementCaseStudy() {
                                 <button
                                     key={tab.id}
                                     aria-pressed={activeTab === tab.id}
+                                    data-project-selector={tab.id}
+                                    aria-controls="hospital-management-content"
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                         ? "bg-primary text-white"
@@ -502,8 +504,10 @@ export default function HospitalManagementCaseStudy() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            id="hospital-management-content"
+                            data-project-panel={activeTab}
+
+
                             exit={{ opacity: 0, transition: { duration: 0.08 } }}
                             transition={{ duration: 0.16, ease: "easeOut" }}
                         >

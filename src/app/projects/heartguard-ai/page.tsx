@@ -22,9 +22,9 @@ const tabs = [
 
 const keyStats = [
     { value: "Python", label: "Backend", icon: Terminal },
-    { value: "220+", label: "Python Files", icon: FileText },
-    { value: "50+", label: "API Endpoints", icon: Globe },
-    { value: "10", label: "AI Agents", icon: Bot },
+    { value: "RAG", label: "Document retrieval", icon: FileText },
+    { value: "FastAPI", label: "API layer", icon: Globe },
+    { value: "10", label: "Specialist nodes", icon: Bot },
 ];
 
 const techStack = ["Python", "FastAPI", "LangGraph", "MedGemma", "PostgreSQL", "Redis", "ChromaDB", "Docker"];
@@ -67,7 +67,7 @@ function OverviewTab() {
             </section>
 
             {/* Why it's different */}
-            <section className="bg-gradient-to-br from-primary/5 via-secondary/5 to-primary/5 border border-border rounded-2xl p-8">
+            <section className="bg-gradient-to-br from-primary/5 via-secondary/5 to-primary/5 border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-3">
                     <Sparkles className="text-secondary w-6 h-6" /> Why Is This Different?
                 </h2>
@@ -116,8 +116,8 @@ function OverviewTab() {
                         return (
                             <motion.div
                                 key={cap.title}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
+
+
                                 transition={{ duration: 0.4, delay: index * 0.08 }}
                                 className={`p-5 rounded-2xl bg-card-bg border border-border ${style.hoverBorder} hover:shadow-lg transition-all duration-300 group`}
                             >
@@ -145,7 +145,7 @@ function OverviewTab() {
                 <p className="text-text-secondary leading-relaxed">
                     <strong>My Solution:</strong> I built a <span className="text-primary font-semibold">&quot;Confidence Decay&quot;</span> mechanism.
                     If the Critic rejects an answer twice, the system switches to a &quot;Safe Uncertainty&quot; mode — it honestly
-                    tells the user it couldn&apos;t find a perfect answer, rather than getting stuck forever.
+                    tells the user it could not establish a sufficiently supported answer, rather than getting stuck forever.
                     This gives the system a fallback when a service fails.
                 </p>
             </section>
@@ -185,7 +185,7 @@ function HowItWorksTab() {
                 <div className="flex flex-col items-center space-y-4 max-w-2xl mx-auto">
                     {[
                         { step: "You ask a question", desc: "e.g. \"Is Aspirin safe with Warfarin?\"", icon: MessageSquare, color: "blue" },
-                        { step: "Smart Router analyzes intent", desc: "Instantly classifies: is this about drugs, vitals, emergencies, etc.?", icon: Workflow, color: "purple" },
+                        { step: "Smart Router analyzes intent", desc: "Routes questions about drugs, vitals, emergencies and other supported intents", icon: Workflow, color: "purple" },
                         { step: "Right specialist takes over", desc: "Drug Expert is selected — it searches FDA data & medical knowledge base", icon: Bot, color: "orange" },
                         { step: "Answer is fact-checked", desc: "A grading component compares the response with retrieved sources; it cannot guarantee correctness", icon: CheckCircle, color: "green" },
                         { step: "You get a cited answer", desc: "Clear response with sources, warnings, and confidence level", icon: Sparkles, color: "primary" },
@@ -195,8 +195,8 @@ function HowItWorksTab() {
                         return (
                             <motion.div
                                 key={item.step}
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
+
+
                                 transition={{ delay: idx * 0.1, duration: 0.4 }}
                                 className="w-full"
                             >
@@ -240,8 +240,8 @@ function HowItWorksTab() {
                         return (
                             <motion.div
                                 key={agent.name}
-                                initial={{ opacity: 0, y: 15 }}
-                                animate={{ opacity: 1, y: 0 }}
+
+
                                 transition={{ delay: index * 0.06, duration: 0.4 }}
                                 className={`p-4 rounded-xl ${style.bg} border ${style.border} ${style.hoverBorder} transition-all`}
                             >
@@ -255,7 +255,7 @@ function HowItWorksTab() {
             </section>
 
             {/* Triage System */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Siren className="text-red-500 w-5 h-5" /> Emergency Triage System
                 </h2>
@@ -290,7 +290,7 @@ function FeaturesTab() {
     return (
         <div className="space-y-10">
             {/* Self-Correcting RAG */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Search className="text-secondary w-6 h-6" /> Self-Correcting Knowledge Retrieval
                 </h2>
@@ -329,7 +329,7 @@ function FeaturesTab() {
                             <div className="flex items-center gap-3 p-3 bg-yellow-500/5 border border-yellow-500/20 rounded-xl">
                                 <AlertTriangle className="w-5 h-5 text-yellow-500 flex-shrink-0" />
                                 <div>
-                                    <div className="text-sm font-semibold text-yellow-500">Partially Supported</div>
+                                    <div className="text-sm font-semibold text-yellow-800 dark:text-yellow-400">Partially Supported</div>
                                     <div className="text-xs text-text-tertiary">Some claims unverified — disclaimer added</div>
                                 </div>
                             </div>
@@ -346,7 +346,7 @@ function FeaturesTab() {
             </section>
 
             {/* Memory System */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Brain className="text-primary w-6 h-6" /> Patient Memory System
                 </h2>
@@ -398,7 +398,7 @@ function FeaturesTab() {
             </section>
 
             {/* Security & HIPAA */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Lock className="text-green-500 w-6 h-6" /> Security &amp; Privacy
                 </h2>
@@ -410,8 +410,8 @@ function FeaturesTab() {
                     {[
                         { title: "PII Auto-Scrubbing", desc: "Personal info is detected and removed from AI responses automatically", icon: Eye },
                         { title: "AES-256 Encryption", desc: "Encryption is described in the project; coverage depends on implementation and deployment.", icon: Lock },
-                        { title: "Secure Authentication", desc: "JWT tokens with role-based access control", icon: Shield },
-                        { title: "Rate Limiting", desc: "Prevents abuse with Redis-backed request throttling", icon: ShieldCheck },
+                        { title: "Authentication", desc: "JWT tokens with role-based access control", icon: Shield },
+                        { title: "Rate Limiting", desc: "Includes Redis-backed request throttling; deployment limits require verification", icon: ShieldCheck },
                     ].map((item) => {
                         const Icon = item.icon;
                         return (
@@ -426,14 +426,14 @@ function FeaturesTab() {
             </section>
 
             {/* Fine-tuned Model */}
-            <section className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 border border-border rounded-2xl p-8">
+            <section className="bg-gradient-to-br from-purple-500/5 to-blue-500/5 border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Cpu className="text-purple-500 w-5 h-5" /> Custom Fine-Tuned AI Model
                 </h2>
                 <p className="text-text-tertiary leading-relaxed max-w-3xl">
                     HeartGuard uses Google&apos;s <span className="text-primary font-semibold">MedGemma-4B-IT</span> model, fine-tuned specifically
                     for cardiology using LoRA adapters. The effect on medical language understanding has not been independently benchmarked here. The model runs locally with <span className="text-secondary font-semibold">llama.cpp</span> as
-                    the inference server — fast, private, and no cloud dependency.
+                    the configured inference server; runtime behavior and privacy require deployment-level verification.
                 </p>
                 <div className="flex flex-wrap gap-2 mt-4">
                     <span className="px-3 py-1.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-lg text-sm font-medium">MedGemma-4B-IT</span>
@@ -451,7 +451,7 @@ function TechTab() {
     return (
         <div className="space-y-10">
             {/* Architecture Diagram */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Workflow className="text-primary w-6 h-6" /> Architecture Diagram
                 </h2>
@@ -516,12 +516,12 @@ function TechTab() {
                     <div className="w-0.5 h-6 bg-border"></div>
 
                     {/* Data Layer */}
-                    <div className="grid grid-cols-3 gap-4 w-full max-w-2xl">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-2xl">
                         <div className="flex flex-col items-center">
                             <div className="w-0.5 h-4 bg-blue-500"></div>
                             <div className="px-4 py-3 bg-blue-50 dark:bg-blue-500/20 border border-blue-300 dark:border-blue-500/50 rounded-lg text-blue-600 dark:text-blue-300 text-center w-full">
                                 <div className="font-bold mb-1">🗄️ PostgreSQL</div>
-                                <div className="text-xs text-text-tertiary">27+ tables • RLS</div>
+                                <div className="text-xs text-text-tertiary">Relational data • RLS</div>
                             </div>
                         </div>
                         <div className="flex flex-col items-center">
@@ -556,7 +556,7 @@ function TechTab() {
             </section>
 
             {/* System Architecture Layers */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Layers className="text-primary w-6 h-6" /> System Layers
                 </h2>
@@ -566,10 +566,10 @@ function TechTab() {
 
                 <div className="space-y-3">
                     {[
-                        { label: "API Layer", desc: "FastAPI endpoints — handles all user requests and authentication", color: "blue" },
-                        { label: "Orchestration", desc: "LangGraph routes every request to the right specialist agent", color: "purple" },
+                        { label: "API Layer", desc: "FastAPI routes for application requests and authentication", color: "blue" },
+                        { label: "Orchestration", desc: "LangGraph routes chat requests among specialist nodes", color: "purple" },
                         { label: "Intelligence", desc: "10 specialist nodes and a MedGemma model support responses", color: "pink" },
-                        { label: "Knowledge", desc: "RAG pipeline searches docs and patient memory for accurate answers", color: "teal" },
+                        { label: "Knowledge", desc: "RAG searches documents and stored context to support responses", color: "teal" },
                         { label: "Data & Security", desc: "PostgreSQL, ChromaDB and Redis; deployment security requires independent review.", color: "green" },
                     ].map((layer, idx) => {
                         const style = COLOR_STYLES[layer.color] || COLOR_STYLES.primary;
@@ -592,7 +592,7 @@ function TechTab() {
             </section>
 
             {/* Database Design */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Database className="text-green-500 w-6 h-6" /> Database Design
                 </h2>
@@ -608,7 +608,7 @@ function TechTab() {
                         </div>
                         <p className="text-sm text-text-tertiary mb-3">The main relational database — stores user data, chat history, and patient memories.</p>
                         <div className="text-xs text-text-muted space-y-1">
-                            <div>• 27+ tables with RLS security</div>
+                            <div>• Relational tables and RLS policies in the source</div>
                             <div>• User accounts, vitals &amp; medications</div>
                             <div>• Chat sessions &amp; messages</div>
                             <div>• Patient memory (short &amp; long term)</div>
@@ -646,12 +646,12 @@ function TechTab() {
             </section>
 
             {/* Tools & Integrations */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Wrench className="text-orange-500 w-6 h-6" /> Tools &amp; Integrations
                 </h2>
                 <p className="text-text-tertiary mb-6 max-w-3xl">
-                    HeartGuard has <strong className="text-text-primary">27 built-in tools</strong> that agents can use.
+                    The source includes <strong className="text-text-primary">agent tool integrations</strong>.
                     Here are the most important ones:
                 </p>
 
@@ -659,10 +659,10 @@ function TechTab() {
                     {[
                         { name: "Medical Knowledge Search", desc: "Searches through medical documents to find relevant information", icon: Search, color: "blue" },
                         { name: "Drug Safety Checker", desc: "Checks FDA databases for drug interactions, side effects, and recalls", icon: ShieldCheck, color: "green" },
-                        { name: "Medical Image Analysis", desc: "Analyzes medical images including X-rays and DICOM files", icon: Eye, color: "purple" },
+                        { name: "Medical Image Analysis", desc: "Includes image and DICOM processing paths; diagnostic accuracy has not been established", icon: Eye, color: "purple" },
                         { name: "Web Research", desc: "Searches the web for latest medical information when local sources aren't enough", icon: Globe, color: "teal" },
-                        { name: "Health Records (FHIR)", desc: "Connects to hospital systems using the FHIR healthcare standard", icon: Server, color: "orange" },
-                        { name: "Safe Calculator", desc: "Performs medical calculations securely without code injection risks", icon: Cpu, color: "pink" },
+                        { name: "Health Records (FHIR)", desc: "Includes a FHIR integration path; no hospital connection was verified in this review", icon: Server, color: "orange" },
+                        { name: "Safe Calculator", desc: "Provides a restricted calculation tool; security and clinical validity need separate evaluation", icon: Cpu, color: "pink" },
                     ].map((tool) => {
                         const Icon = tool.icon;
                         const style = COLOR_STYLES[tool.color] || COLOR_STYLES.primary;
@@ -678,7 +678,7 @@ function TechTab() {
             </section>
 
             {/* How It All Runs */}
-            <section className="bg-gradient-to-br from-blue-500/5 to-purple-500/5 border border-border rounded-2xl p-8">
+            <section className="bg-gradient-to-br from-blue-500/5 to-purple-500/5 border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-xl font-bold text-text-primary mb-3 flex items-center gap-3">
                     <Server className="text-blue-500 w-5 h-5" /> How It All Runs
                 </h2>
@@ -726,8 +726,8 @@ export default function HeartGuardCaseStudy() {
                 <div className="max-w-6xl mx-auto">
                     {/* Header */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ duration: 0.5 }}
                         className="mb-12"
                     >
@@ -777,6 +777,8 @@ export default function HeartGuardCaseStudy() {
                                 <button
                                     key={tab.id}
                                     aria-pressed={activeTab === tab.id}
+                                    data-project-selector={tab.id}
+                                    aria-controls="heartguard-ai-content"
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -794,8 +796,10 @@ export default function HeartGuardCaseStudy() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            id="heartguard-ai-content"
+                            data-project-panel={activeTab}
+
+
                             exit={{ opacity: 0, transition: { duration: 0.08 } }}
                             transition={{ duration: 0.16, ease: "easeOut" }}
                         >

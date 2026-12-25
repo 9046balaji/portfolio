@@ -52,7 +52,7 @@ function OverviewTab() {
             </section>
 
             {/* Architecture Overview */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-secondary" /> System Overview
                 </h2>
@@ -133,8 +133,8 @@ function FeaturesTab() {
                     {customerFeatures.map((feature, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
+
+
                             transition={{ delay: i * 0.05 }}
                             className="bg-card-bg border border-border rounded-xl p-4 hover:border-primary/30 transition-colors"
                         >
@@ -154,8 +154,8 @@ function FeaturesTab() {
                     {adminFeatures.map((feature, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
+
+
                             transition={{ delay: i * 0.05 }}
                             className="bg-card-bg border border-border rounded-xl p-4 hover:border-secondary/30 transition-colors"
                         >
@@ -175,7 +175,7 @@ function ArchitectureTab() {
     return (
         <div className="space-y-8">
             {/* System Flow Diagram */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-secondary" /> System Architecture Flow
                 </h2>
@@ -252,7 +252,7 @@ function ArchitectureTab() {
             </section>
 
             {/* Service Modules */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Layers className="text-primary" /> Service Modules
                 </h2>
@@ -288,7 +288,7 @@ function ArchitectureTab() {
             </section>
 
             {/* Data Flow */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Database className="text-green-600 dark:text-green-400" /> Transaction Data Flow
                 </h2>
@@ -317,7 +317,7 @@ function DevOpsTab() {
     return (
         <div className="space-y-8">
             {/* Jenkins 7-Stage Pipeline */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <div>
                         <h2 className="text-2xl font-bold text-text-primary flex items-center gap-2">
@@ -355,7 +355,7 @@ function DevOpsTab() {
             </section>
 
             {/* Infrastructure as Code (Terraform) */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-secondary" /> Infrastructure as Code (Terraform & AWS)
                 </h2>
@@ -385,7 +385,7 @@ function DevOpsTab() {
             </section>
 
             {/* SRE Observability & Monitoring */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Activity className="text-emerald-500" /> SRE Observability & Telemetry
                 </h2>
@@ -461,8 +461,8 @@ function MLTab() {
                 {mlFeatures.map((feature, i) => (
                     <motion.div
                         key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ delay: i * 0.1 }}
                         className="bg-card-bg border border-border rounded-xl p-6 hover:border-primary/30 transition-colors"
                     >
@@ -505,7 +505,7 @@ function MLTab() {
 // Security Tab
 function SecurityTab() {
     const securityFeatures = [
-        { icon: Lock, title: "JWT Authentication", desc: "Access + refresh tokens for secure sessions" },
+        { icon: Lock, title: "JWT Authentication", desc: "Access and refresh token handling in the source" },
         { icon: Shield, title: "Password Security", desc: "bcrypt with 12 salt rounds" },
         { icon: Bell, title: "Rate Limiting", desc: "Request throttling on sensitive endpoints" },
         { icon: CheckCircle, title: "Input Validation", desc: "Zod schema and validation middleware are included" },
@@ -529,8 +529,8 @@ function SecurityTab() {
                 {securityFeatures.map((feature, i) => (
                     <motion.div
                         key={i}
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
+
+
                         transition={{ delay: i * 0.05 }}
                         className="bg-card-bg border border-border rounded-xl p-4 hover:border-green-200 dark:border-green-500/30 transition-colors"
                     >
@@ -595,8 +595,8 @@ export default function AuraBankProject() {
                         </Link>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
+
+
                             transition={{ duration: 0.5 }}
                         >
                             <div className="flex items-center gap-3 mb-4">
@@ -614,8 +614,8 @@ export default function AuraBankProject() {
                                 {keyStats.map((stat, i) => (
                                     <motion.div
                                         key={i}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
+
+
                                         transition={{ delay: i * 0.1 }}
                                         className="bg-card-bg border border-border rounded-xl p-4 text-center"
                                     >
@@ -649,6 +649,8 @@ export default function AuraBankProject() {
                                 <button
                                     key={tab.id}
                                     aria-pressed={activeTab === tab.id}
+                                    data-project-selector={tab.id}
+                                    aria-controls="aura-bank-content"
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -669,8 +671,10 @@ export default function AuraBankProject() {
                         <AnimatePresence mode="wait">
                             <motion.div
                                 key={activeTab}
-                                initial={{ opacity: 0, y: 5 }}
-                                animate={{ opacity: 1, y: 0 }}
+                            id="aura-bank-content"
+                            data-project-panel={activeTab}
+
+
                                 exit={{ opacity: 0, transition: { duration: 0.08 } }}
                                 transition={{ duration: 0.16, ease: "easeOut" }}
                             >

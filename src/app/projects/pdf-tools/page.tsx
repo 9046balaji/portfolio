@@ -47,7 +47,7 @@ function OverviewTab() {
             </section>
 
             {/* What It Does */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Zap className="text-secondary" /> What PDF Tools Does
                 </h2>
@@ -70,13 +70,13 @@ function OverviewTab() {
             </section>
 
             {/* Async Architecture */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Server className="text-secondary" /> Async Processing Architecture
                 </h2>
 
-                <div className="overflow-x-auto">
-                    <div className="min-w-[600px] flex items-center justify-between font-mono text-sm">
+                <div>
+                    <ol aria-label="Asynchronous processing flow" className="grid grid-cols-1 sm:grid-cols-5 gap-4 font-mono text-sm">
                         {[
                             { emoji: "🌐", label: "Browser", sub: "Upload", boxStyle: "bg-blue-500/20 border-blue-500/50", subStyle: "text-blue-600 dark:text-blue-300" },
                             { emoji: "⚡", label: "FastAPI", sub: "REST API", boxStyle: "bg-purple-500/20 border-purple-500/50", subStyle: "text-purple-600 dark:text-purple-300" },
@@ -84,7 +84,7 @@ function OverviewTab() {
                             { emoji: "🔄", label: "Celery", sub: "Workers", boxStyle: "bg-green-500/20 border-green-500/50", subStyle: "text-green-600 dark:text-green-300" },
                             { emoji: "🗄️", label: "PostgreSQL", sub: "Storage", boxStyle: "bg-teal-500/20 border-teal-500/50", subStyle: "text-teal-600 dark:text-teal-300" },
                         ].map((item, idx) => (
-                            <div key={idx} className="flex items-center">
+                            <li key={idx} className="flex flex-col items-center gap-2">
                                 <div className="text-center">
                                     <div className={`w-20 h-20 rounded-lg ${item.boxStyle} border flex items-center justify-center mb-2`}>
                                         <span className="text-2xl">{item.emoji}</span>
@@ -92,10 +92,10 @@ function OverviewTab() {
                                     <div className="text-xs text-text-tertiary">{item.label}</div>
                                     <div className={`text-xs ${item.subStyle}`}>{item.sub}</div>
                                 </div>
-                                {idx < 4 && <div className="w-8 h-0.5 bg-border mx-2"></div>}
-                            </div>
+                                <span className="text-xs text-text-tertiary">Step {idx + 1}</span>
+                            </li>
                         ))}
-                    </div>
+                    </ol>
                 </div>
 
                 <div className="mt-6 text-center text-text-tertiary text-sm">
@@ -164,7 +164,7 @@ function FeaturesTab() {
     return (
         <div className="space-y-8">
             {/* Conversion Features */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <RefreshCw className="text-blue-600 dark:text-blue-400" /> PDF Conversion
                 </h2>
@@ -195,7 +195,7 @@ function FeaturesTab() {
             </section>
 
             {/* Editing Features */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Scissors className="text-purple-600 dark:text-purple-400" /> PDF Editing & Processing
                 </h2>
@@ -220,7 +220,7 @@ function FeaturesTab() {
             </section>
 
             {/* Security Features */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Lock className="text-red-600 dark:text-red-400" /> PDF Security
                 </h2>
@@ -229,7 +229,7 @@ function FeaturesTab() {
                         { icon: FileKey, name: "Password Protection", desc: "Add open/edit passwords" },
                         { icon: Lock, name: "Remove Password", desc: "Unlock protected PDFs" },
                         { icon: Image, name: "Watermarks", desc: "Add text or image watermarks" },
-                        { icon: FileText, name: "Digital Signatures", desc: "Add signature stamps" },
+                        { icon: FileText, name: "Signature Stamps", desc: "Add a visible signature stamp; this does not establish cryptographic signing" },
                         { icon: Shield, name: "AES-256 Encryption", desc: "Secure PDFs with encryption" },
                     ].map((feature) => (
                         <div key={feature.name} className="p-4 bg-red-50 dark:bg-red-500/10 rounded-lg border border-red-200 dark:border-red-500/30">
@@ -242,7 +242,7 @@ function FeaturesTab() {
             </section>
 
             {/* OCR & Advanced */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Eye className="text-teal-600 dark:text-teal-400" /> OCR & Advanced Features
                 </h2>
@@ -303,7 +303,7 @@ function APITab() {
     const renderEndpointTable = (endpoints: typeof conversionEndpoints, title: string) => (
         <div className="mb-6">
             <h3 className="text-lg font-semibold text-primary mb-3">{title}</h3>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="API reference table">
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b border-border">
@@ -336,7 +336,7 @@ function APITab() {
     return (
         <div className="space-y-8">
             {/* Interactive Docs */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Globe className="text-primary" /> Interactive API Documentation
                 </h2>
@@ -360,7 +360,7 @@ function APITab() {
             </section>
 
             {/* Endpoint Tables */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Code className="text-secondary" /> API Endpoints
                 </h2>
@@ -371,14 +371,14 @@ function APITab() {
             </section>
 
             {/* Example Usage */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Terminal className="text-orange-600 dark:text-orange-400" /> Example Usage
                 </h2>
                 <div className="grid md:grid-cols-2 gap-6">
                     <div>
                         <h3 className="text-sm font-semibold text-primary mb-2">Convert PDF to PowerPoint (FastAPI)</h3>
-                        <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto">
+                        <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto" tabIndex={0} role="region" aria-label="Command example">
                             <div className="text-green-600 dark:text-green-400">curl -X POST http://localhost:8000/convert/pdf/pptx \</div>
                             <div className="pl-4">-F &quot;file=@document.pdf&quot; \</div>
                             <div className="pl-4">-H &quot;Content-Type: multipart/form-data&quot;</div>
@@ -386,7 +386,7 @@ function APITab() {
                     </div>
                     <div>
                         <h3 className="text-sm font-semibold text-primary mb-2">Check a Task (FastAPI)</h3>
-                        <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto">
+                        <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary overflow-x-auto" tabIndex={0} role="region" aria-label="Command example">
                             <div className="text-green-600 dark:text-green-400">curl http://localhost:8000/tasks/TASK_ID</div>
                         </div>
                     </div>
@@ -394,13 +394,13 @@ function APITab() {
             </section>
 
             {/* Response Format */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6">Response Format</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                     <div>
                         <h3 className="text-sm font-semibold text-green-600 dark:text-green-400 mb-2">Success Response</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary">
-                            <pre>{`{
+                            <pre tabIndex={0} aria-label="Example response">{`{
   "task_id": "conv_abc123",
   "status": "queued",
   "message": "Conversion queued",
@@ -412,7 +412,7 @@ function APITab() {
                     <div>
                         <h3 className="text-sm font-semibold text-red-600 dark:text-red-400 mb-2">Error Response</h3>
                         <div className="bg-section-alt p-4 rounded-lg font-mono text-xs text-text-secondary">
-                            <pre>{`{
+                            <pre tabIndex={0} aria-label="Example response">{`{
   "error": "Service temporarily unavailable",
   "error_code": "SERVICE_UNAVAILABLE",
   "details": null,
@@ -431,7 +431,7 @@ function ArchitectureTab() {
     return (
         <div className="space-y-8">
             {/* System Architecture Flow */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <FolderTree className="text-primary" /> System Architecture Flow
                 </h2>
@@ -538,7 +538,7 @@ function ArchitectureTab() {
             </section>
 
             {/* Processing Modules */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Cpu className="text-secondary" /> PDF Processing Modules
                 </h2>
@@ -562,7 +562,7 @@ function ArchitectureTab() {
             </section>
 
             {/* Async Processing Flow */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <RefreshCw className="text-red-600 dark:text-red-400" /> Async Processing Flow
                 </h2>
@@ -584,7 +584,7 @@ function ArchitectureTab() {
             </section>
 
             {/* Tech Stack Details */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Cpu className="text-secondary" /> Technology Stack
                 </h2>
@@ -617,7 +617,7 @@ function ConfigTab() {
     return (
         <div className="space-y-8">
             {/* Environment Variables */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Settings className="text-primary" /> Environment Variables
                 </h2>
@@ -653,7 +653,7 @@ function ConfigTab() {
             </section>
 
             {/* Quick Start */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6 flex items-center gap-2">
                     <Terminal className="text-secondary" /> Quick Start (5 Minutes)
                 </h2>
@@ -679,9 +679,9 @@ function ConfigTab() {
             </section>
 
             {/* System Requirements */}
-            <section className="bg-card-bg border border-border rounded-2xl p-8">
+            <section className="bg-card-bg border border-border rounded-2xl p-4 sm:p-8">
                 <h2 className="text-2xl font-bold text-text-primary mb-6">System Requirements</h2>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="API reference table">
                     <table className="w-full text-sm">
                         <thead>
                             <tr className="border-b border-border">
@@ -733,8 +733,8 @@ export default function PDFToolsCaseStudy() {
                 <div className="max-w-6xl mx-auto">
                     {/* Header */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+
+
                         transition={{ duration: 0.5 }}
                         className="mb-12"
                     >
@@ -780,6 +780,8 @@ export default function PDFToolsCaseStudy() {
                                 <button
                                     key={tab.id}
                                     aria-pressed={activeTab === tab.id}
+                                    data-project-selector={tab.id}
+                                    aria-controls="pdf-tools-content"
                                     onClick={() => setActiveTab(tab.id)}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                                             ? "bg-primary text-white"
@@ -797,8 +799,10 @@ export default function PDFToolsCaseStudy() {
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
-                            initial={{ opacity: 0, y: 5 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            id="pdf-tools-content"
+                            data-project-panel={activeTab}
+
+
                             exit={{ opacity: 0, transition: { duration: 0.08 } }}
                             transition={{ duration: 0.16, ease: "easeOut" }}
                         >
