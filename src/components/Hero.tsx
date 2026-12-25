@@ -82,8 +82,8 @@ export default function Hero() {
                     </Link>
 
                     <a
-                        href="/assets/Konda_Balaji_Rao_Resume.pdf"
-                        download="Konda_Balaji_Rao_Resume.pdf"
+                        href="/assets/Balaji_Rao_Konda_Resume.pdf"
+                        download="Balaji_Rao_Konda_Resume.pdf"
                         className="w-full sm:w-auto px-6 py-3 border border-border hover:border-primary/40 bg-card-bg hover:bg-card-bg-hover text-text-primary rounded-xl font-medium transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-md hover:-translate-y-0.5 active:scale-[0.98] shadow-sm text-sm md:text-base min-h-[44px]"
                     >
                         <FileText className="w-4 h-4 text-primary" />
